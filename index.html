@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#173f35">
+<meta name="description" content="城市周边 4–8 小时轻装一日徒步选购指南。按重要性挑选 84 件装备，比较价格、优缺点，保存个人装备清单。">
+<title>一日山行 ｜ 轻装徒步装备指南</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="./" class="logo"><img src="mark.svg" alt="" width="43" height="42">一日山行</a>
+<nav><button data-go="guide" class="on">选购图鉴</button><button data-go="compare">横向对比</button><button data-go="lessons">使用教程</button><button data-go="prepare">出发检查</button></nav>
+<div class="actions"><button id="finder" aria-label="搜索装备" title="搜索装备"></button><button class="green" id="basket">我的清单 <b>0</b></button></div>
+</div></header>
+<main class="wrap">
+<section id="hero">
+<div class="intro">
+<div class="kicker">DAY HIKE &nbsp; / &nbsp; FIELD GUIDE</div>
+<h1>一日徒步装备指南</h1>
+<p>轻装走一天，通勤也能用。按需要选齐装备。</p>
+<div class="meta"><span id="duration">4–8 小时</span><span id="seasons">四季非冰雪</span><span id="capacity">25–30 L</span></div>
+</div>
+</section>
+<div id="workspace">
+<aside id="side" aria-label="按重要性分类"></aside>
+<div id="result"></div>
+</div>
+<section id="tail"><div><h2>把清单带到店里</h2><p>Excel 内含三档型号对比、可调整的采购预算和行前检查表。网站的个人选择可在「我的清单」单独导出。</p></div><a href="dayhike.xlsx" download="一日徒步采购与行前清单.xlsx" class="green">下载 Excel</a></section>
+<footer><p>价格整理于 2026 年 12 月 14 日。人民币参考价含预算估算，双杖按两根、徒步袜按两双。图片中的活动、规格和标价可能变化，请以下单页所选款式及数量为准。</p><p>商品图由商家页面提供，版权归各自权利人。部分图片为同系列配色示例。本站不销售商品，选购与勾选记录仅保存在本机浏览器。</p><button data-go="sources">查看资料与选购说明 ↗</button></footer>
+</main>
+<dialog id="modal"></dialog><div id="toast" role="status" aria-live="polite"></div>
+<script src="catalog.js"></script>
+<script src="learn.js"></script>
+<script src="guide.js"></script>
+</body></html>
