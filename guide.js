@@ -67,9 +67,11 @@ function aside(){
 }
 const table=(arr,title)=>'<section class="tbl"><h3>'+title+'<span>'+arr.length+' 款</span></h3><div class="scroll"><table><thead><tr><th>商品与规格</th><th>参考价格</th><th>主要优点</th><th>需要权衡</th><th>购买与选择</th></tr></thead><tbody>'+arr.map(p=>'<tr><td><button class="compact" data-detail="'+p.id+'">'+pic(p)+'<span>'+p.name+'<small>'+p.spec+'</small></span></button></td><td><b>'+money(p.price)+'</b><small>'+p.basis+'</small></td><td>'+p.pro+'</td><td>'+p.con+'</td><td>'+choose(p)+ext(p.url,'去购买','buy')+'</td></tr>').join('')+'</tbody></table></div></section>';
 function draw(){
- const utility=mode==='prepare'||mode==='sources';
+ const isLibrary=mode==='notes'||mode==='films';
+ const utility=mode==='prepare'||mode==='sources'||isLibrary;
  $('#workspace').classList.toggle('single',utility);
- document.querySelectorAll('nav button').forEach(el=>el.classList.toggle('on',el.dataset.go===mode));
+ document.querySelectorAll('nav button').forEach(el=>el.classList.toggle('on',el.dataset.go===(isLibrary?'notes':mode)));
+ if(isLibrary){library();return}
  if(mode==='prepare'){prepare();return}if(mode==='sources'){sources();return}
  aside();if(mode==='lessons'){learn();return}
  let arr=products.filter(p=>cat===8?p.cat>=8:p.cat===cat);
@@ -105,7 +107,7 @@ function dialog(title,html,cls=''){
 }
 function detail(i,n=0){
  const p=products[i],len=p.pics.length;
- dialog(p.name,'<div class="photo">'+pic(p,n,false)+(len>1?'<button data-photo="'+i+'-'+((n+len-1)%len)+'" aria-label="上一张">'+icon('left')+'</button><button data-photo="'+i+'-'+((n+1)%len)+'" aria-label="下一张">'+icon('right')+'</button><small>'+(n+1)+' / '+len+'</small>':'')+'</div><div class="desc"><small>'+tier(p)+'　'+p.spec+'</small><div class="price">'+money(p.price)+' <em>'+p.basis+'</em></div>'+pros(p)+'<div class="line">'+choose(p)+ext(p.url,'查看商品并购买','green')+'</div><div class="footnote">'+ext(p.url,'商品图片来源')+(p.src?ext(p.src,'更多资料'):'')+'<p>图片或为同系列其他配色，活动价可能失效。请对照商品名称、规格和数量。</p></div></div>'+tutorial(p.cat),'details');
+ dialog(p.name,'<div class="photo">'+pic(p,n,false)+(len>1?'<button data-photo="'+i+'-'+((n+len-1)%len)+'" aria-label="上一张">'+icon('left')+'</button><button data-photo="'+i+'-'+((n+1)%len)+'" aria-label="下一张">'+icon('right')+'</button><small>'+(n+1)+' / '+len+'</small>':'')+'</div><div class="desc"><small>'+tier(p)+'　'+p.spec+'</small><div class="price">'+money(p.price)+' <em>'+p.basis+'</em></div>'+pros(p)+'<div class="line">'+choose(p)+ext(p.url,'查看商品并购买','green')+'</div><div class="footnote">'+ext(p.url,'商品图片来源')+(p.src?ext(p.src,'更多资料'):'')+'<p>图片或为同系列其他配色，活动价可能失效。请对照商品名称、规格和数量。</p></div></div>'+tutorial(p.cat,p.id),'details');
 }
 function resultList(list,basket=false){return list.map(p=>'<div class="item"><button class="compact" data-detail="'+p.id+'">'+pic(p)+'<span>'+p.name+'<small>'+one(p)+'　'+p.spec+'</small></span></button>'+ext(p.url,money(p.price),'buy')+(basket?'<button class="remove" data-remove="'+p.id+'" aria-label="移出清单">'+icon('close')+'</button>':choose(p))+'</div>').join('')}
 function finder(){
@@ -123,7 +125,15 @@ function csv(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b){if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}return}
  const d=b.dataset;
- if(d.go){mode=d.go;move()}
+ if(d.lesson!=null){
+  const lesson=Number(d.lesson);
+  cat=Math.min(lesson,8);mode='lessons';filter=-1;move();
+  if(lesson>=8){
+   history.replaceState(null,'','#lessons-extras-'+lesson);
+   root.querySelector('[data-topic="'+lesson+'"]')?.scrollIntoView({block:'start'});
+  }
+ }
+ else if(d.go){mode=d.go;move()}
  else if(d.cat!=null){cat=+d.cat;if(['sources','prepare'].includes(mode))mode='guide';filter=-1;move()}
  else if(d.tier!=null){filter=+d.tier;draw()}
  else if(d.detail!=null)detail(+d.detail);
@@ -139,8 +149,11 @@ document.addEventListener('click',e=>{
  else if(b.id==='refresh'&&confirm('重新开始检查？')){checks=[];save('checks',checks);prepare()}
 });
 document.addEventListener('change',e=>{const i=e.target.dataset.check;if(i===undefined)return;checks=e.target.checked?[...checks,+i]:checks.filter(n=>n!==+i);save('checks',checks);$('progress').value=checks.length;$('.progress b').textContent=checks.length+' / '+checklist.length});
-const route=location.hash.slice(1).split('-');if(['guide','compare','sources','prepare','lessons'].includes(route[0])){mode=route[0];cat=Math.max(0,ids.indexOf(route[1]))}
+const route=location.hash.slice(1).split('-');if(['guide','compare','sources','prepare','lessons','notes','films'].includes(route[0])){mode=route[0];cat=Math.max(0,ids.indexOf(route[1]))}
 modal.addEventListener('keydown',event=>{if(event.key==='Escape') {event.preventDefault();modal.close()}});
 mark();$('#finder').innerHTML=icon('search',22);
 ['time','mountain','bag'].forEach((x,i)=>document.querySelectorAll('.meta span')[i].insertAdjacentHTML('afterbegin',icon(x,18)));
 draw();
+if(mode==='lessons' && cat===8 && /^([89]|1[0-9])$/.test(route[2]||'')){
+ root.querySelector('[data-topic="'+route[2]+'"]')?.scrollIntoView({block:'start'});
+}

@@ -9,11 +9,12 @@
 <title>一日山行 ｜ 轻装徒步装备指南</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reading.css">
 </head>
 <body>
 <header><div class="wrap bar">
 <a href="./" class="logo"><img src="mark.svg" alt="" width="43" height="42">一日山行</a>
-<nav><button data-go="guide" class="on">选购图鉴</button><button data-go="compare">横向对比</button><button data-go="lessons">使用教程</button><button data-go="prepare">出发检查</button></nav>
+<nav><button data-go="guide" class="on">选购图鉴</button><button data-go="compare">横向对比</button><button data-go="lessons">使用教程</button><button data-go="notes">视频笔记</button><button data-go="prepare">出发检查</button></nav>
 <div class="actions"><button id="finder" aria-label="搜索装备" title="搜索装备"></button><button class="green" id="basket">我的清单 <b>0</b></button></div>
 </div></header>
 <main class="wrap">
@@ -34,6 +35,7 @@
 </main>
 <dialog id="modal"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script src="catalog.js"></script>
-<script src="learn.js"></script>
-<script src="guide.js"></script>
+<script src="reading.js"></script>
+<script src="learn.js?v=2"></script>
+<script src="guide.js?v=2"></script>
 </body></html>

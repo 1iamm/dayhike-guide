@@ -1,0 +1,53 @@
+/* Reading view, also used inside product dialogs. */
+.reading-menu, .source-meta, .note-links, .topic-tabs { display:flex; align-items:center; flex-wrap:wrap; }
+.reading-menu { gap:10px; padding:14px 18px; margin:17px 0; background:#e8efe5; border:1px solid #d8e3d6; border-radius:13px }
+.reading-menu>div { flex:1 1 235px }
+.reading-menu button,.topic-tabs button { border-radius:8px; background:#fff; padding:8px 12px; font-size:14px; font-weight:600; border:1px solid #d7dfd4 }
+.reading-menu button:hover,.topic-tabs button:hover { background:var(--green);color:white }
+.topic-tabs { gap:6px }
+.topic-tabs button { padding:5px 10px;font-size:13px }
+.lesson { max-width:100%;scroll-margin-top:12px }
+.model-box { background:#eff4ee; padding:15px 17px; border-radius:10px; margin-top:19px; font-size:14px }
+.model-box p { margin:4px 0; color:#324b40 }
+.field-examples>h4 { font-size:16px; margin:22px 0 10px }
+.source-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px }
+.source-grid>.field-source:only-child { grid-column:1 / -1 }
+.library-grid { margin-top:20px;gap:18px }
+.field-source { display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;padding:17px 18px;border:1px solid var(--line);border-radius:13px;background:white;line-height:1.65 }
+.source-meta { gap:8px;color:var(--sub);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums }
+.source-meta span { background:#e8f0e8;color:#22543e;font-weight:700;border-radius:5px;padding:2px 7px;font-size:12px }
+.post .source-meta span { background:#faece7;color:#a04625 }
+.field-source h4 { font-size:16px;margin:10px 0 0;line-height:1.5 }
+.field-source .note-title { color:var(--sub);font-size:13px;margin-top:4px }
+.field-source p { color:#385048;font-size:14px;margin-top:9px }
+.field-source .apply { margin:10px 0 15px }
+.apply b { margin-right:7px;color:#884720;font-size:13px }
+.note-links { margin-top:auto;gap:7px 15px; border-top:1px solid #e7ebe6; padding-top:12px }
+.note-links a,.model-box a,.source-jump,.note-links button { color:var(--green);font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:2px }
+.note-links a { text-decoration:underline;text-underline-offset:3px }
+.note-links button { color:#5e685f;font-weight:500 }
+.note-links button:hover,.source-jump:hover,.field-source a:hover { color:#ab4c1e }
+.note-links input { max-width:100%;padding:3px }
+.source-jump { margin-top:14px;align-self:flex-start;background:#edf2eb;padding:6px 10px;border-radius:7px }
+.details .source-grid { grid-template-columns:minmax(0,1fr) }
+.details .field-source { padding:13px;background:#fafbf8 }
+.details .field-examples h4 { font-size:15px }
+@media (min-width:851px) and (max-width:1070px) { nav { gap:14px } nav button { font-size:14px } }
+@media (max-width:970px) { #workspace:not(.single) .source-grid {grid-template-columns:1fr} }
+@media (max-width:700px) {
+  .source-grid { grid-template-columns:minmax(0,1fr);gap:12px }
+  .reading-menu { padding:12px;gap:8px }
+  .reading-menu button {flex:1;padding:7px;font-size:13px}
+  .field-source {padding:14px}
+  .lesson .field-source {padding:13px;border-radius:10px}
+  .lesson .source-meta {font-size:12px}
+  .note-links {gap:9px 12px}
+  .note-links button,.note-links a {font-size:13px}
+  .topic-tabs {gap:5px}
+  .topic-tabs button {font-size:12px}
+}
+@media (max-width:600px){
+  nav { gap:0; justify-content:space-between; }
+  nav button { font-size:clamp(12px,3.3vw,14px);letter-spacing:0; }
+  .details .field-source {padding:10px}
+}
