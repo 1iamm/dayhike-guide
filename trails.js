@@ -17,7 +17,7 @@ const unique=values=>[...new Set(values)];
 const choices=(name,values,chosen)=>values.map((v,i)=>'<button data-'+name+'="'+i+'" aria-pressed="'+(chosen===i)+'">'+(name==='grade'&&i?'<i>L'+i+'</i>':'')+v+'</button>').join('');
 const groups=trips.map(([title,ids,town,season,plan],i)=>{
   const stops=unique(ids).map(id=>walks[id]);
-  return {title,id:walks.length+i,stops,end:walks[ids.at(-1)],days:plan.length,season,plan,
+  return {title,id:walks.length+i,stops,dayWalks:ids.map(id=>walks[id]),end:walks[ids.at(-1)],days:plan.length,season,plan,
     city:stops[0].city.split(' ')[0]+' '+town,grade:Math.max(...stops.map(s=>s.grade))};
 });
 const all=walks.concat(groups);
@@ -175,19 +175,20 @@ function show(title,html){
  if(!sheet.open)sheet.showModal();
  sheet.scrollTop=0;
 }
-function openItem(s){
+function openItem(s,packDay=0){
  const a=out(s),z=home(s);
  const ret=railLegs[z.transfer[0]]?.[0];
  const retTime=duration(returnTime(s));
  const schedule=stayPlan(s);
  const tip=s.id===32?'出发前查看两省公告。只走无冰开放段，冬季不进清凉峰。':'步行时长不含吃逛和排队。徒步前先查封山、日落与末班接驳。';
  const plan='<div class="schedule">'+schedule.map((t,i)=>'<div><b>'+(s.days===1?['出发','回程'][i]:'D'+(i+1))+'</b><span>'+t+'</span></div>').join('')+'</div>';
- show(s.title,'<div class="tools"><span>L'+s.grade+' · '+s.city+' · '+dayLabels[s.days]+'</span><button data-share>复制链接</button>'+favorite(s)+'</div>'+
+ show(s.title,'<div class="tools"><span>L'+s.grade+' · '+s.city+' · '+dayLabels[s.days]+'</span><button data-kit-jump>带什么 ↓</button><button data-share>复制链接</button>'+favorite(s)+'</div>'+
  '<p class="summary">'+s.season+'</p><div class="times"><div>去程估算<b>'+transit(s)+'</b></div><div>'+(ret?ret+'站返沪':'返程')+'估算<b>'+retTime+'</b></div></div>'+
  '<small>'+(a.transfer[0]<0?'上海人民广场往返，市内按所列方式估算。':'上海人民广场 ⇄ 目的地，含候车与接驳。按同类车次估返程。')+'</small>'+
  '<details class="refs"><summary>去程交通及分段时间</summary>'+rail(a)+'</details>'+plan+
- (s.days===1?'<p class="daySum">往返交通＋徒步约 <b>'+wholeDay(s)+'</b>，另加午餐和休息时间。</p>':'')+'<small>'+tip+'</small>'+guidance+parts(s).map(waypoint).join('')+
+ (s.days===1?'<p class="daySum">往返交通＋徒步约 <b>'+wholeDay(s)+'</b>，另加午餐和休息时间。</p>':'')+'<small>'+tip+'</small>'+guidance+routePacking.render(s,packDay)+parts(s).map(waypoint).join('')+
  '<p class="fine">图片取自 Wikimedia Commons，点击照片可查看原图和署名。影像季节及视频走法可能不同，视频按公开简介选取。两步路游记如附轨迹，使用前核对起终点和开放范围。</p>');
+ if(packDay)routePacking.jump(sheet);
 }
 function help(){
  show('怎样读这张路线表','<div class="help"><h3>先看当天有多少时间</h3><p>市内按人民广场至入口的交通估算。跨城按到虹桥和候车 70–95 分钟，加常见动车时长和末段交通估算。接驳可能用到出租车。</p>'+
@@ -209,11 +210,15 @@ function readHash(){
  state.star=h.get('star')==='1';
  state.table=h.get('table')==='1';
  render();
- if(h.has('open')&&/^\d+$/.test(h.get('open'))&&all[+h.get('open')])openItem(all[+h.get('open')]);
+ if(h.has('open')&&/^\d+$/.test(h.get('open'))&&all[+h.get('open')]){
+  const s=all[+h.get('open')],day=Number(h.get('pack'));
+  openItem(s,Number.isInteger(day)&&day>=1&&day<=s.days?day:0);
+ }
  else if(sheet.open)sheet.close();
 }
 function update(){sync();render()}
 function gotoFilters(){el('.cover').scrollIntoView({block:'start'})}
+routePacking.bind(sheet);
 document.addEventListener('click',async e=>{
  let b=e.target.closest('button');
  if(!b){
