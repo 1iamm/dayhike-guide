@@ -1,20 +1,10 @@
 'use strict';
-const el = s => document.querySelector(s);
-const sheet = el('#sheet');
-const grades = ['全部难度','平地漫步','轻松登高','山地进阶','长线挑战'];
-const about = ['','公园、湖岸或村巷，方便随时折返','短坡和石阶为主，可分段休息','连续爬升、长距离或高处栈道，先看撤退点','需山路经验、充足日照和稳定干燥天气'];
-const regions = ['上海','江苏','浙江','安徽','江西'];
-const dayLabels = ['全部天数','1 天往返','2 天 1 晚','3 天 2 晚'];
 const captions = [
  '顺游 · 朱家角','徐汇滨江','共青森林公园','崇明东滩','盘门景区','无锡蠡湖','南京玄武湖','西溪湿地','嘉兴南湖','宁波东钱湖','黟县宏村','松江佘山','苏州天平山','常熟虞山','南京栖霞山','锡惠与古镇','杭州九溪','莫干山','临海古城墙','香炉峰旧影 / 大禹陵','休宁齐云山','南通狼山','灵岩山与木渎','苏州穹窿山','南京紫金山','龙井村一带','亭溪岭古道','顺游 · 余姚龙泉山','顺游 · 仓桥直街','顺游 · 新昌大佛寺','雁荡山峰林','顺游 · 衣裳街','徽杭古道','北高峰','苏州太湖岸边','浦口老山山麓','顺游 · 宁波老外滩','宁海前童','龙门古镇','渔梁坝与古城','陆家嘴远景','南山与西津渡','仙居神仙居','诸暨五泄','桐庐城区','宣城敬亭山','婺源篁岭','杭州宝石山','天马山护珠塔','吴淞炮台湾','临港滴水湖','世博文化公园','长风公园','顺游 · 金泽古镇','顺游 · 奉贤博物馆','浦江郊野公园'
 ];
 const altLabel = {19:'周边 · 大禹陵',22:'顺游 · 木渎',27:'梁弄大糕',36:'顺游 · 天一阁',41:'顺游 · 西津渡'};
 const videoNames = {17:'莫干山概览',19:'香炉峰山顶',23:'上真观航拍',24:'紫金山天文台',26:'横溪周边',27:'燕窝古道另一走法',29:'十九峰与大佛寺',35:'老山山脚',36:'九峰山周边车行',37:'前童古镇活动'};
-const markers = {48:'小山练杖',51:'先查预约',54:'红杉季',0:'先预约',3:'观鸟季',11:'新手试走',13:'务必早到',16:'溪谷慢行',22:'晴天走',24:'索道检修',25:'冬茶园',32:'无冰再走',33:'只走前段',42:'先核索道'};
-const attr = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const external=(u,t,cls='')=>'<a class="'+cls+'" href="'+attr(u)+'" rel="noopener noreferrer" target="_blank">'+attr(t)+' ↗</a>';
-const unique=values=>[...new Set(values)];
-const choices=(name,values,chosen)=>values.map((v,i)=>'<button data-'+name+'="'+i+'" aria-pressed="'+(chosen===i)+'">'+(name==='grade'&&i?'<i>L'+i+'</i>':'')+v+'</button>').join('');
+const markers = {48:'小山练杖',51:'先查预约',54:'红杉季',0:'先预约',3:'观鸟季',11:'新手试走',13:'务必早到',16:'溪谷慢行',22:'晴天走',24:'核对索道',25:'冬茶园',32:'无冰再走',33:'只走前段',42:'先核索道'};
 const groups=trips.map(([title,ids,town,season,plan],i)=>{
   const stops=unique(ids).map(id=>walks[id]);
   return {title,id:walks.length+i,stops,dayWalks:ids.map(id=>walks[id]),end:walks[ids.at(-1)],days:plan.length,season,plan,
@@ -30,9 +20,6 @@ function picture(item){
 }
 function heroIndex(i){return [1,6,16,17,20,23,25,30,35].includes(i)?1:0}
 const cap=(i,j)=>j===1&&altLabel[i]?altLabel[i]:captions[i];
-function photo(i,j=heroIndex(i),lazy=true){
-  return '<img src="scenes/'+i+'-'+j+'.jpg" decoding="async" '+(lazy?'loading="lazy"':'')+' alt="'+attr(cap(i,j))+'">';
-}
 function map(s,keyword){
  const city=s.city.split(' ')[0]==='上海'?'上海':s.city.split(' ')[1];
  return 'https://uri.amap.com/search?keyword='+encodeURIComponent(keyword)+'&city='+encodeURIComponent(city)+'&callnative=0';
@@ -49,11 +36,6 @@ function total(s,back=false){
 }
 const clock = m=>m<60?m+'分':Math.floor(m/60)+'小时'+(m%60?m%60+'分':'');
 const duration = ([min,max])=>clock(Math.floor(min/5)*5)+'–'+clock(Math.ceil(max/5)*5);
-const transit = item=>duration(total(out(item)));
-function wholeDay(item){
- const there=total(item), back=total(item,true), walk=item.hours.split('–').map(Number);
- return duration(there.map((m,i)=>m+back[i]+(walk[i]||walk[0])*60));
-}
 function returnTime(item){
  // The three-day Wuyuan itinerary ends in town instead of at the cable car.
  if(item.id===75)return [70+175+30,95+220+45];
@@ -70,94 +52,12 @@ function range(item,key){
  },[0,0]);
  return sum[0]===sum[1]?String(sum[0]):sum.map(n=>+n.toFixed(1)).join('–');
 }
-function distance(item){return range(item,'km')+' km'}
-function walking(item){return range(item,'hours')+' 小时'}
 const winterPicks=[0,3,7,11,16,18,22,25,27,28,31,39,47,48,49,51,54,55,56,57,58,60,63,64,67,71,73];
-const state={winter:false,days:0,grade:0,province:'',city:'',ride:0,query:'',star:false,table:false};
-let favorites=[];
-try {const a=JSON.parse(localStorage.getItem('dayhike.routes'));if(Array.isArray(a))favorites=a.filter(i=>all[i])}catch{}
-function favorite(item){
- const chosen=favorites.includes(item.id);
- return '<button data-save="'+item.id+'" class="bookmark" aria-label="'+(chosen?'取消收藏':'收藏')+item.title+'" aria-pressed="'+chosen+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="'+(chosen?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>';
-}
-function video(s,short=false){
- return external(s.film,'▷ '+(short?'看视频':(s.film.includes('douyin')?'抖音':'B 站')+' · '+(videoNames[s.id]||s.title.split(' · ')[0])),'watchfilm');
-}
-function card(s){
- let img=picture(s),j=heroIndex(img),combo=!!s.stops;
- return '<article class="walk"><div class="land"><button data-open="'+s.id+'" aria-label="查看 '+s.title+'">'+photo(img,j)+'</button>'+
- '<span class="badge">'+dayLabels[s.days]+(combo?' · 组合':'')+'</span>'+favorite(s)+'<small>'+cap(img,j)+'</small></div>'+
- '<div class="walkbody"><div class="loc">'+s.city.replace(' ',' / ')+(markers[s.id]?'<em>'+markers[s.id]+'</em>':'')+'</div>'+
- '<h4><button data-open="'+s.id+'">'+s.title+'</button></h4>'+
- '<p class="numbers">'+(combo?'合计约 ':'约 ')+distance(s)+'<span></span>'+walking(s)+'</p>'+
- '<p class="travel">上海出发 <b>'+transit(s)+'</b> / 单程</p>'+
- (s.days===1?'<p class="travel">往返＋徒步 <b>'+wholeDay(s)+'</b></p>':'')+
- '<p class="view">'+s.season+'</p><div class="cardfoot">'+video(walks[img],true)+'<button data-open="'+s.id+'">行程与吃逛　→</button></div></div></article>';
-}
-function compare(arr){
- return '<div class="chart"><table><thead><tr><th>市区 / 行程</th><th>天数</th><th>单程估算</th><th>步行里程</th><th>徒步时间</th><th>顺路逛</th></tr></thead><tbody>'+arr.map(s=>'<tr><td><small>'+s.city+'</small><button data-open="'+s.id+'">'+s.title+' ↗</button></td><td>'+s.days+' 天</td><td>'+transit(s)+'</td><td>'+distance(s)+'</td><td>'+walking(s)+'</td><td>'+out(s).visit+'</td></tr>').join('')+'</tbody></table></div>';
-}
-const cities=p=>unique(walks.filter(s=>!p||s.city.startsWith(p)).map(s=>s.city.split(' ')[1]));
-function select(id,list,label){
- el('#'+id).innerHTML='<option value="">'+label+'</option>'+list.map(s=>'<option>'+s+'</option>').join('');
- el('#'+id).value=state[id];
-}
-function sync(){
- const p=new URLSearchParams();
- for(let [k,v] of Object.entries(state))if(v)p.set(k,v===true?'1':v);
- history.replaceState(null,'',location.pathname+location.search+(p.size?'#'+p:''));
-}
-function render(){
- const subset=all.filter(s=>
-  (!state.winter||winterPicks.includes(s.id))&&(!state.star||favorites.includes(s.id))&&(!state.days||s.days===state.days)&&
-  (!state.grade||s.grade===state.grade)&&s.city.startsWith(state.province)&&
-  (!state.city||parts(s).some(a=>a.city.endsWith(state.city)))&&
-  (!state.ride||peakTravel(s)<=state.ride)&&
-  (!state.query||[s.title,s.city,s.season,...parts(s).map(a=>[a.title,a.city,a.eat,a.visit,a.shop,...a.path].join(' '))].join(' ').includes(state.query.trim())));
- el('#winter').setAttribute('aria-pressed',state.winter);
- el('#days').innerHTML=choices('days',dayLabels,state.days);
- el('#levels').innerHTML=choices('grade',grades,state.grade);
- select('province',regions,'全部地区');select('city',cities(state.province),'全部市区');
- el('#ride').value=state.ride;
- el('#query').value=state.query;
- el('#saved').textContent=(state.star?'全部路线':'我的收藏')+' '+favorites.length;
- el('#saved').setAttribute('aria-pressed',state.star);
- el('#tableMode').textContent=state.table?'看图卡':'对比表';
- el('#tableMode').setAttribute('aria-pressed',state.table);
- const n=subset.filter(s=>!s.stops).length;
- el('#quantity').textContent=n+' 条路线 · '+(subset.length-n)+' 套组合';
- el('#content').innerHTML=[1,2,3,4].map(g=>{
-  let byGrade=subset.filter(s=>s.grade===g);
-  if(!byGrade.length)return '';
-  return '<section class="batch g'+g+'"><div class="groupHeading"><h2><i>L'+g+'</i>'+grades[g]+'</h2><span>'+about[g]+'</span></div>'+
-   regions.map(p=>{
-    let rows=byGrade.filter(s=>s.city.startsWith(p));
-    if(!rows.length)return '';
-    const placeOrder=unique(rows.map(s=>s.city));
-    rows.sort((a,b)=>placeOrder.indexOf(a.city)-placeOrder.indexOf(b.city)||a.days-b.days);
-    return '<section class="area"><h3>'+p+' <small>'+rows.length+'</small></h3>'+
-     (state.table?compare(rows):'<div class="walks">'+rows.map(card).join('')+'</div>')+'</section>';
-   }).join('')+'</section>';
- }).join('')||'<div class="empty"><h2>'+(state.star&&!favorites.length?'还没有收藏的路线':'没有符合条件的行程')+'</h2><p>可缩小搜索词或放宽交通时间。</p><button class="green" data-reset>查看全部</button></div>';
-}
-function stayPlan(s){
- if(s.plan)return s.plan;
- if(s.days===1)return ['从人民广场出发，'+s.local+'。','走 '+walking(s)+'左右。'+s.stay+'。'];
- if(s.id===32)return [
- '乘早班车到绩溪北，转车上山。住'+s.stay+'。',
- '尽早从安徽入口起步。永来村出口提前约车回绩溪县城，跨省山路另留 1.5–2.5 小时，住县城。',
- '上午去绩溪博物馆或老街，午餐后从绩溪北返沪，别把穿越压在赶车当天。'];
- return ['从上海到'+railLegs[s.transfer[0]][0]+'站。住'+s.stay+'。','早起走主线约 '+walking(s)+'，按返程时长选回沪车次。'];
-}
 function rail(s){
  let [k,l,h]=s.transfer;
  if(k<0)return s.local;
  let [stop,a,b,url]=railLegs[k];
  return '<div class="transit"><div>到虹桥＋候车<b>70–95 分</b></div><div>虹桥 → '+stop+'<b>'+a+'–'+b+' 分</b></div><div>当地接驳<b>'+l+'–'+h+' 分</b></div></div><div class="links">'+s.local+external(url,'车程参考')+'</div>';
-}
-function images(s){
- return '<div class="gallery">'+photoCredits[s.id].map(([title,page,lic,url,author],j)=>
- '<figure><a href="'+attr(page)+'" target="_blank" rel="noopener noreferrer">'+photo(s.id,j,false)+'</a><figcaption>'+cap(s.id,j)+' · '+external(page,author||title)+' '+(url?external(url,lic):'公有领域')+'</figcaption></figure>').join('')+'</div>';
 }
 const sideTrips = {
  0: "从放生桥走到北大街，看水巷里的摇橹船和临河茶馆，傍晚桥灯亮起再走回码头",
@@ -217,103 +117,151 @@ const sideTrips = {
  54: "奉贤博物馆看南上海地方史和临展，馆外可看金海湖，先查闭馆日",
  55: "商场适合作为浦江镇行程的室内收尾，吃顿饭、补给，再转地铁返程"
 };
-function waypoint(s){
- let key=s.city+' '+s.title.split(' · ')[0];
- let track=s.links.find(a=>a[1].includes('2bulu.com'));
- return '<section class="point"><h3>'+s.title+'</h3>'+images(s)+'<div class="walkrow">约 '+s.km+' km 　/　 '+s.hours+' 小时</div><div class="steps">'+s.path.map(t=>'<span>'+t+'</span>').join('')+'</div>'+
- '<p class="caution">'+s.note+'</p><div class="links">'+external(map(s,s.path[0]),'高德看起点')+video(s)+(track?external(track[1],'两步路参考'):'')+
- external('https://www.douyin.com/search/'+encodeURIComponent(key+' 徒步 冬天')+'?type=video','搜更多视频')+external('https://www.xiaohongshu.com/search_result?keyword='+encodeURIComponent(key+' 12月 徒步'),'小红书搜近况')+'</div>'+
- '<div class="around"><div><b>吃</b>'+external(map(s,s.eat.split('、')[0]),s.eat)+'</div><div><b>逛</b>'+external(map(s,s.visit),s.visit)+'</div><div><b>带</b>'+s.shop+'</div></div>'+
- '<p class="localnote"><b>顺路去'+s.visit+'</b>　'+sideTrips[s.id]+'。</p>'+
- '<details class="refs"><summary>路线资料与当地玩法</summary>'+
- [...s.links,...(s.more?[s.more]:[])].map(([title,u])=>external(u,title)).join('')+'</details></section>';
+
+// Per walk: preferred months, round-trip fares and local rides, park allowance,
+// scenery, classic status, terrain and a decision to make on this outing.
+const weekends=[
+["11-12",[50,120],[0,40],4,3,"林地","水上森林是当天重点，先确认进园时段。若还想去朱家角，把午饭留给古镇"],
+["3-5,10-2",[10,30],[0,120],3,4,"江岸","从北向南沿江走，先选一家想看的展。晚到就从西岸美术馆开始，终点吃饭"],
+["3-5,10-12",[10,40],[0,20],4,4,"林地","想拍树影先走林湖小环，想野餐再回草地。大学路与公园分开，留出转车时间"],
+["11-3",[100,210],[40,100],4,4,"湿地","以观鸟台为折返点，早起先查桥隧拥堵和风，回程不再绕岛去西边"],
+["3-5,10-2",[85,175],[0,60],4,5,"城市","沿西南城河一路向北，不用回盘门取行李。可先寄存在苏州站，阊门出来再取"],
+["3-5,10-12",[130,240],[0,30],4,3,"湖岸","风小时先去长廊看水面，午后走到渔父岛。留力去南长街，不必把湖岸走完"],
+["3-5,10-12",[210,350],[0,50],4,5,"湖岸","先看城墙再沿湖向北，赶车就在南京站结束。若车票写南京南，需另外过城"],
+["3-5,10-1",[190,330],[0,130],4,5,"湿地","想拍水巷先去河渚街，赶时间沿福堤走。坐船就减少步行路段，别同时排满"],
+["3-5,10-1",[85,165],[0,60],4,4,"湖岸","整圈不必坐船。想进纪念馆就把它放在闭馆前，最后从南湖天地回车站"],
+["3-5,10-12",[320,530],[0,50],4,3,"湖岸","高铁到宁波，先在老城住下，傍晚去老外滩。次日去钱堤，取舍韩岭和回程车次"],
+["3-5,10-12",[450,720],[100,180],5,5,"古村","先在宏村放好行李，傍晚绕南湖。次日早看月沼，退房后再去卢村，向司机约好返站时间"],
+["3-5,10-2",[20,70],[0,40],3,5,"山路","先走西佘山试鞋和背包，再决定东佘山。想进广富林就把第二座山换成园区参观"],
+["3-5,10-12",[110,220],[25,70],4,5,"山路","先逛古枫林和园林，脚感好再上石阶。周末高峰给木渎留时间，别把两个园林都排满"],
+["3-5,10-12",[120,260],[0,80],4,4,"山路","早班车接短途车。先核对开放入口和完走时间，抵达太晚只走景区短段，不硬赶整圈"],
+["3-5,10-12",[260,430],[40,110],4,5,"山路","抵南京后先逛玄武湖，住南京站附近。次日把上午留给栖霞山，午后有余量再去博物院"],
+["3-5,10-12",[115,215],[40,130],4,5,"园林","先看寄畅园和二泉，再决定是否上锡山，留一顿饭给惠山古镇"],
+["3-5,10-12",[190,340],[0,30],4,5,"山路","从九溪往龙井走，登高量比山脊线小。雨后先看溪石再决定是否继续，龙井村吃午饭"],
+["3-6,9-12",[240,450],[80,200],4,5,"山路","先到庾村看老车站和咖啡馆，住山脚。次早轻装换乘上山，走完剑池先回换乘点"],
+["3-5,10-2",[350,560],[50,120],4,5,"山路","先在紫阳街一带安顿，逛东湖、吃小吃。次日上午从揽胜门上城墙，在兴善门下取行李"],
+["3-5,10-12",[230,420],[0,60],4,3,"山路","先逛书圣故里和仓桥直街，住越城。次早到炉峰禅寺，原路下山后在市区取行李"],
+["3-5,10-12",[440,750],[60,180],4,5,"山路","抵达先逛登封桥、横江，住齐云山镇。次日沿古道上月华天街，体力不足就少走支线"],
+["3-5,10-12",[160,285],[40,100],3,4,"山路","石阶集中在前半程，先登高看江。下午濠河和滨江公园二选一，给返站留时间"],
+["3-5,10-12",[120,270],[0,70],4,5,"山路","两端不同，先谈好白马涧端接车。赶不上白天的完整窗口就改灵岩山原路往返"],
+["3-5,10-12",[130,260],[50,130],4,4,"山路","从北门按乾隆御道上行，到上真观核对时间。若走长环，就取消额外吃逛"],
+["3-5,10-12",[240,420],[0,70],4,5,"山路","住玄武湖附近，第一天下午只走城墙脚下。次日太平门进出，先按无索道准备"],
+["3-5,10-12",[210,370],[0,40],4,5,"山路","龙井进、云栖出，重物寄车站。登上三分叉就看返程时间，再决定穿越还是原路回"],
+["3-5,10-12",[370,610],[0,50],4,3,"山路","先在鄞州入住，去南塘老街吃晚饭，约好次日接送。早起走双古道，环回后直接返站"],
+["3-5,10-12",[300,495],[0,35],4,3,"山路","到余姚后先在老城逛阳明古镇，住城区。次日从梅家埭起步，环回后再取行李"],
+["3-5,10-12",[265,470],[0,50],4,4,"山路","先在越城住下，预定上灶送达和青坛接回。次日沿旧石路越岭，留足从终点到北站的车程"],
+["3-5,10-12",[275,490],[80,200],4,4,"山路","住新昌县城，第一天大佛寺和老街二选一。次早核对栈道开放与验票口，走完峡谷回站"],
+["3-5,10-12",[450,700],[100,230],5,5,"山路","首日在响岭头住下，确认次日景交。次早方洞进、灵岩出，另留时间回住处取行李"],
+["3-5,10-12",[190,380],[0,50],4,3,"山路","先逛衣裳街或小西街，住湖州老城。次早包车或约车到妙西，按小环走完回原入口接车"],
+["3-5,10-11",[520,900],[60,130],4,5,"山路","第一天先到伏岭住下。次日专心穿越，提前安排永来村跨省接回，第三天从绩溪返沪"],
+["3-5,10-12",[230,420],[0,50],4,5,"山路","住黄龙一带，第一天只走青芝坞。次日清早上老和山，北高峰是第一处进度检查点"],
+["3-5,10-12",[180,330],[30,95],4,3,"山路","首日先去陆巷看老宅，住东山镇。次早从雨花胜境起步，午后留足从太湖边回苏州站的时间"],
+["3-5,10-12",[285,480],[0,70],3,3,"林地","住浦口，首日去老站外围，先查森林防火管控。次早从检查站起步，终点就近换车"],
+["3-5,10-12",[350,585],[25,90],4,3,"山路","第一晚住宁波老城，白天看天一阁或晚上逛老外滩。次日去北仑网岙，走到龙潭即回"],
+["3-5,10-12",[340,540],[45,100],4,4,"古村","第一天先到前童安顿，傍晚沿水圳逛巷子。第二天早看古宅和民俗馆，午后返宁海站"],
+["3-5,10-12",[225,390],[40,110],4,4,"古村","第一晚住富阳城区，沿富春江慢走。次早去龙门看宗祠和溪岸，老街午餐后返回"],
+["3-5,10-12",[385,625],[0,100],4,5,"古村","住古城南门附近，先看许国石坊和斗山街。次日慢走渔梁街，在岸上看坝，午后返站"],
+["3-5,10-2",[10,40],[0,30],4,4,"江岸","沿浦东一侧向南，先决定是否要走完全程。若在陆家嘴停留较久，东昌路就适合收队"],
+["3-5,10-12",[205,350],[0,70],4,3,"林地","先走南山绿道，想进单独收费区就少排一处古街。结束后从西入口转车去西津渡"],
+["3-5,10-12",[390,650],[150,330],5,5,"山路","住白塔镇或景区边，首晚确认南北门接驳。次日南门上、北门下，余力不足就取消顺游"],
+["3-5,10-12",[255,425],[65,130],4,4,"山路","住诸暨城区，先逛西施故里。次日进景区先确认返程船班，按码头时间决定走几级瀑布"],
+["3-5,10-12",[230,400],[45,100],4,4,"山路","住桐庐县城，第一天傍晚沿富春江散步。次日先走峡谷，光线好的上午拍潭水"],
+["3-5,10-12",[260,425],[0,90],4,4,"山路","到宣城先看谢朓楼，住市区。次日从东大门穿茶园到独坐楼，再看是否继续登高"],
+["3-5,9-12",[500,850],[130,230],4,5,"古村","到婺源先确认返站接驳，住篁岭山下。次早到索道口，拍完天街和晒工坊就下山"],
+["3-5,10-12",[180,320],[0,35],4,5,"山路","从黄龙洞走小环，保俶塔附近看湖景，遇湿滑就把下半程换成北山街"],
+["3-5,10-2",[35,115],[10,40],4,3,"山路","不必把两座山都排进去。先从东门上到古塔，留足时间走回山脚，午后再决定去佘山"],
+["11-3",[15,60],[0,50],4,3,"湿地","迎江一段尽量白天走，风大就缩到矿坑花园。看船和看鸟都在护栏内完成"],
+["3-5,10-12",[20,85],[0,30],4,3,"湖岸","绕湖前先确认风力，想看天文馆就改短走，别把预约时段排在长距离步行之后"],
+["3-5,10-2",[10,40],[0,50],4,4,"山路","双子山按当天预约时段安排，其余园区前后调换。只想练台阶就把温室放到下次"],
+["3-5,10-2",[10,40],[0,35],4,4,"江岸","沿苏州河向东，曹杨路附近先检查脚感，再决定是否继续去千树和艺术园"],
+["3-5,10-12",[55,155],[0,30],4,3,"湖岸","先在元荡看桥和湖岸，再坐车到金泽吃饭。两处有转场，不把车行段计入徒步"],
+["11-12",[95,220],[40,110],4,4,"林地","上午入园先找杉林倒影，下午沿主路回入口。博物馆要另乘车，有余量再去"],
+["3-5,10-12",[15,65],[0,40],4,3,"林地","从林地开始，田园区是缩短行程的分岔点。滨江段走完仍要留出回地铁的时间"]
+];
+const localUpdates={
+ "0": [
+  "上海文旅 12 月 7 日记录了水上森林的橙红期。入园前单独核对杉林预约，别只看公园开放时间。",
+  "12 月杉林实况",
+  "https://www1.meet-in-shanghai.net/cn/news/qingxi-water-forest-has-become-popular-and-miracle-garden-is-open-for-free-the-weekly-cultural-and-tourism-lifestyle-shanghai-mini-tour-guide-is-here%E2%86%92-130970/"
+ ],
+ "12": [
+  "枫叶受风雨和温度影响。错过红叶时主看山石和园林，出发前查开放时段。",
+  "苏州游览参考",
+  "https://visitsuzhou.cn/zh-TW/places/tianping-mountain"
+ ],
+ "13": [
+  "常熟曾开行雄鹰线定制公交。班次和停靠点可能变化，出发前再核班次。",
+  "常熟市交通信息",
+  "https://www.changshu.gov.cn/zgcs/c100448/202503/bb4b0bfa48784d38bf1ef2580663e97e.shtml"
+ ],
+ "24": [
+  "紫金山索道 2026 年 12 月 7–21 日检修，验收后恢复。没有确认复运前按徒步上下安排。",
+  "管理局公告",
+  "https://zschina.nanjing.gov.cn/zszx/gsgg/202612/t20261207_6057775.html"
+ ],
+ "42": [
+  "2026 年 12 月首道门票有 9.9 元限时活动。先看余票和适用条件，索道等另计，预算按常规费用预留。",
+  "仙居新闻",
+  "https://www.rjxj.com.cn/xjxw/202611/Content_980599.shtml"
+ ],
+ "51": [
+  "双子山与温室花园分开安排，想看展和登山需分别核对开放与入场方式。",
+  "上海市政府导览",
+  "https://www.shanghai.gov.cn/pdwl/20260615/8efd0f10459e4c58bb3e82eabe7647d1.html"
+ ]
+};
+const costRange=arr=>'¥'+arr.map(fmt).join('–');
+function addRanges(arrays){
+ return arrays.reduce(([a,b],[lo,hi])=>[a+lo,b+hi],[0,0]);
 }
-const guidance='<div class="links"><a href="https://www.weather.com.cn/textFC/hd.shtml" target="_blank" rel="noopener">华东天气 ↗</a><a href="https://www.12306.cn/index/" target="_blank" rel="noopener">12306 ↗</a><a href="./#lessons-extras-8">离线地图</a><a href="./#prepare-packs">行前清单</a></div>';
-function show(title,html){
- sheet.innerHTML='<div class="dialoghead"><h2 id="sheetTitle">'+title+'</h2><button data-close aria-label="关闭">×</button></div>'+html;
- if(!sheet.open)sheet.showModal();
- sheet.scrollTop=0;
+function allowances(item){
+ const first=out(item),last=home(item);
+ const travel=[0,1].map(n=>Math.ceil((weekends[first.id][1][n]+weekends[last.id][1][n])/10)*5);
+ const transfer={56:[50,110],57:[25,65],58:[40,90],59:[35,95],60:[40,90],61:[60,150],62:[65,150],63:[75,160],64:[95,210],65:[55,120],66:[40,110],67:[55,125],68:[55,125],69:[80,180],70:[100,190],71:[190,360],72:[190,365],73:[95,200],74:[40,115],75:[60,165]};
+ const fees=addRanges(parts(item).map(s=>weekends[s.id][2]));
+ const stay=[110,260].map(n=>n*(item.days-1));
+ const meal=[45,115].map(n=>n*item.days);
+ const fare=addRanges([travel,transfer[item.id]||[0,0]]);
+ return [['往返与接驳',fare],['门票与景交',fees],['餐饮',meal],...((item.days>1&&item.id!==63)?[['住宿',item.id===56?[0,260]:stay]]:[])];
 }
-function openItem(s,packDay=0){
- const a=out(s),z=home(s);
- const ret=railLegs[z.transfer[0]]?.[0];
- const retTime=duration(returnTime(s));
- const schedule=stayPlan(s);
- const tip=s.id===32?'出发前查看两省公告。只走无冰开放段，冬季不进清凉峰。':'步行时长不含吃逛和排队。徒步前先查封山、日落与末班接驳。';
- const plan='<div class="schedule">'+schedule.map((t,i)=>'<div><b>'+(s.days===1?['出发','回程'][i]:'D'+(i+1))+'</b><span>'+t+'</span></div>').join('')+'</div>';
- show(s.title,'<div class="tools"><span>L'+s.grade+' · '+s.city+' · '+dayLabels[s.days]+'</span><button data-kit-jump>带什么 ↓</button><button data-share>复制链接</button>'+favorite(s)+'</div>'+
- '<p class="summary">'+s.season+'</p><div class="times"><div>去程估算<b>'+transit(s)+'</b></div><div>'+(ret?ret+'站返沪':'返程')+'估算<b>'+retTime+'</b></div></div>'+
- '<small>'+(a.transfer[0]<0?'上海人民广场往返，市内按所列方式估算。':'上海人民广场 ⇄ 目的地，含候车与接驳。按同类车次估返程。')+'</small>'+
- '<details class="refs"><summary>去程交通及分段时间</summary>'+rail(a)+'</details>'+plan+
- (s.days===1?'<p class="daySum">往返交通＋徒步约 <b>'+wholeDay(s)+'</b>，另加午餐和休息时间。</p>':'')+'<small>'+tip+'</small>'+guidance+routePacking.render(s,packDay)+parts(s).map(waypoint).join('')+
- '<p class="fine">图片取自 Wikimedia Commons，点击照片可查看原图和署名。影像季节及视频走法可能不同，视频按公开简介选取。两步路游记如附轨迹，使用前核对起终点和开放范围。</p>');
- if(packDay)routePacking.jump(sheet);
+function localPhotos(item){
+ const ids=unique([picture(item),...parts(item).map(s=>s.id)]);
+ return ids.flatMap(i=>photoCredits[i].map(([title,page,license,url,author],j)=>({
+    path:'scenes/'+i+'-'+j+'.jpg',caption:cap(i,j),title,page,license,url,author
+  })).sort((a,b)=>Number(b.path.endsWith('-'+heroIndex(i)+'.jpg'))-Number(a.path.endsWith('-'+heroIndex(i)+'.jpg'))));
 }
-function help(){
- show('怎样读这张路线表','<div class="help"><h3>先看当天有多少时间</h3><p>市内按人民广场至入口的交通估算。跨城按到虹桥和候车 70–95 分钟，加常见动车时长和末段交通估算。接驳可能用到出租车。</p>'+
- '<p>单程筛选按去、回两段估算的较大上限。组合按上海到首站、末站回上海计算，中间转场在每日安排中另列。时间不含额外吃逛、索道排队与意外堵车。请按 12306 和实时导航留余量。</p>'+
- '<h3>冬日只走常规开放段</h3><p>按最难一天分级。「12 月优先」侧重杉林、观鸟和低山晴天路线，未核实每日开放与叶色。公里数和徒步用时是所选路段的规划区间，组合只计列出的主步道。实地路标优先，地图链接用于找入口，不能替代离线轨迹。</p>'+
- '<p>先核实防火、预约、施工与步道状态。至少提前日落 1 小时出山，遇结冰、浓雾、大风或管控就改行程。周边吃逛可能需要另乘车。</p>'+guidance+
- '<div class="links">'+external('https://www.sport.gov.cn/dszx/n5414/c29267469/content.html','冬季登山安全')+'</div><p>整理于 2026 年 12 月 14 日。照片按来源署名，视频按公开标题和简介选取。外部网站可能需要 App 或登录。</p></div>');
-}
-function readHash(){
- const h=new URLSearchParams(location.hash.slice(1));
- for(let k of ['grade','days','ride'])state[k]=Number(h.get(k))||0;
- if(!grades[state.grade])state.grade=0;
- if(!dayLabels[state.days])state.days=0;
- if(![0,120,180,240,300].includes(state.ride))state.ride=0;
- state.province=regions.includes(h.get('province'))?h.get('province'):'';
- state.city=cities(state.province).includes(h.get('city'))?h.get('city'):'';
- state.query=h.get('query')||'';
- state.winter=h.get('winter')==='1';
- state.star=h.get('star')==='1';
- state.table=h.get('table')==='1';
- render();
- if(h.has('open')&&/^\d+$/.test(h.get('open'))&&all[+h.get('open')]){
-  const s=all[+h.get('open')],day=Number(h.get('pack'));
-  openItem(s,Number.isInteger(day)&&day>=1&&day<=s.days?day:0);
+function commonMonths(rows){
+ const valid=Array.from({length:12},(_,i)=>i+1).filter(m=>rows.every(r=>monthFits(r[0],m)));
+ const merged=[];
+ for(const i of valid){
+  const prev=merged.at(-1);
+  if(prev&&prev[1]===i-1)prev[1]=i;else merged.push([i,i]);
  }
- else if(sheet.open)sheet.close();
+ return merged.map(([a,b])=>a===b?String(a):a+'-'+b).join(',');
 }
-function update(){sync();render()}
-function gotoFilters(){el('.cover').scrollIntoView({block:'start'})}
-routePacking.bind(sheet);
-document.addEventListener('click',async e=>{
- let b=e.target.closest('button');
- if(!b){
-  if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}
-  return;
- }
- const d=b.dataset;
- if(d.open!==undefined){
-  let p=new URLSearchParams(location.hash.slice(1));p.set('open',d.open);
-  history.pushState({modal:true},'','#'+p);openItem(all[+d.open]);
- }else if(d.close!==undefined)sheet.close();
- else if(d.share!==undefined){
-  try{await navigator.clipboard.writeText(location.href);b.textContent='已复制'}catch{b.outerHTML='<input readonly aria-label="行程地址" value="'+attr(location.href)+'">'}
- }else if(d.save!==undefined){
-  let id=+d.save;
-  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-  try{localStorage.setItem('dayhike.routes',JSON.stringify(favorites))}catch{el('#saved').title='仅在本页保存'}
-  render();if(sheet.open)b.outerHTML=favorite(all[id]);
- }else if(d.grade!=null){state.grade=+d.grade;update()}
- else if(d.days!=null){state.days=+d.days;update()}
- else if(b.id==='winter'){state.winter=!state.winter;update()}
- else if(b.id==='tableMode'){state.table=!state.table;update()}
- else if(b.id==='method')help();
- else if(b.id==='saved'){state.star=!state.star;update();gotoFilters()}
- else if(b.id==='reset'||d.reset!=null){history.replaceState(null,'',location.pathname+location.search);readHash();gotoFilters()}
- else if(b.id==='top')gotoFilters();
+const localRoutes=all.map(item=>{
+ const pieces=parts(item),source=out(item),rows=pieces.map(p=>weekends[p.id]);
+ const [province,...cityParts]=item.city.split(' ');
+ const city=cityParts.join(' ').trim();
+ const budget=allowances(item),[low,high]=addRanges(budget.map(d=>d[1]));
+ const viewScore=Math.max(...rows.map(r=>r[3])),fame=Math.max(...rows.map(r=>r[4]));
+ const planDays=routePacking.daysFor(item),trailDays=planDays.filter(d=>d.hours);
+ const multi=trailDays.length>1;
+ const hours=range(item,'hours'),km=range(item,'km');
+ const maxH=Math.max(...trailDays.map(day=>Number(day.hours.split('–').at(-1))));
+ const walkingMins=hours.split('–').map(t=>+t*60);
+ const there=total(source),back=returnTime(item);
+ const door=[0,1].map(i=>there[i]+back[i]+(walkingMins[i]??walkingMins[0]));
+ const terrain=unique(rows.map(r=>r[5]));
+ const tags=unique([...terrain,...topics.filter((_,n)=>matches[n].test(pieces.map(p=>[p.title,p.path.join(''),p.season].join(' ')).join(' ')))]);
+ const extras=pieces.flatMap(p=>[p.title,p.city,p.eat,p.shop,p.visit,p.path.join(' '),sideTrips[p.id],p.season,p.note,weekends[p.id][6]]);
+ const region='内地';
+ const data={key:'w'+item.id,id:item.id,title:item.title,days:item.days,near:true,item,province,city,region,
+   place:province+'·'+city,diff:item.grade,viewScore,fame,saving:rateSavings(high),budget,low,high,there,back,door,
+   months:commonMonths(rows),multi,walkDays:trailDays.length,planDays,hours,maxH,km,terrain,tags,extras,
+   nearby:[source.visit,sideTrips[source.id],''],eat:source.eat,stroll:source.shop,view:item.season,
+   path:pieces.map(p=>p.path.join(' → ')).join(' / '),via:source.local,alert:markers[item.id]||'',
+   photos:localPhotos(item),videos:pieces.map(p=>[p.film,videoNames[p.id]||p.title]),
+   search:[item.plan?.join(' '),item.stay,source.local].join(' ')};
+ return completeRoute(data);
 });
-for(let k of ['province','city','ride']){
- el('#'+k).onchange=e=>{state[k]=k==='ride'?+e.target.value:e.target.value;if(k==='province')state.city='';update()};
-}
-el('#query').oninput=e=>{if(!e.isComposing){state.query=e.target.value;update()}};
-el('#query').oncompositionend=e=>{state.query=e.target.value;update()};
-sheet.addEventListener('close',()=>{
- if(!new URLSearchParams(location.hash.slice(1)).has('open'))return;
- if(history.state?.modal)history.back();else sync();
-});
-window.addEventListener('hashchange',readHash);
-window.addEventListener('scroll',()=>{el('#top').hidden=window.scrollY<520},{passive:true});
-readHash();

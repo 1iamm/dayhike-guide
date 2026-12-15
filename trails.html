@@ -2,53 +2,92 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173f35">
-<meta name="description" content="上海市内与江浙皖赣冬季轻装徒步。56 条路线，可按难度、省市、1–3 天和单程交通时间筛选，附实景图、视频、接驳和当地吃逛。">
-<title>上海出发，冬日徒步路线 ｜ 一日山行</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#143d34">
+<meta name="description" content="上海出发，一天往返、两天一晚、三天周末和国内外长假徒步。按假期、交通、难度和预算挑路线，查看沿途实景、装备和当地吃逛。">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>周末 1–3 天徒步 · 上海出发 ｜ 一日山行</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="trails.css?v=3">
+<link rel="stylesheet" href="atlas.css?v=6">
+<link rel="stylesheet" href="trails.css?v=6">
 </head>
-<body class="atlas">
-<header><div class="wrap bar">
-<a href="./" class="logo"><img src="mark.svg" alt="" width="43" height="42">一日山行</a>
-<nav><a class="trailnav on" aria-current="page" href="trails.html">周末徒步</a><a class="trailnav" href="holidays.html">长假徒步</a><a href="./#guide-packs">选购图鉴</a><a href="./#compare-packs">横向对比</a><a href="./#lessons-packs">使用教程</a><a href="./#notes-packs">视频笔记</a><a href="./#prepare-packs">出发检查</a></nav>
-<button class="green" id="saved" aria-pressed="false">我的收藏</button>
+<body>
+<header class="mast"><div class="wrap mast-content">
+<a href="./" class="logo"><img src="mark.svg" width="40" height="38" alt="">一日山行</a>
+<nav aria-label="主导航">
+<a aria-current="page" href="holidays.html">徒步路线</a><a href="./#guide-packs">装备选购</a><a href="./#compare-packs">型号对比</a><a href="./#lessons-packs">使用教程</a><a href="./#notes-packs">视频笔记</a><a href="./#prepare-packs">出发检查</a>
+</nav>
+<div class="actions"><button id="compare" aria-label="查看路线对比">对比</button><button id="saved" aria-pressed="false">收藏</button></div>
 </div></header>
 <main class="wrap">
-<section class="cover">
-<div class="overline">SHANGHAI &nbsp; / &nbsp; 2026 冬季篇</div>
-<h1>上海出发，周末去徒步</h1>
-<p>56 条轻装路线 · 沪苏浙皖赣 · 1 至 3 天</p>
-<div class="days" id="days"></div>
-<button class="pin" data-open="42">台州 · 神仙居　↗</button>
+<section id="hero" aria-label="推荐目的地">
+ <div id="backdrop"></div><div class="intro">
+ <div class="kicker" id="caption">上海出发　 /　 TRAIL ATLAS</div>
+ <h1 id="headline">徒步路线图鉴</h1>
+ <p id="leader">从当天往返到长线穿越，天数已含往返交通</p>
+ </div>
+ <div id="banner-control"><button id="location"></button><button data-cover="-1" aria-label="上一张封面"></button><button data-cover="1" aria-label="下一张封面"></button></div>
 </section>
-<section id="filters" aria-label="路线筛选">
-<div class="filtertop"><div class="levelbar" id="levels"></div><button id="winter" aria-pressed="false">12 月优先</button></div>
-<div class="options">
-<label class="lookup"><span aria-hidden="true">⌕</span><input aria-label="搜索路线和美食" id="query" type="search" placeholder="搜地名、古道或小吃"></label>
-<select id="province" aria-label="区域"><option value="">全部地区</option></select>
-<select id="city" aria-label="城市或区"><option value="">全部市区</option></select>
-<select id="ride" aria-label="单程交通时间上限"><option value="0">单程不限</option><option value="120">2 小时内</option><option value="180">3 小时内</option><option value="240">4 小时内</option><option value="300">5 小时内</option></select>
-<button id="reset">清空筛选</button>
+<div class="duration" id="duration" role="group" aria-label="按假期天数筛选">
+ <a href="trails.html#days=1">1 天往返</a><a href="trails.html#days=2">2 天 1 晚</a><a href="trails.html#days=3">3 天 2 晚</a>
 </div>
-<div class="readout"><strong id="quantity" aria-live="polite"></strong><button id="method">单程含候车、接驳　ⓘ</button><button id="tableMode" aria-pressed="false">对比表</button></div>
+<section id="panel" aria-label="筛选行程">
+ <div class="basic">
+  <label class="lookup"><span id="lens"></span><input type="search" id="query" autocomplete="off" aria-label="搜索路线、地区、吃逛" placeholder="搜路线、地名、景点或美食"></label>
+  <select id="region" aria-label="地区"></select>
+  <select id="place" aria-label="省份或国家"></select>
+  <select id="difficulty" aria-label="难度"></select>
+  <select id="month" aria-label="出发月份"></select>
+  <button id="moreFilters" aria-expanded="false" aria-controls="advanced">更多筛选</button>
+ </div>
+ <div id="advanced" hidden>
+  <label>人均预算上限<select id="budget"></select></label>
+  <label>主线步行<select id="walk"></select></label>
+  <label>沿途看什么<select id="tag"></select></label>
+  <label>当地玩法<select id="outing"></select></label>
+  <label>周末城市 / 区<select id="city"></select></label>
+  <label>周末单程交通<select id="ride"></select></label>
+  <label>当天往返＋步行<select id="hours"></select></label>
+  <label>周末行程类型<select id="kind"></select></label>
+ </div>
+ <div class="quickline"><div id="quick" role="group" aria-label="常用筛选"></div><button id="rules">预算与评分说明</button></div>
+ <div id="active" hidden></div>
 </section>
-<div id="content"></div>
-<noscript>请开启 JavaScript 以浏览和筛选路线。</noscript>
-<footer><p>2026 年 12 月 14 日整理 · 限白天开放、无冰雪的轻装路线。按日落倒推，至少提前 1 小时走出山道。寒潮、大风、结冰或封山时取消山线。</p>
-<p>路线和时长为规划参考。影像拍摄于不同季节，图源、作者与许可见各行程。收藏留在本机。</p>
-<a href="https://www.weather.com.cn/textFC/hd.shtml" target="_blank" rel="noopener">华东天气 ↗</a>
-<a href="https://www.12306.cn/index/" target="_blank" rel="noopener">铁路 12306 ↗</a>
-<a href="https://ghzyj.sh.gov.cn/gzdt/20261028/74af4e509813406980d7f1bd1e682a64.html" target="_blank" rel="noopener">上海郊野 100 条线路发布 ↗</a><a href="./#lessons-extras-8">离线地图教程</a><a href="./#prepare-packs">行前检查</a>
+<div class="result-bar">
+ <div class="counter"><strong id="summary" aria-live="polite"></strong><button id="clear">重置</button></div>
+ <div class="layout"><select id="order" aria-label="排序与分组"></select><div class="view-switch">
+ <button id="grid" aria-label="图卡" aria-pressed="true">图卡</button>
+ <button id="table" aria-label="对比表" aria-pressed="false">表格</button></div></div>
+</div>
+<div id="list"></div>
+<noscript>图鉴需要打开 JavaScript。可在浏览器开启后刷新查看。</noscript>
+<footer>
+ <h2>一日山行</h2>
+ <div>2026 年 12 月 15 日整理。路线节点和交通时长供规划，天数含上海往返。月份为通常适游窗口，实景拍摄季节和实际路段可能不同。</div>
+ <div>出发前查交通、天气、步道公告、入境规定和安全提醒。冰雪、露营或技术路线另做专项准备。</div>
+ <div class="links">
+  <a href="https://www.12306.cn/index/" target="_blank" rel="noopener">铁路 12306 ↗</a>
+  <a href="https://www.weather.com.cn/textFC/hd.shtml" target="_blank" rel="noopener">华东天气 ↗</a>
+  <a href="https://cs.mfa.gov.cn/aqtx/" target="_blank" rel="noopener">领事安全提醒 ↗</a>
+  <a href="https://www.sport.gov.cn/dszx/n5414/c29349451/content.html" target="_blank" rel="noopener">冬季登山安全 ↗</a>
+  <a href="https://ghzyj.sh.gov.cn/gzdt/20261028/74af4e509813406980d7f1bd1e682a64.html" target="_blank" rel="noopener">上海郊野线路 ↗</a>
+  <a href="./#prepare-packs">行前检查 →</a>
+ </div>
 </footer>
 </main>
-<button id="top" hidden aria-label="回到筛选">↑ 筛选</button>
+<div id="tray" hidden></div>
+<button id="up" hidden aria-label="返回天数和筛选">↑ 筛选</button>
 <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
 <script src="walks.js"></script>
 <script src="photos.js"></script>
 <script src="trips.js"></script>
-<script src="packing.js"></script>
-<script src="trails.js?v=3"></script>
+<script src="landscapes.js"></script>
+<script src="journeys.js"></script>
+<script src="route-core.js?v=6"></script>
+<script src="packing.js?v=6"></script>
+<script src="trails.js?v=6"></script>
+<script src="holidays.js?v=6"></script>
+<script src="route-detail.js?v=6"></script>
+<script src="atlas.js?v=6"></script>
 </body></html>
