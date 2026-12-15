@@ -51,6 +51,10 @@ for (const page of ['holidays.html','trails.html']) {
     assert.ok(run('hashKey(new URLSearchParams(routeUrl(entry,true).split("#")[1]).get("open"))===entry.key'),s.key);
     if(s.near){
       assert.equal(s.planDays.length,s.days,s.key);
+      if(s.days===1){
+        assert.ok(!s.budget.some(([key])=>key==='住宿'),s.key);
+        assert.ok(html.includes('当天往返，不计住宿')&&!html.includes('分摊住宿'),s.key);
+      }
       assert.ok(s.budget.length>=3&&s.door[1]>=s.door[0]&&s.maxH>0,s.key);
       assert.ok(html.includes('data-gear'),s.key);
     }

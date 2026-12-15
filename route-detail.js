@@ -101,7 +101,7 @@ function spend(s){
  return '<section class="segment"><h3>预算和评分</h3>'+
  (s.near?'<div class="budget-list">'+s.budget.map(([name,p])=>'<div><span>'+name+'</span><b>'+costRange(p)+'</b></div>').join('')+'</div>':'')+
  '<p class="bill">全程人均估算 <b>'+price(s)+'</b></p><small>'+
- (s.near?'按两人同行分摊住宿和打车。含普通餐饮，景区费用按所列主线预留，特展和自选项目另计。':'含上海往返、当地接驳、两人拼住、日常餐食及常规门票许可。签证、保险、装备、向导和额外项目另计。')+
+ (s.near?(s.days===1?'当天往返，不计住宿。打车按两人分摊。':'按两人同行分摊住宿和打车。')+'含普通餐饮，景区费用按所列主线预留，特展和自选项目另计。':'含上海往返、当地接驳、两人拼住、日常餐食及常规门票许可。签证、保险、装备、向导和额外项目另计。')+
  '费用为规划区间，节假日与实时票价可能偏高。</small>'+scores(s)+scoreGuide()+'</section>';
 }
 function gearKey(s){return 'dayhike.long-kit.v1.'+s.id}
