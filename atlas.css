@@ -458,3 +458,20 @@ dialog::backdrop{background:#0c251ecc;backdrop-filter:blur(4px)}
  .traffic{gap:3px 8px}
  .result-bar{margin:14px 0}
 }
+
+/* Route and city albums */
+.album-tabs,.filmstrip,.trail-training{display:flex;gap:8px;align-items:center}
+.album-tabs{padding:10px 20px;background:#f4f7f2}
+.album-tabs button{font-size:13px;padding:7px 12px;border-radius:20px;background:white;color:#305749;font-weight:600}
+.album-tabs button[aria-pressed=true]{color:white;background:#205642}
+.filmstrip{padding:9px 14px;overflow-x:auto;position:relative;scrollbar-width:thin;overscroll-behavior-x:contain}
+.filmstrip button{position:relative;flex:0 0 85px;height:59px;border-radius:8px;overflow:hidden;background:#e7ebe6}
+.filmstrip button[aria-pressed=true]{outline:3px solid #288063;outline-offset:1px}
+.filmstrip img{width:100%;height:100%;object-fit:cover;display:block}
+.filmstrip span{position:absolute;right:2px;bottom:2px;border-radius:4px;padding:1px 5px;color:#fff;background:#162f24c7;font-size:11px}
+.trail-training{justify-content:space-between;padding:13px 18px;margin-top:14px;background:#edf4ed;border-radius:13px;flex-wrap:wrap}
+.trail-training .links{margin-top:0}
+.town-hint{font-size:13px;color:var(--sub)}
+#local .filmstrip{padding-left:0;margin-bottom:10px}
+.viewer span{max-width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:650px){.filmstrip button{flex-basis:69px;height:49px}.filmstrip{gap:6px}.album-tabs{padding:9px 13px}}

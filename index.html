@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#173f35">
-<meta name="description" content="上海出发 1–3 天周末徒步、240 条国内外长假徒步路线和轻装一日徒步选购指南。按重要性挑选 24 类、216 款装备，比较价格、优缺点，保存个人装备清单。">
+<meta name="description" content="上海出发 1–3 天周末徒步、268 条国内外长假徒步路线和轻装一日徒步选购指南。按重要性挑选 30 类、270 款装备，比较价格、优缺点，保存个人装备清单。">
 <title>一日山行 ｜ 上海徒步路线与装备指南</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=10">
 <link rel="stylesheet" href="reading.css">
-<link rel="stylesheet" href="equipment.css?v=7">
+<link rel="stylesheet" href="equipment.css?v=10">
 </head>
 <body>
 <header><div class="wrap bar">
 <a href="./" class="logo"><img src="mark.svg" alt="" width="43" height="42">一日山行</a>
-<nav><a class="trailnav" href="holidays.html">徒步路线</a><button data-go="order" class="on">购买顺序</button><button data-go="guide">选购图鉴</button><button data-go="compare">横向对比</button><button data-go="lessons">使用教程</button><button data-go="notes">视频笔记</button><button data-go="prepare">出发检查</button></nav>
+<nav><a class="trailnav" href="holidays.html">徒步路线</a><button data-go="order" class="on">购买顺序</button><button data-go="guide">选购图鉴</button><button data-go="compare">横向对比</button><button data-go="lessons">使用教程</button><button data-go="field">徒步课堂</button><button data-go="where">哪里买</button></nav>
 <div class="actions"><button id="finder" aria-label="搜索装备" title="搜索装备"></button><button class="green" id="basket">我的清单 <b>0</b></button></div>
 </div></header>
 <main class="wrap">
@@ -23,7 +23,7 @@
 <div class="intro">
 <div class="kicker">DAY HIKE &nbsp; / &nbsp; FIELD GUIDE</div>
 <h1>一日徒步装备指南</h1>
-<p>24 类装备，216 款选择。先看顺序，再挑型号。</p>
+<p>30 类装备，270 款选择。先看顺序，再挑型号。</p>
 <div class="meta"><span>4–8 小时</span><span>四季非冰雪</span><span>25–30 L</span></div>
 </div>
 </section>
@@ -31,19 +31,21 @@
 <section class="route-jump" aria-label="按假期快速选路线"><strong>上海出发</strong><a href="holidays.html#days=1">1 天往返</a><a href="holidays.html#days=2">2 天 1 晚</a><a href="holidays.html#days=3">3 天 2 晚</a><a href="holidays.html#days=long">国内外长假</a><a href="holidays.html">全部行程 →</a></section>
 <div id="directory"><label><select id="goCat" aria-label="按装备品类跳转"></select></label><button data-go="supplies">小件与补给</button><button data-go="prepare">出发检查</button></div>
 </div>
+<div class="after-links"><button class="quick-phone" data-go="where">国内与旅途比价</button><button class="quick-phone" data-go="field">徒步课堂</button><button class="quick-phone" data-go="notes">视频笔记</button><button data-go="notes">视频与笔记 ↗</button><button data-go="prepare">行前检查 →</button><button data-go="supplies">小件与补给 →</button></div>
 <div id="workspace">
 <div id="phoneMenu" hidden><button class="mode" data-go="order">‹ 购买顺序</button><select id="phoneCat" aria-label="切换装备品类"></select></div>
 <aside id="side" aria-label="按重要性分类"></aside>
 <div id="result"></div>
 </div>
-<section id="tail"><div><h2>把清单带到店里</h2><p>Excel 内含 24 类型号对比、可调整的采购预算和行前检查表。网站的个人选择可在「我的清单」单独导出。</p></div><a href="dayhike.xlsx?v=7" download="一日徒步采购与行前清单.xlsx" class="green">下载 Excel</a></section>
+<section id="tail"><div><h2>把清单带到店里</h2><p>Excel 内含 30 类型号对比、可调整的采购预算和行前检查表。网站的个人选择可在「我的清单」单独导出。</p></div><a href="dayhike.xlsx?v=10" download="一日徒步采购与行前清单.xlsx" class="green">下载 Excel</a></section>
 <footer><p>价格整理于 2026 年 12 月 14–15 日。人民币参考价含预算估算，双杖按两根、徒步袜按两双。图片中的活动、规格和标价可能变化，请以下单页所选款式及数量为准。</p><p>商品图由商家页面提供，版权归各自权利人。部分图片为同系列配色示例。本站不销售商品，选购与勾选记录仅保存在本机浏览器。</p><button data-go="sources">查看资料与选购说明 ↗</button></footer>
 </main>
 <section id="compareTray" aria-label="待对比型号" hidden></section>
 <dialog id="modal"></dialog><div id="toast" role="status" aria-live="polite"></div>
-<script src="catalog.js?v=7"></script>
-<script src="gear-info.js?v=7"></script>
+<script src="catalog.js?v=10"></script>
+<script src="gear-info.js?v=10"></script>
 <script src="reading.js"></script>
-<script src="learn.js?v=7"></script>
-<script src="guide.js?v=7"></script>
+<script src="learn.js?v=10"></script>
+<script src="travel-kit.js?v=10"></script>
+<script src="guide.js?v=10"></script>
 </body></html>

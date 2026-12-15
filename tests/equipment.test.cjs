@@ -29,8 +29,8 @@ function loadGuide() {
 }
 const run = loadGuide();
 run(`
-  const all = Array.from({length:24}, (_,c)=>c);
-  assert.equal(products.length,216);
+  const all = Array.from({length:30}, (_,c)=>c);
+  assert.equal(products.length,270);
   assert.equal(byCat.length,all.length);
   assert.equal(new Set(ids).size,all.length);
   assert.equal(prepGroups.flatMap(g=>g[1]).length,27);
@@ -57,6 +57,25 @@ run(`
   for (mode of ['order','supplies','notes','prepare','sources']) {
     draw();
     assert.doesNotMatch(root.innerHTML,/undefined|NaN/,mode);
+  }
+  assert.equal(marketPrices.length,11);
+  assert.equal(channelAdvice.length,30);
+  assert.equal(chapters.length,18);
+  for(const c of chapters){
+    assert.ok(ids.includes(c[5]), c[5]);
+    assert.ok(lessonRef(c.at(-2)).startsWith('https://'),c[0]);
+  }
+  assert.equal(landed(320,24.9,2,5.4,0,0).total.toFixed(2),'268.92');
+  assert.equal(landed(320,24.9,2,5.4,0,60).delta.toFixed(2),'-8.92');
+  assert.equal(landed(320,24.9,0,5.4,0,0),null);
+  assert.equal(landed(320,24.9,1,0,0,0),null);
+  for(const p of products){
+    assert.ok(score(p)>0&&score(p)<=5,p.name);
+    assert.doesNotMatch(detailSpecs(p),/undefined|NaN/,p.name);
+  }
+  for(chapter=-1;chapter<chapters.length;chapter++){
+    fieldGuide();
+    assert.doesNotMatch(root.innerHTML,/undefined|NaN/);
   }
   mode='order';
   assert.equal(scenarios.length,4);
@@ -86,5 +105,5 @@ run(`
   setOwn(21);
 `);
 const reload = loadGuide();
-reload('assert.deepEqual(owned,[21]);assert.deepEqual(cart,[3]);assert.equal(orderItems(3).length,23)');
-console.log('Equipment passed: 216 models, 24 categories, four scenarios, three budgets, tutorials and saved choices.');
+reload('assert.deepEqual(owned,[21]);assert.deepEqual(cart,[3]);assert.equal(orderItems(3).length,29)');
+console.log('Equipment passed: 270 models, 30 categories, four scenarios, three budgets, tutorials and saved choices.');

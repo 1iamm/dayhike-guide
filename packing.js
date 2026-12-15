@@ -76,7 +76,7 @@ const routePacking = (() => {
     39:'渔梁坝',46:'篁岭',47:'宝石山'
   };
   function hike(w) {
-    const [terrain,poles,tip,...extra]=profiles[w.id];
+    const [terrain,poles,tip,...extra]=w.profile||profiles[w.id];
     return {title:label[w.id]||w.title.split(' · ')[0],terrain,poles,tip,extra,hours:w.hours,grade:w.grade,route:w.id};
   }
   function transfer(title,tip) {
@@ -86,7 +86,7 @@ const routePacking = (() => {
   function daysFor(s) {
     if(s.days===1)return [hike(s)];
     if(!s.stops){
-      const days=[transfer(firstStops[s.id]),hike(s)];
+      const days=[transfer(firstStops[s.id]||s.visit),hike(s)];
       if(s.id===32){
         days[0]=transfer('抵达伏岭','把保暖衣、干袜和食物分别防水分装。检查两端接车点、天黑时间与次日路况。');
         days.push(transfer('绩溪返程','只在县城活动。湿衣和登山鞋单独装袋，证件、充电线与车票放在手边。'));

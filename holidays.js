@@ -1,5 +1,5 @@
 'use strict';
-const worldwide=journeys.map(s=>{
+const worldwide=journeys.concat(holidayAdditions).map(s=>{
  const [province,city]=s.place.split('·'),[low,high]=priceTable[s.rating[0]];
  const band=s.days<=5?1:s.days===6?2:s.days<=10?3:s.days<=15?4:5;
  const [diff,view,fame]=s.rating.slice(1).split('').map(Number);
@@ -9,7 +9,7 @@ const worldwide=journeys.map(s=>{
  const tags=topics.filter((_,i)=>matches[i].test(s.title+s.path+s.view));
  const alert=province==='日本'?'近期避免前往':[237,239,240].includes(s.id)?'先查安全提醒':mountainRisk.has(s.id)?'高海拔':s.id===238?'只走第一段':s.id===62?'仅上虎跳':'';
  const maxH=multi?null:Number(s.walk.split('-').at(-1));
- const photos=scenery[s.id].map(([title,page,license,url,author],i)=>({
+ const photos=(scenery[s.id]||[]).map(([title,page,license,url,author],i)=>({
    path:'landscapes/'+s.id+'-'+i+'.webp',title,caption:s.place.replace('·',' · '),page,license,url,author
  }));
  return completeRoute({...s,key:'h'+s.id,near:false,province,city,low,high,diff,viewScore:view,fame,saving,multi,region,band,tags,alert,photos,maxH});
@@ -25,6 +25,7 @@ function packing(s){
  if(s.multi)gear.push('换洗袜','洗漱包','住宿或营地确认单');
  if([202,205,209,210,211,214,219,229,230].includes(s.id))gear.push('按预订核对睡袋、炊具和补给');
  if([222,240].includes(s.id))gear.push('防滑涉水鞋','密封防水袋');
+ if(s.advice)gear.push(...(s.id===267?['洁净无泥的鞋底与杖尖']:s.id===254?['观鸟镜']:s.id===258?['快干毛巾']:[]));
  if(!cn(s))gear.push('护照与入境材料','境外救援保险凭证');
  if(s.region==='港澳')gear.push('有效出入境证件');
  return gear;

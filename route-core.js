@@ -5,9 +5,15 @@ const link=(url,label,c='')=>'<a href="'+esc(url)+'" class="'+c+'" target="_blan
 const encode=encodeURIComponent;
 const priceTable={A:[800,1500],B:[1200,2200],C:[1800,3200],D:[2500,4500],E:[3500,6000],F:[4500,8000],G:[6000,10000],H:[8000,13000],I:[10000,16500],J:[13000,21000],K:[16000,26000],L:[20000,32000],M:[25000,40000],N:[32000,50000]};
 const difficulty=['','轻松','入门','中等','较难','高难'];
-const cn=s=>s.near||s.id<=106;
+const cn=s=>s.near||s.id<=106||(s.id>=241&&s.id<=252);
 const dateRange=s=>s.split(',').map(x=>x.replace('-','–')+' 月').join('、');
-const regionFor=i=>i<=106?([81,82,83,84,85].includes(i)?'港澳':'内地'):i<=167||i>=239?'亚洲其他':i<=207?'欧洲':i<=219?'大洋洲':i<=233?'美洲':'非洲';
+function zoneForAddition(i){
+ if(i<=252)return [245,246].includes(i)?'港澳':'内地';
+ if(i<=260)return '亚洲其他';
+ if(i<=265)return '欧洲';
+ return i<=267?'大洋洲':'美洲';
+}
+const regionFor=i=>i>240?zoneForAddition(i):i<=106?([81,82,83,84,85].includes(i)?'港澳':'内地'):i<=167||i>=239?'亚洲其他':i<=207?'欧洲':i<=219?'大洋洲':i<=233?'美洲':'非洲';
 const monthFits=(s,m)=>s.split(',').some(r=>{let [a,b]=r.split('-').map(Number);return !b?m===a:a<=b?(a<=m&&m<=b):(m>=a||m<=b)});
 const walkTime=s=>s.near?s.hours+' 小时':s.walk.endsWith('d')?s.walk.slice(0,-1)+' 天':s.walk.replace('-','–')+' 小时';
 const distinct=a=>[...new Set(a)];

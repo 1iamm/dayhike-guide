@@ -10,13 +10,14 @@ const groups=trips.map(([title,ids,town,season,plan],i)=>{
   return {title,id:walks.length+i,stops,dayWalks:ids.map(id=>walks[id]),end:walks[ids.at(-1)],days:plan.length,season,plan,
     city:stops[0].city.split(' ')[0]+' '+town,grade:Math.max(...stops.map(s=>s.grade))};
 });
-const all=walks.concat(groups);
+const all=walks.concat(groups,weekendAdditions);
+railLegs[99]=['扬州东',100,145,'https://www.12306.cn/index/'];
 function parts(item){return item.stops||[item]}
 function out(item){return parts(item)[0]}
 function home(item){return item.end||item}
 function picture(item){
   const focus=[11,15,22,47,7,26,19,2,12,22,6,7,33,26,19,42,10,39];
-  return focus[item.id-walks.length]??out(item).id;
+  return item.stops?(focus[item.id-walks.length]??out(item).id):item.id;
 }
 function heroIndex(i){return [1,6,16,17,20,23,25,30,35].includes(i)?1:0}
 const cap=(i,j)=>j===1&&altLabel[i]?altLabel[i]:captions[i];
@@ -52,7 +53,7 @@ function range(item,key){
  },[0,0]);
  return sum[0]===sum[1]?String(sum[0]):sum.map(n=>+n.toFixed(1)).join('–');
 }
-const winterPicks=[0,3,7,11,16,18,22,25,27,28,31,39,47,48,49,51,54,55,56,57,58,60,63,64,67,71,73];
+const winterPicks=[76,77,78,79,80,81,82,83,86,0,3,7,11,16,18,22,25,27,28,31,39,47,48,49,51,54,55,56,57,58,60,63,64,67,71,73];
 function rail(s){
  let [k,l,h]=s.transfer;
  if(k<0)return s.local;
@@ -239,6 +240,10 @@ function commonMonths(rows){
  }
  return merged.map(([a,b])=>a===b?String(a):a+'-'+b).join(',');
 }
+for(const w of weekendAdditions){
+ sideTrips[w.id]=w.side;
+ weekends[w.id]=w.summary;
+}
 const localRoutes=all.map(item=>{
  const pieces=parts(item),source=out(item),rows=pieces.map(p=>weekends[p.id]);
  const [province,...cityParts]=item.city.split(' ');
@@ -261,7 +266,7 @@ const localRoutes=all.map(item=>{
    months:commonMonths(rows),multi,walkDays:trailDays.length,planDays,hours,maxH,km,terrain,tags,extras,
    nearby:[source.visit,sideTrips[source.id],''],eat:source.eat,stroll:source.shop,view:item.season,
    path:pieces.map(p=>p.path.join(' → ')).join(' / '),via:source.local,alert:markers[item.id]||'',
-   photos:localPhotos(item),videos:pieces.map(p=>[p.film,videoNames[p.id]||p.title]),
+   photos:item.profile?[]:localPhotos(item),videos:item.videos||pieces.map(p=>[p.film,videoNames[p.id]||p.title]),
    search:[item.plan?.join(' '),item.stay,source.local].join(' ')};
  return completeRoute(data);
 });

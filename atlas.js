@@ -147,6 +147,7 @@ function pictureTag(s,i=0,eager=false){
  return '<img src="'+esc(pic.path)+'" alt="'+esc(pic.caption)+'" decoding="async" '+(eager?'fetchpriority="high"':'loading="lazy"')+'>';
 }
 function photoStamp(pic){
+ if(pic.web)return link(pic.page,pic.title)+' · '+esc(pic.author)+' · 原站预览，版权归原权利人';
  const license=pic.url?link(pic.url,pic.license):esc(pic.license||'Public domain');
  return link(pic.page,pic.title)+' · '+esc(pic.author||'署名见原图')+' · '+license+' · Wikimedia Commons。本站仅缩放与转换格式，沿用原图许可。';
 }
@@ -162,7 +163,7 @@ function photoNav(s,i=0){
  return '<button class="card-img" data-open="'+s.key+'" data-start="'+i+'" aria-label="查看'+esc(s.title)+'">'+pictureTag(s,i)+'</button>'+
  (s.near&&/顺游|周边|旧影/.test(s.photos[i].caption)?'<small class="photo-note">'+esc(s.photos[i].caption)+'</small>':'')+
  '<div class="on-photo"><span>'+icon('pin',14)+esc(placeText(s))+'</span>'+
- '<span>'+icon('photo',14)+s.photos.length+'　▷ '+s.videos.length+'</span></div>';
+ '<span>'+icon('photo',14)+(s.photos.length+s.townPhotos.length)+'　▷ '+s.videos.length+'</span></div>';
 }
 const marker=s=>s.alert?'<em class="warning">'+esc(s.alert)+'</em>':'';
 function scores(s){
@@ -191,8 +192,14 @@ const inspiration={
  '4-5':['h1','h81','h73'],6:['h66','h88','h95'],'7-10':['h169','h178','h212'],
  '11-15':['h175','h154','h205'],16:['h230','h155','h158']
 };
+function coverKeys(){
+ const all=inspiration[state.days]||inspiration.all;
+ if(state.query!=='本次新增')return all;
+ const fresh=routes.filter(s=>s.fresh&&belongs(s)&&matchesRoute(s)).map(s=>s.key);
+ return fresh.length?fresh:all;
+}
 function cover(){
- const keys=inspiration[state.days]||inspiration.all;
+ const keys=coverKeys();
  const s=indexed.get(keys[coverIndex%keys.length]);
  if($('backdrop').dataset.show!==s.key){
   $('backdrop').dataset.show=s.key;
@@ -201,12 +208,12 @@ function cover(){
  const weekend=state.days==='near';
  $('headline').textContent=weekend?'周末徒步图鉴':'徒步路线图鉴';
  $('caption').textContent='上海出发　 /　 '+(weekend?'WEEKEND WALKS':'TRAIL ATLAS');
- $('leader').textContent=weekend?'56 条路线 · 20 套组合，从市区散步到跨城登高':'当天往返、周末小住、国内外长线，假期天数含来回交通';
+ $('leader').textContent=state.query==='本次新增'?'新增 12 条上海及周边、12 条国内长假、16 条国外行程':weekend?'68 条路线 · 20 套组合，从市区散步到跨城登高':'当天往返、周末小住、国内外长线，假期天数含来回交通';
  $('location').textContent=s.place+'　'+s.title.split(' · ')[0]+' ↗';
  $('location').dataset.open=s.key;
 }
 const shortcuts=[
- ['near','周末 1–3 天','days','near'],['sh','上海市内','place','上海'],['hill','登高古道','kind','mountain'],['within','当天 ≤ 8 小时','hours','480'],
+ ['fresh','本次新增','query','本次新增'],['near','周末 1–3 天','days','near'],['sh','上海市内','place','上海'],['hill','登高古道','kind','mountain'],['within','当天 ≤ 8 小时','hours','480'],
  ['both','两天都走','kind','both'],['one','只走一天主线','kind','single'],['ride','单程 ≤ 2h','ride','120'],
  ['winter','12 月优先','winter',true],['china','国内','region','国内'],['abroad','国外','region','国外'],
  ['lake','湖泊','tag','湖泊'],['peaks','雪山','tag','雪山'],['shore','海岸','tag','海岸'],['multi','多日步行','walk','multi'],
@@ -218,6 +225,7 @@ function quickFilters(){
  3:'hill china abroad dec',long:'china abroad lake shore peaks multi'
  };
  const keys=(sets[state.days]||sets.long).split(' ');
+ if(routes.some(s=>s.fresh&&belongs(s)))keys.unshift('fresh');
  $('quick').innerHTML=keys.map(k=>{
   const [,label,field,value]=shortcuts.find(a=>a[0]===k);
   const on=state[field]===value;
@@ -382,6 +390,7 @@ function changeDays(value){
 }
 function shortcut(id){
  const [,,k,v]=shortcuts.find(b=>b[0]===id);
+ if(id==='fresh'){state={...empty(),days:state.days,query:state.query===v?'':v};apply();return}
  if(state[k]===v){
   state[k]=empty()[k];apply();return;
  }
@@ -483,6 +492,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b)return;
  const d=b.dataset;
+ if(d.galleryIndex!=null){selectFrame(+d.galleryIndex,d.album==='local');return}
  if(d.open)openRoute(indexed.get(d.open),Number(d.start)||0);
  else if(d.days)changeDays(d.days);
  else if(d.save)setFavorite(indexed.get(d.save));
@@ -496,7 +506,7 @@ document.addEventListener('click',e=>{
   apply();
  }
  else if('cover' in d){
-  const n=(inspiration[state.days]||inspiration.all).length;
+  const n=coverKeys().length;
   coverIndex=(coverIndex+Number(d.cover)+n)%n;cover();
  }
  else if('load' in d){

@@ -116,13 +116,14 @@ function planInfo(){
  '<div class="foot-plan"><small class="explain">以上是第一批 '+first.length+' 类的三套预算。已选保留，未选按策略估算，已有和路餐另计。</small><button data-cart>我的清单 '+cart.length+' 类　'+money(sum(cart))+' →</button></div></section>';
 }
 function stageMenu(){
- return '<div class="order-tools"><div class="statusbar">'+['全部 24 类','先备齐','看路线','再考虑','只看未选','已有 '+owned.length].map((s,i)=>'<button data-phase="'+(i-1)+'" aria-pressed="'+(phase===i-1)+'">'+s+'</button>').join('')+'</div><div class="list-switch"><button class="mode" data-go="supplies">小件与补给</button><button class="mode" data-layout>'+icon(layout==='tiles'?'table':'bag',16)+(layout==='tiles'?'总表':'图卡')+'</button></div></div>';
+ return '<div class="order-tools"><div class="statusbar">'+['全部 30 类','先备齐','看路线','再考虑','只看未选','已有 '+owned.length].map((s,i)=>'<button data-phase="'+(i-1)+'" aria-pressed="'+(phase===i-1)+'">'+s+'</button>').join('')+'</div><div class="list-switch"><button class="mode" data-go="supplies">小件与补给</button><button class="mode" data-layout>'+icon(layout==='tiles'?'table':'bag',16)+(layout==='tiles'?'总表':'图卡')+'</button></div></div>';
 }
 function rowFor(c){
  const p=potential(c),have=owned.includes(c),selected=chosen(c);
  return '<article class="order-card'+(have?' have-it':'')+'"><div class="order-body"><button class="thumb" data-detail="'+p.id+'" aria-label="查看'+esc(p.name)+'">'+pic(p)+'</button>'+
  '<div class="order-copy"><button class="order-title" data-cat="'+c+'"><b>'+pad(rank(c))+'</b>'+names[c]+icon('right',15)+'</button><p>'+equipment[c][6]+'</p></div></div>'+
  '<div class="offer"><button data-detail="'+p.id+'"><small>'+(selected?'已选':strategy===0?'推荐':plans[strategy])+'</small>'+esc(p.name)+'</button><strong>'+money(p.price)+'</strong></div>'+
+ '<div class="shop-mini">'+stars(p)+'<button data-sourcing="'+c+'">'+channelAdvice[c][0]+' · 比价 →</button></div>'+
  '<p class="why">'+(best(p)?valueAdvice(c):esc(p.pro)+'。'+esc(p.con)+'。')+'</p>'+
  '<div class="card-actions">'+ownButton(c)+'<button class="allnine" data-cat="'+c+'">看 9 款 '+icon('right',14)+'</button>'+choose(p)+'</div></article>';
 }
@@ -141,7 +142,7 @@ function order(){
   return '<section class="batch stage-'+i+'"><div class="stage-head"><h3><span>'+['第一批','第二批','第三批'][i]+'</span>'+stages[i]+'</h3><small>'+arr.length+' 类　'+(phase!==4?'参考 '+money(sum(arr.filter(c=>!owned.includes(c)).map(c=>potential(c).id))):'已扣除')+'</small></div>'+
   (layout==='tiles'?'<div class="order-grid">'+arr.map(rowFor).join('')+'</div>':orderTable(arr))+'</section>';
  }).join('');
- root.innerHTML=planInfo()+stageMenu()+(main||'<div class="zero"><p>'+(phase===4?'还没有标记已有的装备。':'当前没有未选品类。')+'</p><button class="mode" data-phase="-1">查看全部 24 类</button></div>')+
+ root.innerHTML=planInfo()+stageMenu()+(main||'<div class="zero"><p>'+(phase===4?'还没有标记已有的装备。':'当前没有未选品类。')+'</p><button class="mode" data-phase="-1">查看全部 30 类</button></div>')+
  '<section class="misc-link"><div><h3>还有 '+prepGroups.flatMap(a=>a[1]).length+' 项小件与补给</h3><p>离线地图、备用电池、路餐、防磨贴、垃圾袋等，按需备齐。</p></div><button class="green" data-go="supplies">逐项检查 '+icon('right',16)+'</button></section>';
 }
 
@@ -166,14 +167,14 @@ function contrast(p){
 }
 function card(p){
  return '<article class="product">'+contrast(p)+'<button class="media" data-detail="'+p.id+'" aria-label="查看 '+esc(p.name)+' 的详情">'+pic(p)+'<span class="zoom">'+(p.pics.length?p.pics.length+' 图 ':'详情 ')+icon('expand',14)+'</span></button>'+
- '<div class="desc"><div class="tagline"><span>'+tier(p)+'</span><b>'+delta(p)+'</b></div><button class="title" data-detail="'+p.id+'">'+esc(p.name)+'</button><small>'+esc(p.spec)+'</small><div class="price">'+money(p.price)+' <em>'+p.basis+'</em></div>'+pros(p)+'<div class="line">'+choose(p)+buy(p)+'</div></div></article>';
+ '<div class="desc"><div class="tagline"><span>'+tier(p)+'</span><b>'+delta(p)+'</b></div><button class="title" data-detail="'+p.id+'">'+esc(p.name)+'</button><small>'+esc(p.spec)+'</small>'+stars(p)+'<div class="price">'+money(p.price)+' <em>'+p.basis+'</em></div>'+pros(p)+'<div class="line">'+choose(p)+buy(p)+'</div></div></article>';
 }
-const table=(arr,title)=>'<section class="tbl"><h3>'+title+'<span>'+arr.length+' 款</span></h3><div class="scroll"><table><thead><tr><th>商品与规格</th><th>参考价格</th><th>主要优点</th><th>需要权衡</th><th>购买与选择</th></tr></thead><tbody>'+arr.map(p=>'<tr><td><button class="compact" data-detail="'+p.id+'">'+pic(p)+'<span>'+esc(p.name)+'<small>'+esc(p.spec)+'</small></span></button>'+contrast(p)+'</td><td><b>'+money(p.price)+'</b><small>'+delta(p)+'</small></td><td>'+esc(p.pro)+'</td><td>'+esc(p.con)+'</td><td>'+choose(p)+buy(p)+'</td></tr>').join('')+'</tbody></table></div></section>';
+const table=(arr,title)=>'<section class="tbl"><h3>'+title+'<span>'+arr.length+' 款</span></h3><div class="scroll"><table><thead><tr><th>商品与规格</th><th>参考价格</th><th>主要优点</th><th>需要权衡</th><th>购买与选择</th></tr></thead><tbody>'+arr.map(p=>'<tr><td><button class="compact" data-detail="'+p.id+'">'+pic(p)+'<span>'+esc(p.name)+'<small>'+esc(p.spec)+'</small>'+stars(p)+'</span></button>'+contrast(p)+'</td><td><b>'+money(p.price)+'</b><small>'+delta(p)+'</small></td><td>'+esc(p.pro)+'</td><td>'+esc(p.con)+'</td><td>'+choose(p)+buy(p)+'</td></tr>').join('')+'</tbody></table></div></section>';
 function showCompare(){
  const rows=compareIds.map(i=>products[i]);
  if(!rows.length)return;
  originModal='compare';
- const specs=[['价位',p=>tier(p)],['参考价',p=>money(p.price)],['与推荐比',delta],['规格',p=>p.spec],['优点',p=>p.pro],['取舍',p=>p.con]];
+ const specs=[['推荐星级',p=>score(p)+' / 5'],['价位',p=>tier(p)],['参考价',p=>money(p.price)],['与推荐比',delta],['规格',p=>p.spec],['优点',p=>p.pro],['取舍',p=>p.con]];
  dialog(names[cat]+'对比','<div class="cm-scroll"><table><thead><tr><th>已选 '+rows.length+'</th>'+rows.map(p=>'<th><button class="part" data-detail="'+p.id+'">'+pic(p)+esc(p.name)+'</button></th>').join('')+'</tr></thead><tbody>'+specs.map(([k,f])=>'<tr><th>'+k+'</th>'+rows.map(p=>'<td>'+esc(f(p))+'</td>').join('')+'</tr>').join('')+'<tr><th>选择</th>'+rows.map(p=>'<td>'+choose(p)+buy(p)+'</td>').join('')+'</tr></tbody></table></div><p class="upgrade-note">'+equipment[cat][8]+'</p>','cm-modal');
 }
 function drawCompare(){
@@ -187,12 +188,12 @@ function showCategory(){
  const extra=inc>.005?'比本类最低价多 '+money(inc):'本类最低参考价';
  const unit=cat===1?'双杖按两根，单支链接购买两件。':cat===4?'按两双计算，一双穿一双备用。':cat===10?'只含毯子的型号需另外准备求救哨。':'下单核对款式、尺码和件数。';
  const advice=equipment[cat][8];
- const heading='<button class="mode mobile-back" data-go="order">'+icon('left',14)+' 24 类购买顺序</button><div class="headline"><h2>'+names[cat]+'</h2><div class="switch"><button class="mode" data-go="lessons">使用教程</button><button data-go="'+(cmp?'guide':'compare')+'" class="mode">'+icon(cmp?'bag':'table',16)+(cmp?'看商品图':'看对比表')+'</button></div></div>'+
+ const heading='<button class="mode mobile-back" data-go="order">'+icon('left',14)+' 30 类购买顺序</button><div class="headline"><h2>'+names[cat]+'</h2><div class="switch"><button class="mode" data-go="lessons">使用教程</button><button data-go="'+(cmp?'guide':'compare')+'" class="mode">'+icon(cmp?'bag':'table',16)+(cmp?'看商品图':'看对比表')+'</button></div></div>'+
  '<div class="category-caption"><button data-go="order">第 '+rank(cat)+' 位　'+stages[stageOf(cat)]+' · '+scenarios[scene][1]+'</button>'+ownButton(cat)+'</div>'+
- '<div class="focus-card"><button class="focus-photo" data-detail="'+rec.id+'">'+pic(rec,0,false)+'</button><div><small>性价比推荐　/　'+extra+'</small><button class="focus-link" data-detail="'+rec.id+'">'+esc(rec.name)+'　'+money(rec.price)+'</button><p>'+valueAdvice(cat)+'</p><p><b>何时升级</b>　'+advice+'</p></div><div class="focus-actions">'+choose(rec)+buy(rec)+'</div></div>'+
+ '<div class="focus-card"><button class="focus-photo" data-detail="'+rec.id+'">'+pic(rec,0,false)+'</button><div><small>性价比推荐　/　'+extra+'</small><button class="focus-link" data-detail="'+rec.id+'">'+esc(rec.name)+'　'+money(rec.price)+'</button>'+stars(rec)+'<p>'+valueAdvice(cat)+'</p><p><b>何时升级</b>　'+advice+'</p></div><div class="focus-actions">'+choose(rec)+buy(rec)+'</div></div>'+
  '<div class="unit">'+equipment[cat][6]+' '+unit+'</div>';
- const controls='<div class="catalog-controls"><div class="tabs">'+['全部 9 款',...levels].map((x,i)=>'<button data-tier="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'" class="'+(filter===i-1?'active':'')+'">'+x+'</button>').join('')+'</div>'+
- '<select id="sortProducts" aria-label="排序">'+[['','按档位'],['asc','低价优先'],['desc','高价优先'],['value','推荐优先']].map(([id,t])=>'<option value="'+id+'" '+(sortKey===id?'selected':'')+'>'+t+'</option>').join('')+'</select></div>';
+ const controls=whereNote(cat)+'<div class="catalog-controls"><div class="tabs">'+['全部 9 款',...levels].map((x,i)=>'<button data-tier="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'" class="'+(filter===i-1?'active':'')+'">'+x+'</button>').join('')+'</div>'+
+ '<select id="sortProducts" aria-label="排序">'+[['','按档位'],['asc','低价优先'],['desc','高价优先'],['value','推荐优先'],['stars','星级优先']].map(([id,t])=>'<option value="'+id+'" '+(sortKey===id?'selected':'')+'>'+t+'</option>').join('')+'</select></div>';
  const renderGroup=(arr,n)=>{
   const title=n<0?'当前结果':levels[n];
   return cmp?table(arr,title):'<section class="tier-section">'+(n<0?'':'<h3><span>'+title+'</span><small>'+money(arr[0].price)+' – '+money(arr.at(-1).price)+'</small></h3>')+'<div class="cards">'+arr.map(card).join('')+'</div></section>';
@@ -201,6 +202,7 @@ function showCategory(){
  let body='';
  if(sortKey){
   if(sortKey==='desc')visible.reverse();
+  if(sortKey==='stars')visible.sort((a,b)=>score(b)-score(a)||a.price-b.price);
   if(sortKey==='value')visible.sort((a,b)=>Number(best(b))-Number(best(a))||a.price-b.price);
   body=renderGroup(visible,-1);
  }else body=levels.map((_,i)=>filter<0||filter===i?renderGroup(visible.filter(p=>p.level===i),i):'').join('');
@@ -208,7 +210,7 @@ function showCategory(){
 }
 function draw(){
  const isLibrary=['notes','films'].includes(mode);
- const single=['order','prepare','sources','supplies','notes','films'].includes(mode);
+ const single=['field','where','order','prepare','sources','supplies','notes','films'].includes(mode);
  $('#workspace').classList.toggle('single',single);
  document.body.dataset.view=mode;
  document.querySelectorAll('nav button').forEach(el=>el.classList.toggle('on',el.dataset.go===(isLibrary?'notes':mode)));
@@ -216,6 +218,8 @@ function draw(){
  $('#goCat').value='';
  $('#phoneMenu').hidden=single;
  drawCompare();
+ if(mode==='field')return fieldGuide();
+ if(mode==='where')return shopGuide();
  if(mode==='order')return order();
  if(mode==='supplies')return supplies();
  if(isLibrary)return library();
@@ -239,7 +243,7 @@ function prepare(){
 }
 function sources(){
  const caption=['通化市应急管理局 ｜ 山野出行安全','REI ｜ 徒步必需品','REI ｜ 寒冷天气徒步','REI ｜ 背长与背包调节','REI ｜ 登山杖调节','REI ｜ 初次徒步与带水量','北京市政府 ｜ 防晒指南','市场监管部门 ｜ 充电宝选购提示','REI ｜ 一日徒步清单','REI ｜ 冷天徒步','市场监管总局 ｜ 移动电源 3C'];
- root.innerHTML='<h2>资料与选购说明</h2><div class="notes"><p>省钱实用档重视基本功能，均衡档兼顾耐用性和使用频率，进阶档满足特定需求。三档按同类商品比较，价格会随活动变化，价格高不保证更合身。</p><p>参考价分为公开标价、平台参考、历史参考和规划估算。估算不是实时报价。产品页可能包含多个款式或第三方店铺，请核对商品、规格、数量及退换条件。选购建议来自公开资料和使用场景分析，未经本站实测。</p><p>共 24 类，每类 9 款。轻装场景推荐优先考虑合身、功能、使用频率和同类差价。消费品与个人用品另列。无返佣链接。点商品照片可以查看大图和来源。</p>'+Object.values({...resources,...learnPlus}).map((s,i)=>ext(s,caption[i])).join('')+'</div>';
+ root.innerHTML='<h2>资料与选购说明</h2><div class="notes"><p>省钱实用档重视基本功能，均衡档兼顾耐用性和使用频率，进阶档满足特定需求。三档按同类商品比较，价格会随活动变化，价格高不保证更合身。</p><p>参考价分为公开标价、平台参考、历史参考和规划估算。估算不是实时报价。产品页可能包含多个款式或第三方店铺，请核对商品、规格、数量及退换条件。选购建议来自公开资料和使用场景分析，未经本站实测。</p><p>共 30 类，每类 9 款。轻装场景推荐优先考虑合身、功能、使用频率和同类差价。消费品与个人用品另列。无返佣链接。点商品照片可以查看大图和来源。</p>'+Object.values({...resources,...learnPlus}).map((s,i)=>ext(s,caption[i])).join('')+'</div>';
 }
 function dialog(title,html,cls=''){
  modal.className=cls;modal.innerHTML='<div class="dialoghead"><h2>'+title+'</h2><button data-close aria-label="关闭">'+icon('close',24)+'</button></div>'+html;
@@ -251,12 +255,12 @@ function detail(i,n=0){
  slide=n;
  const back=originModal?'<button class="back-dialog" data-back>'+icon('left',16)+'返回'+({search:'搜索',basket:'清单',compare:'对比'})[originModal]+'</button>':'';
  dialog(esc(p.name),back+'<div class="photo" data-id="'+i+'">'+pic(p,n,false)+(len>1?'<button data-photo="'+i+'-'+((n+len-1)%len)+'" aria-label="上一张">'+icon('left')+'</button><button data-photo="'+i+'-'+((n+1)%len)+'" aria-label="下一张">'+icon('right')+'</button><small>'+(n+1)+' / '+len+'</small>':'')+'</div>'+
- '<div class="desc"><small>'+one(p)+'　'+tier(p)+'　'+esc(p.spec)+'</small><div class="price">'+money(p.price)+' <em>'+p.basis+'　'+delta(p)+'</em></div>'+pros(p)+'<div class="line">'+choose(p)+ownButton(p.cat)+buy(p)+'</div>'+
+ '<div class="desc"><small>'+one(p)+'　'+tier(p)+'　'+esc(p.spec)+'</small>'+stars(p)+'<div class="price">'+money(p.price)+' <em>'+p.basis+'　'+delta(p)+'</em></div>'+pros(p)+detailSpecs(p)+'<div class="line">'+choose(p)+ownButton(p.cat)+buy(p)+'</div>'+
  '<div class="footnote">'+(p.src?ext(p.src,'参考资料'):'')+(!includesSearch(p)?ext(p.url,'商品页'):'')+'<p>'+(len?'部分图片为同系列或其他配色。':'展示品类示意图，点参考资料看实物。')+'请核对规格、数量与到手价。</p></div>'+
  '<button class="next" data-open-cat="'+p.cat+'">看'+one(p)+'全部 9 款和升级建议 →</button></div>'+tutorial(p.cat,p.id),'details');
 }
 function resultList(list,basketView=false){
- return list.map(p=>'<div class="item"><button class="compact" data-detail="'+p.id+'">'+pic(p)+'<span>'+esc(p.name)+'<small>'+one(p)+'　'+esc(p.spec)+'</small></span></button>'+ext(p.url,money(p.price),'buy')+(basketView?'<button class="remove" data-remove="'+p.id+'" aria-label="移出'+esc(p.name)+'">'+icon('close')+'</button>':choose(p))+'</div>').join('');
+ return list.map(p=>'<div class="item"><button class="compact" data-detail="'+p.id+'">'+pic(p)+'<span>'+esc(p.name)+'<small>'+one(p)+'　'+esc(p.spec)+'</small>'+stars(p)+'</span></button>'+ext(p.url,money(p.price),'buy')+(basketView?'<button class="remove" data-remove="'+p.id+'" aria-label="移出'+esc(p.name)+'">'+icon('close')+'</button>':choose(p))+'</div>').join('');
 }
 function finder(){
  originModal='search';
@@ -295,7 +299,7 @@ function openCategory(n){
 }
 function move(push=true){
  if(modal.open)modal.close();
- if(push)history.pushState(null,'','#'+mode+'-'+ids[cat]);
+ if(push)history.pushState(null,'','#'+mode+'-'+(mode==='field'?chapters[chapter]?.[0]||'all':ids[cat]));
  draw();
  $(mode==='order'?'#directory':'#workspace').scrollIntoView({block:'start'});
  if(innerWidth>850){
@@ -305,8 +309,9 @@ function move(push=true){
 }
 function fromHash(){
  const route=location.hash.slice(1).split('-');
- mode=['guide','compare','sources','prepare','lessons','notes','films','order','supplies'].includes(route[0])?route[0]:'order';
+ mode=['where','field','guide','compare','sources','prepare','lessons','notes','films','order','supplies'].includes(route[0])?route[0]:'order';
  cat=route[1]==='extras'&&Number(route[2])>=8&&Number(route[2])<=19?Number(route[2]):Math.max(0,ids.indexOf(route[1]));
+ if(mode==='field')chapter=chapters.findIndex(c=>c[0]===route[1]);
  if(route[1]==='extras'&&route.length===2&&mode==='guide')mode='order';
  filter=-1;phase=-1;sortKey='';compareIds=[];
  if(location.hash)move(false);else{draw();window.scrollTo(0,0)}
@@ -316,8 +321,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b){if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}return}
  const d=b.dataset;
- if(d.lesson!=null){mode='lessons';openCategory(+d.lesson)}
- else if(d.go){mode=d.go;if(mode==='order')phase=-1;move()}
+ if(d.whereProduct!=null){cat=products[+d.whereProduct].cat;compareIds=[];marketChoice=+d.whereProduct;mode='where';move()}
+ else if(d.club!=null){mode='field';chapter=+d.club;move()}
+ else if(d.sourcing!=null){marketChoice=null;cat=+d.sourcing;compareIds=[];mode='where';move()}
+ else if(d.lesson!=null){mode='lessons';openCategory(+d.lesson)}
+ else if(d.go){marketChoice=null;mode=d.go;if(mode==='field')chapter=-1;if(mode==='order')phase=-1;move()}
  else if(d.cat!=null)openCategory(+d.cat);
  else if(d.openCat!=null){mode='guide';openCategory(+d.openCat)}
  else if(d.tier!=null){filter=+d.tier;draw();$('.catalog-controls').scrollIntoView({block:'start'})}

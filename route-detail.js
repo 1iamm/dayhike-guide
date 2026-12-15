@@ -8,21 +8,6 @@ function bar(title,s){
  (s?'<div class="jumps">'+[['itinerary','行程'],['local','吃逛'],['gear','装备'],['media','实拍与资料']].map(([k,v])=>'<button data-jump="'+k+'">'+v+'</button>').join('')+check(s)+'</div>':'')+
  '<div id="sheetNotice" role="status" aria-live="polite" hidden></div></div>';
 }
-function gallery(s,n){
- const pic=s.photos[n],len=s.photos.length;
- return '<div class="viewer">'+pictureTag(s,n,true)+
- (len>1?'<button class="prev" data-photo="-1" aria-label="上一张实景">'+icon('left',22)+'</button><button class="next" data-photo="1" aria-label="下一张实景">'+icon('right',22)+'</button>':'')+
- '<span>'+esc(pic.caption)+'　'+(n+1)+' / '+len+'</span></div>'+
- '<details class="credit"><summary>目的地或周边实景 · 拍摄季节和路段可能不同　/　图源与许可</summary><p>'+photoStamp(pic)+'</p></details>';
-}
-function movePhoto(step){
- if(!current||current.photos.length<2)return;
- const n=current.photos.length;
- const focus=document.activeElement?.dataset.photo;
- photoNo=(photoNo+step+n)%n;
- $('gallery').innerHTML=gallery(current,photoNo);
- if(focus)$('gallery').querySelector('[data-photo="'+focus+'"]').focus({preventScroll:true});
-}
 function scoreGuide(){
  return '<small>各项满分 5 分。难度高代表更费力，省钱分高代表全程开销低。</small>';
 }
@@ -90,6 +75,7 @@ function nearPlan(s){
 function longPlan(s){
  return '<section class="segment" id="itinerary"><h3>怎么走</h3>'+
  '<p class="lead-note"><b>上海出发</b>　'+esc(s.via.replaceAll('→',' → '))+'</p>'+
+ (s.schedule?'<div class="tip"><b>行程安排</b>　'+esc(s.schedule)+'</div>':'')+
  '<div class="steps">'+s.path.split('→').map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+
  '<small>天数包含往返、接驳和休整，按实际班次调整。以上为主线节点，进山前另备正式轨迹。高海拔、多日与露营行程另需专项准备。</small></section>';
 }
@@ -109,7 +95,7 @@ function longVisit(s){
  '<div class="links">'+link(mapLink(s,market,s.place.replace('·',' ')),'查街区位置')+xhs(s.city+' '+food,'搜当地美食')+'</div></div>';
 }
 function visits(s){
- return '<section class="segment" id="local"><h3>当地还值得去哪</h3>'+(s.near?parts(s.item).map(nearVisit).join(''):longVisit(s))+'<small>顺游可选，额外交通和停留时间另计。预约制场馆请先核对闭馆日和时段。</small></section>';
+ return '<section class="segment" id="local"><h3>当地还值得去哪</h3>'+localStrip(s)+(s.near?parts(s.item).map(nearVisit).join(''):longVisit(s))+'<small>顺游可选，额外交通和停留时间另计。预约制场馆请先核对闭馆日和时段。</small></section>';
 }
 function spend(s){
  return '<section class="segment"><h3>预算和评分</h3>'+
@@ -123,7 +109,7 @@ function holidayKit(s){
  const packed=readList(gearKey(s)),gear=packing(s);
  const n=gear.filter(v=>packed.includes(v)).length;
  return '<div id="longKit" class="kit"><div class="kit-row"><h3>这条线带什么</h3><span id="gearSum" aria-live="polite">已备 '+n+' / '+gear.length+'</span><button data-clear-long>重置</button></div>'+
- '<div class="kit-check">'+gear.map(v=>'<label><input type="checkbox" data-long-gear value="'+esc(v)+'" '+(packed.includes(v)?'checked':'')+'><span>'+esc(v)+'</span></label>').join('')+'</div>'+
+ (s.advice?'<div class="tip">'+esc(s.advice)+'</div>':'')+'<div class="kit-check">'+gear.map(v=>'<label><input type="checkbox" data-long-gear value="'+esc(v)+'" '+(packed.includes(v)?'checked':'')+'><span>'+esc(v)+'</span></label>').join('')+'</div>'+
  '<small>按路线特点列的基础清单。天气变化、冰雪、露营、技术路段和向导要求需另核对。勾选仅保存在本机。</small>'+
  '<div class="links"><a href="./#prepare-packs">出发检查 →</a><a href="./#guide-packs">装备选购 →</a></div></div>';
 }
@@ -151,7 +137,7 @@ function media(s){
 function routeBody(s,day){
  return bar(s.title,s)+'<div id="gallery">'+gallery(s,photoNo)+'</div><div class="inside">'+tripSummary(s)+
  (s.near?nearPlan(s):longPlan(s))+visits(s)+spend(s)+
- '<section class="segment" id="gear">'+(s.near?routePacking.render(s.item,day):holidayKit(s))+'</section>'+media(s)+
+ '<section class="segment" id="gear">'+(s.near?routePacking.render(s.item,day):holidayKit(s))+tripLessons(s)+'</section>'+media(s)+
  '<div class="dialog-bottom"><button data-copy-plan class="solid">复制行程摘要</button><button data-dismiss>返回'+(history.state?.compare?'对比':'列表')+'</button></div></div>';
 }
 function displaySurface(type,html){
@@ -170,7 +156,7 @@ function jumpSection(id){
 }
 function showRoute(s,day=0,i=0){
  current=s;
- photoNo=Number.isInteger(i)&&s.photos[i]?i:0;
+ localView=false;photoNo=Number.isInteger(i)&&s.photos[i]?i:0;
  displaySurface('detail',routeBody(s,day));
  if(day&&s.near&&Number.isInteger(day)&&day>0&&day<=s.days)jumpSection('gear');
 }
@@ -226,7 +212,7 @@ function showCompare(){
  displaySurface('compare',html);
 }
 function guide(){
- return bar('评分与预算说明')+'<div class="inside guide"><h3>天数和交通怎么算</h3><p>行程天数包含上海往返。周末库有 56 条单线、20 套组合，长假库有 240 条行程。不同天数可能经过同一景点。组合的里程与时间只加总列出的主线。</p><p>周末以上海人民广场为起点。跨城按到虹桥及候车 70–95 分、动车与末段接驳相加，回程按同类车次估算。单程筛选取去回两段较大上限，整天用时不含吃饭及额外逛街。</p><p>周末预算预留餐饮每天 45–115 元，普通双人拼住每晚每人 110–260 元，车费和门票按路线另估。金额用于初筛，实际费用以出票和预约为准。</p><h3>四项各 1–5 分</h3><p>独立编辑评分，按典型无冰雪季节比较。难度越高越费力，其余三项越高越好。</p>'+
+ return bar('评分与预算说明')+'<div class="inside guide"><h3>天数和交通怎么算</h3><p>行程天数包含上海往返。周末库有 68 条单线、20 套组合，长假库有 268 条行程。不同天数可能经过同一景点。组合的里程与时间只加总列出的主线。</p><p>周末以上海人民广场为起点。跨城按到虹桥及候车 70–95 分、动车与末段接驳相加，回程按同类车次估算。单程筛选取去回两段较大上限，整天用时不含吃饭及额外逛街。</p><p>周末预算预留餐饮每天 45–115 元，普通双人拼住每晚每人 110–260 元，车费和门票按路线另估。金额用于初筛，实际费用以出票和预约为准。</p><h3>四项各 1–5 分</h3><p>独立编辑评分，按典型无冰雪季节比较。难度越高越费力，其余三项越高越好。</p>'+
  '<dl><dt>难度</dt><dd>综合步行时长、连续爬升、路面暴露、海拔与补给。L1 散步，L2 短坡，L3 持续爬升或较长路段，L4 强度高或路况复杂，L5 需专项准备。</dd>'+
  '<dt>风景</dt><dd>看沿线的地貌辨识度、层次和变化。5 分为最值得为风景专程去的路线，天气可能影响观感。</dd>'+
  '<dt>经典</dt><dd>看路线代表性、文化积淀和知名度。5 分多为当地标志性线路。</dd>'+
