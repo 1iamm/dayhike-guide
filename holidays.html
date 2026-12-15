@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153a30">
+<meta name="description" content="从上海出发的长假徒步图鉴。按假期天数、目的地、季节和预算筛选国内外徒步路线，比较实景、难度、经典程度和周边逛吃。">
+<title>长假徒步图鉴 · 从上海出发 ｜ 一日山行</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="holidays.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="./" class="logo"><img src="mark.svg" alt="" width="43" height="42">一日山行</a>
+<nav><a href="trails.html">周末徒步</a><a class="trailnav on" href="holidays.html" aria-current="page">长假徒步</a><a href="./#guide-packs">选购图鉴</a><a href="./#compare-packs">横向对比</a><a href="./#lessons-packs">使用教程</a><a href="./#notes-packs">视频笔记</a><a href="./#prepare-packs">出发检查</a></nav>
+<button class="green" id="favs" aria-pressed="false">我的收藏</button>
+</div></header>
+<main class="wrap">
+<section class="vista" aria-label="风景精选">
+ <div id="backdrop"></div>
+ <div class="lead"><span>一日山行　 /　 WORLD TRAILS</span>
+ <h1>长假徒步图鉴</h1>
+ <p>上海出发，往返交通计入假期</p>
+ <div id="figures"></div>
+ </div>
+ <div class="shutter"><button id="location"></button><button id="back" aria-label="上一张封面">‹</button><button id="next" aria-label="下一张封面">›</button></div>
+</section>
+<section class="panel" id="panel" aria-label="路线筛选">
+ <div id="periods" class="periods"></div>
+ <div class="filters">
+ <input id="query" aria-label="搜索目的地、路线和美食" placeholder="搜路线、景点、美食…" type="search">
+ <select id="region" aria-label="地区"></select>
+ <select id="place" aria-label="省份或国家"></select>
+ <select id="month" aria-label="月份"></select>
+ <select id="difficulty" aria-label="难度"></select>
+ <select id="budget" aria-label="人均预算上限"></select>
+ <select id="walk" aria-label="徒步时长"></select>
+ <select id="outing" aria-label="当地玩法"></select>
+ </div>
+ <div class="toolbar">
+ <strong id="summary" aria-live="polite"></strong>
+ <button id="reset">清空筛选</button>
+ <div class="tools">
+ <select id="order" aria-label="排序方式"><option value="">编辑推荐</option><option value="ease">难度从低到高</option><option value="challenge">难度从高到低</option><option value="view">风景优先</option><option value="fame">经典优先</option><option value="low">预算从低到高</option><option value="days">假期从短到长</option></select>
+ <button id="table">对比表</button>
+ </div></div>
+ <div class="hint"><span>5 分制 · 难度越高越难，省钱越高越便宜</span><button id="rules">评分与预算说明 ↗</button></div>
+</section>
+<div id="destinations"></div>
+<noscript>请开启 JavaScript 后查看图鉴与路线详情。</noscript>
+<footer><b>一日山行　/　长假徒步</b>
+<p>2026 年 12 月 15 日整理。月份按通常适宜季节筛选，出发前查看步道公告、预警、交通与签证。高海拔及多日穿越另需专项准备。</p>
+<a href="https://cs.mfa.gov.cn/aqtx/" target="_blank" rel="noopener">中国领事服务网 ↗</a>
+<a href="https://www.sport.gov.cn/dszx/n5414/c30067071/content.html" target="_blank" rel="noopener">登山安全提醒 ↗</a>
+<a href="trails.html">周末徒步</a><a href="./#prepare-packs">行前检查</a>
+</footer>
+</main>
+<button id="up" hidden>↑ 筛选</button>
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+<script src="landscapes.js"></script><script src="journeys.js"></script><script src="holidays.js"></script>
+</body></html>

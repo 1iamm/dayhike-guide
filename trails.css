@@ -191,3 +191,4 @@ footer a{margin:12px 17px 0 0}
   .kit-tabs button span{display:block;font-size:10px;letter-spacing:.08em;margin:0 0 2px}
 }
 #sheet .kit h3:focus-visible{outline:2px solid #739884;outline-offset:3px;border-radius:3px}
+.point .localnote{margin:9px 0 13px;background:#f0f6ef;color:#3d5949;padding:10px 14px;font-size:14px;border-radius:9px}.localnote b{color:var(--green)}
