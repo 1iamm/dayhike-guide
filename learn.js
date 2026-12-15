@@ -69,7 +69,7 @@ const lessons = [
   ['脖套','颈部进风或需遮阳','按气温选择薄款或抓绒。','塞好领口，保持呼吸和视野不受影响。','出汗或潮湿后更换、晾干。','已有高领且足够保暖时可以省去。',[],'safe4']
 ];
 const refs = {
-  ...resources,
+  ...resources, ...learnPlus,
   feet:'https://www.rei.com/learn/expert-advice/blister-prevention-care.html',
   light:'https://www.rei.com/learn/expert-advice/how-to-hike-at-night.html',
   cold:'https://www.redcross.org/take-a-class/resources/learn-first-aid/hypothermia'
@@ -83,7 +83,7 @@ const modelGuides = {
 function lessonIndex(c){return c===18?7:c===19?3:c}
 function tutorial(c, productId = null) {
   const index = lessonIndex(c);
-  const [topic,scene,a,b,d,warn,items,ref] = lessons[index];
+  const [topic,scene,a,b,d,warn,items,ref] = c>=20?lessonExtra[c-20]:lessons[index];
   const model = modelGuides[productId ?? picks[c]];
   const pointer = model ? '<div class="model-box"><b>'+model[0]+'</b><p>'+model[1]+'</p>'+ext(model[2],'查看本款资料')+'</div>' : '';
   const articles = items.length ? '<div class="field-examples"><h4>对照原作看细节</h4>'+
@@ -95,12 +95,9 @@ function tutorial(c, productId = null) {
     '<div class="watch">'+ext(refs[ref],index===1?'腕带穿法图解':'参考指南')+more+'</div>'+pointer+articles+'</section>';
 }
 function learn(){
-  const extras=[8,9,10,11,12,13,14,15,16,17,18,19];
-  const jump=cat===8?'<div class="topic-tabs">'+extras.map(n=>'<button data-lesson="'+n+'">'+labels[n-8]+'</button>').join('')+'</div>':'';
-  root.innerHTML='<div class="headline"><h2>使用教程</h2><button class="mode" data-go="guide">回到图鉴</button></div>'+
-    '<div class="reading-menu"><div><b>视频与笔记</b><small>按装备看步骤，或按平台查看全部原作。</small></div>'+
+ root.innerHTML='<div class="headline"><h2>'+names[cat]+'使用教程</h2><button class="mode" data-go="guide">看型号</button></div>'+
+    '<div class="reading-menu"><div><b>视频与笔记</b><small>按平台查看原作和使用要点</small></div>'+
     '<button data-go="notes">小红书 '+Object.keys(notes).length+' 篇 '+icon('right',15)+'</button>'+
     '<button data-go="films">抖音 '+Object.keys(films).length+' 条 '+icon('right',15)+'</button></div>'+
-    jump+(cat===8?extras:[cat]).map(c=>tutorial(c)).join('')+
-    '<p class="below">'+noteCaveat+'</p><button class="next" data-cat="'+((cat+1)%9)+'">下一类　'+names[(cat+1)%9]+icon('right')+'</button>';
+    tutorial(cat)+'<p class="below">'+noteCaveat+'</p>'+nextButton();
 }

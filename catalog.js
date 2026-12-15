@@ -1,1385 +1,220 @@
 const products = [
- {
-  "id": 0,
-  "cat": 0,
-  "level": 0,
-  "name": "鹰图 INOXTO 8122",
-  "spec": "25L · 黑色",
-  "price": 325.0,
-  "basis": "京东标价",
-  "pro": "悬浮背板留出通风空间，黑色通勤耐看",
-  "con": "主仓较扁，腰细的人尤其要试腰封",
-  "pics": [
-   "https://img13.360buyimg.com/n1/jfs/t1/410616/35/17559/95365/69d0a6b8F381bcd39/0083320320795901.jpg",
-   "https://img13.360buyimg.com/n1/jfs/t1/415212/15/878/102190/69d0a719F96c22744/008332032016fa43.jpg",
-   "https://img13.360buyimg.com/n1/jfs/t1/410744/1/19848/106845/69d0a6b8F80361390/0083320320470406.jpg",
-   "https://img13.360buyimg.com/n1/jfs/t1/414255/38/5783/109680/69d0a719F241a4319/0083320320b445ff.jpg",
-   "https://img13.360buyimg.com/n1/jfs/t1/413311/38/8282/145154/69d0a719Fe8110e40/0083320320276416.jpg"
-  ],
-  "url": "https://item.jd.com/product/-r_axBoTVaV_bFxXzaKvGw.html",
-  "src": null
- },
- {
-  "id": 1,
-  "cat": 0,
-  "level": 0,
-  "name": "伯希和 云川 165025040",
-  "spec": "30L · 海鸥灰",
-  "price": 339.0,
-  "basis": "京东标价",
-  "pro": "硬质背板加铝条，厚外套和路餐好装",
-  "con": "侧面压缩有限，装得少时包体仍偏大",
-  "pics": [
-   "https://img14.360buyimg.com/n1/jfs/t1/599951/36/8124/114965/6b1d0f78F36e7a7ee/0083320320c417c6.jpg",
-   "https://img14.360buyimg.com/n1/jfs/t1/534287/30/2518/187447/6ab4e09cF1be3b228/00835a05a04d8751.jpg",
-   "https://img14.360buyimg.com/n1/jfs/t1/522524/4/12197/128031/6ab4e09cFd70abf15/00835a05a0fb8825.jpg",
-   "https://img14.360buyimg.com/n1/jfs/t1/384985/30/21528/430691/69709650Fdf998aa4/00835a05a0d1a525.jpg",
-   "https://img14.360buyimg.com/n1/jfs/t1/381420/17/2110/184367/6944e2a8Fc681a36c/a21b8127a2bbf8aa.jpg"
-  ],
-  "url": "https://item.jd.com/product/Qv6bu_7K9aWiVd-0XzqXbQ.html",
-  "src": "https://post.smzdm.com/p/agopkvdd/"
- },
- {
-  "id": 2,
-  "cat": 0,
-  "level": 0,
-  "name": "艾王 AIONE 1751",
-  "spec": "25L · 黑色",
-  "price": 219.0,
-  "basis": "预算估算",
-  "pro": "悬浮背负，套装含防雨罩，入手成本低",
-  "con": "背长调节信息有限，买之前要负重试背",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/218241/3/40034/76059/6644738dFb66cda5c/5b43f7671a06762c.jpg"
-  ],
-  "url": "https://item.jd.com/10102906240266.html",
-  "src": "https://www.jd.com/jiage/17329bfd07f1a54e7f0dd.html"
- },
- {
-  "id": 3,
-  "cat": 0,
-  "level": 1,
-  "name": "迪卡侬 MH500",
-  "spec": "25L · 午夜蓝",
-  "price": 449.9,
-  "basis": "京东标价",
-  "pro": "背长可调，网背透气，前袋放外套，两侧放水",
-  "con": "约 975 g，腰封有存在感，空包也不扁",
-  "pics": [
-   "https://img11.360buyimg.com/n1/jfs/t1/601069/8/7582/57982/6b1ebddaF8961bf2d/0083320320001628.png",
-   "https://img11.360buyimg.com/n1/jfs/t1/571655/25/3520/338830/6aed6af8F17fefae1/008332032014f092.jpg",
-   "https://img11.360buyimg.com/n1/jfs/t1/549833/40/13162/2101024/6aed6b07F2b1c8d14/00835dc5dc808402.jpg",
-   "https://img11.360buyimg.com/n1/jfs/t1/580480/12/387/91733/6aed6af5F44e2a1bf/0083320320033be2.jpg",
-   "https://img11.360buyimg.com/n1/jfs/t1/569594/33/5607/193842/6aed6af4F50c5ab98/00833203209ca73f.jpg"
-  ],
-  "url": "https://item.jd.com/product/-p7IAoqX0at_35Fd2Dmazw.html",
-  "src": "https://www.decathlon.co.uk/p/25-l-ventilated-hiking-backpack-mh500-blue/353060/c188m8916234"
- },
- {
-  "id": 4,
-  "cat": 0,
-  "level": 1,
-  "name": "迪卡侬 MH900",
-  "spec": "25L · 浅灰",
-  "price": 599.9,
-  "basis": "京东标价",
-  "pro": "分区多，能把杖、水和小物分开放",
-  "con": "浅色容易显脏，商品页提示新旧款混发",
-  "pics": [
-   "https://img12.360buyimg.com/n1/jfs/t1/604715/12/3592/59596/6b1ebddaF30b76203/00833203201c179d.png",
-   "https://img12.360buyimg.com/n1/jfs/t1/566464/15/5941/503383/6aed3329F1c2debbf/00835dc5dcb11884.jpg",
-   "https://img12.360buyimg.com/n1/jfs/t1/569274/36/3639/133797/6aed3322F49f3fedd/00833203205057cd.jpg",
-   "https://img12.360buyimg.com/n1/jfs/t1/568076/22/5224/151851/6aed3322Fff8d4b6e/0083320320e3cdaa.jpg",
-   "https://img12.360buyimg.com/n1/jfs/t1/557853/24/9866/120780/6aed3321Fa7bfe7dc/00833203201b4467.jpg"
-  ],
-  "url": "https://item.jd.com/product/lcWrgdV0NnfGg_l8wiaplA.html",
-  "src": "https://www.decathlon.co.uk/p/25-l-comfortable-and-light-mountain-hiking-backpack-mh900-grey/_/R-p-324604/"
- },
- {
-  "id": 5,
-  "cat": 0,
-  "level": 1,
-  "name": "牧高笛 悬川 2D",
-  "spec": "30L · NX25664007",
-  "price": 439.0,
-  "basis": "平台参考",
-  "pro": "衣物、饭盒分开装更从容，夜幕黑好搭",
-  "con": "冬衣少时空余较多，先试腰封是否贴合",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/600504/13/8298/62705/6b1f8ccbFf7965314/00833203205fc33c.jpg"
-  ],
-  "url": "https://item.jd.com/100230936827.html",
-  "src": "https://post.smzdm.com/p/agg4m5ed/"
- },
- {
-  "id": 6,
-  "cat": 0,
-  "level": 2,
-  "name": "Osprey 星光 Sportlite",
-  "spec": "25L · 新款 O/S",
-  "price": 1499.0,
-  "basis": "品牌标价",
-  "pro": "贴背式背板配软垫腰带，拉链开口取物方便",
-  "con": "价格高，贴背感明显，老款分码别混买",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/600865/8/7712/62794/6b1ec1d8F29ec5523/0083320320d49209.png"
-  ],
-  "url": "https://item.jd.com/10234359965788.html",
-  "src": "https://www.osprey.com/cn/en/sportlite-25"
- },
- {
-  "id": 7,
-  "cat": 0,
-  "level": 2,
-  "name": "格里高利 林海 Citro",
-  "spec": "30L · 蓝色",
-  "price": 1641.0,
-  "basis": "平台参考",
-  "pro": "张紧网背通风好，包覆式腰封适合长时间走",
-  "con": "背架占空间，通勤挤地铁不够轻巧",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/604982/17/4021/81821/6b1f617cF41ad6f4a/00833203203ab822.png"
-  ],
-  "url": "https://item.jd.com/10072790697899.html",
-  "src": "https://eu.gregorypacks.com/dk-en/citro-30-rc--brick-red/141309-1129.html?cgid=packs-mens"
- },
- {
-  "id": 8,
-  "cat": 0,
-  "level": 2,
-  "name": "格里高利 探迹 Zulu",
-  "spec": "30L · 火山黑",
-  "price": 1499.0,
-  "basis": "预算估算",
-  "pro": "网背和可调背负适合长距离，腰部包裹好",
-  "con": "日常背略厚重，部分尺码实际容量有差异",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/605755/15/3373/79450/6b1f454fF80e55c5e/00833203209bd74b.jpg"
-  ],
-  "url": "https://item.jd.com/10222902217575.html",
-  "src": "https://www.gregory.com/packs/day-packs/zulu-30/145ZUL30.html?cgid=ideal-fit-mens-packs%2Cideal-fit-mens-packs&dwvar_145ZUL30_color=Rust+Red"
- },
- {
-  "id": 9,
-  "cat": 1,
-  "level": 0,
-  "name": "挪客 晴雪 Base",
-  "spec": "61–135 cm · 两根",
-  "price": 138.0,
-  "basis": "单价乘二",
-  "pro": "三节铝合金，价格低，坡路调节余量足",
-  "con": "收起仍约 61 cm，通常需要外挂",
-  "pics": [
-   "https://img13.360buyimg.com/n1/jfs/t1/597737/15/12169/56913/6b1f44d8Fae3d51a9/008332032030e14f.png",
-   "https://img13.360buyimg.com/n1/jfs/t1/225189/16/22659/237079/6698c4daF525172cb/a8c7a193e9fae88a.jpg",
-   "https://img13.360buyimg.com/n1/jfs/t1/18852/39/21494/46826/6698c516Faa04ea20/43d6be3b6676a5f5.jpg",
-   "https://img13.360buyimg.com/n1/jfs/t1/87964/30/40637/67455/65f26ea2Ff04d8e81/40292de23b16a555.jpg",
-   "https://img13.360buyimg.com/n1/jfs/t1/85931/9/42010/75859/65f26ea1F843bb24b/81b6fce292559d5c.jpg"
-  ],
-  "url": "https://item.jd.com/product/FIBN8AlJGtpNEppKFNfgGQ.html",
-  "src": null
- },
- {
-  "id": 10,
-  "cat": 1,
-  "level": 0,
-  "name": "鲁滨逊 铝合金三节",
-  "spec": "63–135 cm · 两根",
-  "price": 176.0,
-  "basis": "两根估算",
-  "pro": "外锁调节直观，蓝色容易辨认",
-  "con": "缩短后仍较长，放小包里不方便",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/92664/24/25366/19494/642f6f34F53e55303/3d77825a61dac539.jpg"
-  ],
-  "url": "https://item.jd.com/10072509013844.html",
-  "src": "https://www.maigoo.com/brand/product_4123611.html?brandid=4123611&catwebsiteid=4901&dynamic=1"
- },
- {
-  "id": 11,
-  "cat": 1,
-  "level": 0,
-  "name": "挪客 晴雪 Pro",
-  "spec": "61–135 cm · 雅黑双支装",
-  "price": 189.0,
-  "basis": "京东标价",
-  "pro": "一套两支，外锁好调，频繁上下坡省事",
-  "con": "比 Base 贵约 51 元，收纳长度没有缩短",
-  "pics": [
-   "https://img14.360buyimg.com/n1/jfs/t1/601959/27/5808/59573/6b1f3e63F8656e2d0/0083320320f8d264.png",
-   "https://img14.360buyimg.com/n1/jfs/t1/385936/32/4320/125404/695dfc54F89d589ff/3c0a86bc97dee7c5.jpg",
-   "https://img14.360buyimg.com/n1/jfs/t1/174381/20/39905/58957/64f6f1a6F25ca35ed/b1eeb3cbcde8dbe3.jpg",
-   "https://img14.360buyimg.com/n1/jfs/t1/182230/10/37163/102348/64f6f1a9F260fd90e/a6953c7c45f0d00c.jpg",
-   "https://img14.360buyimg.com/n1/jfs/t1/116094/11/34765/93612/64f6f1adF577df349/c6edf436c0ef421c.jpg"
-  ],
-  "url": "https://item.jd.com/product/okNZ4h4Z3BkaM2ykethJ7Q.html",
-  "src": "https://item.jd.com/product/ki7zlGL5d0H_bOGH0pM9ug.html"
- },
- {
-  "id": 12,
-  "cat": 1,
-  "level": 1,
-  "name": "鲁滨逊 猎人 T3H",
-  "spec": "135 cm 长款 · 两根",
-  "price": 300.0,
-  "basis": "预算估算",
-  "pro": "碳素伸缩杆，长时间摆动较轻便",
-  "con": "注意避免侧向卡杖，版本和颜色较多",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t19261/262/2245979909/77859/f562b3ac/5aebda6cNcccf1f00.jpg"
-  ],
-  "url": "https://item.jd.com/10009112029.html",
-  "src": "https://www.jd.com/jiage/1318ee4e44007be3f362.html"
- },
- {
-  "id": 13,
-  "cat": 1,
-  "level": 1,
-  "name": "迪卡侬 MT500",
-  "spec": "105–130 cm · 两根",
-  "price": 320.0,
-  "basis": "预算估算",
-  "pro": "上节外锁可微调，长泡棉握把适合坡路",
-  "con": "通常单根售卖，最长只到 130 cm",
-  "pics": [
-   "https://img14.360buyimg.com/n1/jfs/t1/600476/3/7835/94253/6b1f4e33Fbf68e70c/00833203200ae9a0.png"
-  ],
-  "url": "https://item.jd.com/10073146621979.html",
-  "src": "https://www.decathlon.co.uk/p/1-hiking-pole-with-quick-and-precise-adjustment-mt500-blue/173277/c81m8974572"
- },
- {
-  "id": 14,
-  "cat": 1,
-  "level": 1,
-  "name": "鲁滨逊 鲁小西",
-  "spec": "115–135 cm · 长款两根",
-  "price": 320.0,
-  "basis": "预算估算",
-  "pro": "五节折叠，坐车或收进背包更方便",
-  "con": "最低 115 cm，陡上坡的缩短空间小",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/29470/34/13945/76356/5ca488f7E7c58920d/7d716cb114ebf25a.jpg"
-  ],
-  "url": "https://item.jd.com/44645638401.html",
-  "src": "https://www.jd.com/brand/1318b0285d3191339271.html"
- },
- {
-  "id": 15,
-  "cat": 1,
-  "level": 2,
-  "name": "挪客 初雪 EXT1",
-  "spec": "62–135 cm · 两根",
-  "price": 338.0,
-  "basis": "预算估算",
-  "pro": "碳纤维伸缩杆，适合在意摆动重量的人",
-  "con": "收起仍长，碎石缝中避免侧向受力",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/601612/4/7605/47200/6b1ec89eF241288e4/008332032031dec1.png"
-  ],
-  "url": "https://item.jd.com/10101350323643.html",
-  "src": "https://m.smzdm.com/p/179932716/"
- },
- {
-  "id": 16,
-  "cat": 1,
-  "level": 2,
-  "name": "Black Diamond Trail Back",
-  "spec": "112552 · 100–140 cm 双支",
-  "price": 550.0,
-  "basis": "预算估算",
-  "pro": "三节铝杆，调节范围宽，适合坡度变化大的路",
-  "con": "收起约 61.5 cm，轻装短线优势有限",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/601036/15/5067/89417/6b1b9fd8F6251bfb2/0083320320396094.jpg"
-  ],
-  "url": "https://item.jd.com/10221693248489.html",
-  "src": "https://blackdiamondequipment.com/products/trail-back-trekking-poles"
- },
- {
-  "id": 17,
-  "cat": 1,
-  "level": 2,
-  "name": "Black Diamond Trail Vista Shock",
-  "spec": "112561 · 100–140 cm 双支",
-  "price": 980.0,
-  "basis": "预算估算",
-  "pro": "自带缓冲，偏好柔和触地手感可试",
-  "con": "缓冲感因人而异，价格高，建议先试握",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/600942/6/359/85196/6b160c36Fa8f626ef/0083320320c0f162.jpg"
-  ],
-  "url": "https://item.jd.com/10230200346646.html",
-  "src": "https://blackdiamondequipment.com/products/trail-vista-shock-trekking-poles"
- },
- {
-  "id": 18,
-  "cat": 2,
-  "level": 0,
-  "name": "神火 GX-U8",
-  "spec": "USB 充电 · 应急",
-  "price": 32.9,
-  "basis": "平台参考",
-  "pro": "价格低，短时备用够方便",
-  "con": "版本较多，出发前要实测照明和续航",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/249275/40/9487/210477/664eabd3F813b6500/6a9417aa9996f2b0.jpg"
-  ],
-  "url": "https://item.jd.com/100001168724.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-ye-jian-tu-bu-tou-deng-liang-du-v1"
- },
- {
-  "id": 19,
-  "cat": 2,
-  "level": 0,
-  "name": "迪卡侬 HL100 USB",
-  "spec": "120 流明 · 2422755",
-  "price": 99.9,
-  "basis": "历史参考",
-  "pro": "基础充电头灯，天黑前返程可作应急",
-  "con": "视野和亮度余量有限，不优先用于整段夜路",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/307669/28/12248/22807/685b948bFebb86a81/984fbdc492048a01.jpg"
-  ],
-  "url": "https://item.jd.com/100021152869.html",
-  "src": "https://www.jd.com/chanpin/12273118.html"
- },
- {
-  "id": 20,
-  "cat": 2,
-  "level": 0,
-  "name": "神火 HL65",
-  "spec": "轻型感应款",
-  "price": 59.0,
-  "basis": "预算估算",
-  "pro": "体积小，戴手套也能挥手切换",
-  "con": "树枝靠近时可能误触感应，先学会关感应",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/160413/33/29962/89177/632aabefEd63bc34b/2e1abb4c0ba56046.jpg"
-  ],
-  "url": "https://item.jd.com/10061117906717.html",
-  "src": null
- },
- {
-  "id": 21,
-  "cat": 2,
-  "level": 1,
-  "name": "奈特科尔 NU20 Classic",
-  "spec": "38 g · USB-C",
-  "price": 168.0,
-  "basis": "预算估算",
-  "pro": "含头带约 38 g，平时常放包里负担小",
-  "con": "内置电池，途中不能直接换干电池",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/603414/17/86/279497/6b169784F5dbf9313/0083320320a6491c.png"
-  ],
-  "url": "https://item.jd.com/10112241913354.html",
-  "src": "https://www.nitecore.cn/product/nu20Classic"
- },
- {
-  "id": 22,
-  "cat": 2,
-  "level": 1,
-  "name": "菲尼克斯 HL16",
-  "spec": "AAA 电池版",
-  "price": 180.0,
-  "basis": "预算估算",
-  "pro": "带备用电池即可更换，适合忘记充电的人",
-  "con": "要另带电池，长期存放前应取出电池",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/51745/11/25038/58905/66a8a66bFb6853dd5/4ef9bde3fcfb32d9.jpg"
-  ],
-  "url": "https://item.jd.com/100058710458.html",
-  "src": "https://www.jd.com/zuozhe/13182ffb782a9666c37c.html"
- },
- {
-  "id": 23,
-  "cat": 2,
-  "level": 1,
-  "name": "奈特科尔 NU25 MCT",
-  "spec": "多色温标准版",
-  "price": 229.0,
-  "basis": "预算估算",
-  "pro": "可调色温，应对林地近照和步道远照",
-  "con": "按键和挡位多，第一次用要提前熟悉",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/599091/13/8023/100591/6b1a7670F1aa7ba91/0083320320c20067.jpg"
-  ],
-  "url": "https://item.jd.com/10142464061559.html",
-  "src": "https://www.jd.com/jiage/1318d8a9d99932dc7353.html"
- },
- {
-  "id": 24,
-  "cat": 2,
-  "level": 2,
-  "name": "菲尼克斯 HM50R V2.0",
-  "spec": "短筒充电款",
-  "price": 340.0,
-  "basis": "预算估算",
-  "pro": "灯体紧凑，兼顾营地外的日常应急照明",
-  "con": "需核对备用电池规格，总价高于基础头灯",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/238770/1/14057/51036/66a88d07F188223ed/a19d86967c4aa5ad.jpg"
-  ],
-  "url": "https://item.jd.com/100022433949.html",
-  "src": "https://www.jd.com/zuozhe/13182ffb782a9666c37c.html"
- },
- {
-  "id": 25,
-  "cat": 2,
-  "level": 2,
-  "name": "Petzl ACTIK CORE",
-  "spec": "充电版 · 黑色",
-  "price": 520.0,
-  "basis": "预算估算",
-  "pro": "兼顾远近照明，频繁走到傍晚时更实用",
-  "con": "不同代际亮度不同，电池包替换成本高",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/421621/9/15903/27147/69f1a4d0F3fb8da8a/0083320320906cc0.jpg"
-  ],
-  "url": "https://item.jd.com/10219703556306.html",
-  "src": "https://www.jd.com/jiage/1318e7ffa710222c5dbc.html"
- },
- {
-  "id": 26,
-  "cat": 2,
-  "level": 2,
-  "name": "菲尼克斯 HL32R-T",
-  "spec": "800 流明版",
-  "price": 420.0,
-  "basis": "预算估算",
-  "pro": "宽头带适合快走，光照余量较多",
-  "con": "高亮耗电快，只作备用偏重",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/229699/34/15549/59784/662259a3F82039b2c/fc3920374af104a5.jpg"
-  ],
-  "url": "https://item.jd.com/10073301902045.html",
-  "src": "https://www.jd.com/zuozhe/13182ffb782a9666c37c.html"
- },
- {
-  "id": 27,
-  "cat": 3,
-  "level": 0,
-  "name": "迪卡侬 Raincut 半拉链",
-  "spec": "5117914 · 备用雨衣",
-  "price": 99.9,
-  "basis": "京东标价",
-  "pro": "轻便易收，主接缝压胶，适合突遇小雨",
-  "con": "套头穿脱要先卸包，持续风雨优先换全压胶款",
-  "pics": [
-   "https://img10.360buyimg.com/n1/jfs/t1/301085/2/6190/21887/6822ffaeF8119a7fb/9f47c5e48893a2de.jpg",
-   "https://img10.360buyimg.com/n1/jfs/t1/281248/30/14231/16638/67ed15e2Fde8650ca/51ec5f6e9c192bcf.jpg",
-   "https://img10.360buyimg.com/n1/jfs/t1/281079/4/13875/21591/67ed15e1F0eab1e09/76b17cf22c155a01.jpg",
-   "https://img10.360buyimg.com/n1/jfs/t1/274756/22/15069/18948/67ed15e1F7f46bd7d/65f1eac32b30f764.jpg",
-   "https://img10.360buyimg.com/n1/jfs/t1/274771/16/15046/26736/67ed15e0F90601219/f95847cf2f0a5412.jpg"
-  ],
-  "url": "https://item.jd.com/product/t1R8t5G6VJakdgHQ_KgtXg.html",
-  "src": "https://www.decathlon.co.uk/p/mens-windproof-and-waterproof-hiking-jacket-raincut-1-2-zip-black/_/R-p-352054"
- },
- {
-  "id": 28,
-  "cat": 3,
-  "level": 0,
-  "name": "挪客 210T 三合一雨披",
-  "spec": "格子布 · 亮绿",
-  "price": 100.0,
-  "basis": "预算估算",
-  "pro": "宽松罩身，方便一起遮住背包",
-  "con": "风大会飘，灌木容易勾挂，先试能否罩包",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/475018/38/10173/61787/6a4fd628F5e84a18d/00833203202d3c57.jpg"
-  ],
-  "url": "https://item.jd.com/10228995347490.html",
-  "src": "https://www.jd.com/zuozhe/1620b562d7643ed479d5.html"
- },
- {
-  "id": 29,
-  "cat": 3,
-  "level": 0,
-  "name": "三峰出 210T 袖子款",
-  "spec": "活力橙 · 带袖雨衣",
-  "price": 129.0,
-  "basis": "预算估算",
-  "pro": "颜色醒目，带袖设计便于握杖",
-  "con": "宽松下摆过窄路要留意钩挂",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/471558/2/11577/213024/6a4ddd7cF0e7878c0/00835a05a0b393e8.jpg"
-  ],
-  "url": "https://item.jd.com/10228078063694.html",
-  "src": null
- },
- {
-  "id": 30,
-  "cat": 3,
-  "level": 1,
-  "name": "迪卡侬 NH500 单层款",
-  "spec": "防水夹克 · 月光米",
-  "price": 249.9,
-  "basis": "平台参考",
-  "pro": "通勤好搭，比套头雨衣更容易穿脱",
-  "con": "同名三合一和保暖款多，要选单层版",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/599913/25/9419/28145/6b1ebe5bF40a8da7f/0083320320a3c88d.png"
-  ],
-  "url": "https://item.jd.com/10148934428546.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-hu-wai-chong-feng-yi-v1"
- },
- {
-  "id": 31,
-  "cat": 3,
-  "level": 1,
-  "name": "伯希和 云壳",
-  "spec": "轻量单层硬壳",
-  "price": 350.0,
-  "basis": "预算估算",
-  "pro": "轻量收纳，适合平日随身带",
-  "con": "不同版本剪裁有别，需确认接缝和帽兜",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/587335/14/4153/143077/6afa7991F9299de2a/00833203206d6950.jpg"
-  ],
-  "url": "https://item.jd.com/100332496461.html",
-  "src": "https://www.jd.com/cppf/13184e9e0e9a47a42173.html"
- },
- {
-  "id": 32,
-  "cat": 3,
-  "level": 1,
-  "name": "探路者 单层冲锋衣",
-  "spec": "TABBBL91965 / 92966",
-  "price": 320.0,
-  "basis": "预算估算",
-  "pro": "前开襟适合反复加减，能和抓绒叠穿",
-  "con": "换季货尺码可能不齐，先试抬臂活动",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/102348/12/43799/55230/64e2c844F0fefbbae/7cafde2266c31e67.jpg"
-  ],
-  "url": "https://item.jd.com/10081553760936.html",
-  "src": null
- },
- {
-  "id": 33,
-  "cat": 3,
-  "level": 2,
-  "name": "迪卡侬 MH500 单层硬壳",
-  "spec": "亚洲版 · 霞光橙",
-  "price": 599.9,
-  "basis": "平台参考",
-  "pro": "山路防风雨，亮色便于同伴辨认",
-  "con": "热天活动更闷，装包体积大于备用雨衣",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/599387/16/10200/165479/6b1ebddbF4aff0917/0083320320137722.jpg"
-  ],
-  "url": "https://item.jd.com/10168361162052.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-hu-wai-chong-feng-yi-v1"
- },
- {
-  "id": 34,
-  "cat": 3,
-  "level": 2,
-  "name": "土拨鼠 PreCip Eco",
-  "spec": "NanoPro 单层雨壳",
-  "price": 700.0,
-  "basis": "预算估算",
-  "pro": "适合需要轻量全拉链雨壳的人",
-  "con": "海外版型要核对胸围，退换相对麻烦",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/602659/13/5615/42511/6b1ed635Fbb7e5dd5/0083320320608dd1.png"
-  ],
-  "url": "https://item.jd.com/10223730374193.html",
-  "src": "https://www.jd.com/hotitem/1318739711f76fef4468.html"
- },
- {
-  "id": 35,
-  "cat": 3,
-  "level": 2,
-  "name": "土拨鼠 Minimalist",
-  "spec": "Pertex 版 · 黑色",
-  "price": 1050.0,
-  "basis": "预算估算",
-  "pro": "风雨天气覆盖更全面，颜色适合城市",
-  "con": "同名面料版本多，偶遇阵雨用不上高预算",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/600113/14/10091/41879/6b1ed636F553fad4b/00833203202eb50d.png"
-  ],
-  "url": "https://item.jd.com/10223725255446.html",
-  "src": "https://www.jd.com/hotitem/1318739711f76fef4468.html"
- },
- {
-  "id": 36,
-  "cat": 4,
-  "level": 0,
-  "name": "挪客 COOLMAX",
-  "spec": "速干中筒 · 两双",
-  "price": 60.0,
-  "basis": "预算估算",
-  "pro": "适合温暖天气和容易出汗的脚",
-  "con": "足底缓冲要搭配鞋垫试，寒冷时偏薄",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/255628/37/27809/147839/67c55bc8F232550a7/274c73c4ae51d23c.jpg"
-  ],
-  "url": "https://item.jd.com/10140189633660.html",
-  "src": "https://www.jd.com/jiage/1318ae1694d9daef093d.html"
- },
- {
-  "id": 37,
-  "cat": 4,
-  "level": 0,
-  "name": "埃尔蒙特 徒步 3.0",
-  "spec": "CoolMax 中筒 · 两双",
-  "price": 70.0,
-  "basis": "预算估算",
-  "pro": "毛圈垫脚，适合鞋内有余量的人",
-  "con": "鞋头偏紧时，厚袜可能加重挤压",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/448317/9/8816/115854/6a292cf2F8d05ab9f/0083320320df2f9f.jpg"
-  ],
-  "url": "https://item.jd.com/10216741784803.html",
-  "src": null
- },
- {
-  "id": 38,
-  "cat": 4,
-  "level": 0,
-  "name": "伯希和 165035008",
-  "spec": "中筒冬袜 · 两双",
-  "price": 90.0,
-  "basis": "预算估算",
-  "pro": "冬天穿，覆盖脚踝，兼顾日常",
-  "con": "夏天偏热，要配合鞋内空间",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/556418/40/11669/168208/6af686f5Fedaa1637/00835a05a052b981.jpg"
-  ],
-  "url": "https://item.jd.com/100127337962.html",
-  "src": null
- },
- {
-  "id": 39,
-  "cat": 4,
-  "level": 1,
-  "name": "挪客 美利奴混纺薄款",
-  "spec": "春夏中筒 · 两双",
-  "price": 98.0,
-  "basis": "单价乘二",
-  "pro": "透气、易轮换，适合多数温和天气",
-  "con": "低温可能不够暖，鞋帮高时需核对袜高",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/600400/16/7610/65310/6b1ec8c9F1d9b919f/0083320320cee3e8.png"
-  ],
-  "url": "https://item.jd.com/10211415676745.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-mei-li-nu-yang-mao-wa-tu-bu-v1"
- },
- {
-  "id": 40,
-  "cat": 4,
-  "level": 1,
-  "name": "迪卡侬 4531840",
-  "spec": "中高筒冬袜 · 两双装",
-  "price": 150.0,
-  "basis": "预算估算",
-  "pro": "袜筒高，适合冬天和中帮鞋",
-  "con": "天热时偏厚，要确认脚趾能伸展",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/343419/5/5208/91095/68ccd6dfFc7e4f146/e0e145c1b222f8d0.jpg"
-  ],
-  "url": "https://item.jd.com/100213341315.html",
-  "src": null
- },
- {
-  "id": 41,
-  "cat": 4,
-  "level": 1,
-  "name": "挪客 雾雪",
-  "spec": "轻量减震中筒 · 两双",
-  "price": 120.0,
-  "basis": "预算估算",
-  "pro": "减震袜底，长下坡可多一点缓冲",
-  "con": "不同区域厚度有别，紧鞋要先试",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/599162/19/10673/210510/6b1f47d1F8239ef3f/0083320320f180fe.jpg"
-  ],
-  "url": "https://item.jd.com/10136304423173.html",
-  "src": null
- },
- {
-  "id": 42,
-  "cat": 4,
-  "level": 2,
-  "name": "Smartwool Hike 1615",
-  "spec": "轻量图案款 · 两双",
-  "price": 300.0,
-  "basis": "预算估算",
-  "pro": "轻量设计，适合长时间行走和日常穿着",
-  "con": "单价较高，脚码在分界时要试",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/604618/15/3331/167994/6b1e5a65F096e43ee/0083320320a4233d.jpg"
-  ],
-  "url": "https://item.jd.com/10036345593306.html",
-  "src": "https://www.jd.com/hprm/1318b4932685c4d54c30.html"
- },
- {
-  "id": 43,
-  "cat": 4,
-  "level": 2,
-  "name": "Darn Tough Hiker 1466",
-  "spec": "中量缓冲款 · 两双",
-  "price": 420.0,
-  "basis": "预算估算",
-  "pro": "毛圈底适合凉天和较硬鞋底",
-  "con": "厚度占鞋内空间，温暖天气可能偏热",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/289837/2/2330/107040/6815b61dFff6286a3/23e44cd12995d5a8.jpg"
-  ],
-  "url": "https://item.jd.com/10175952222678.html",
-  "src": "https://www.jd.com/jiage/1318ae1694d9daef093d.html"
- },
- {
-  "id": 44,
-  "cat": 4,
-  "level": 2,
-  "name": "Darn Tough ATC 1956",
-  "spec": "Hike 系列 · 两双",
-  "price": 430.0,
-  "basis": "预算估算",
-  "pro": "中厚缓冲，脚底和脚踝包裹感强",
-  "con": "材质较厚，第一次购买不建议囤货",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/337599/27/19381/104532/68eb5714F9f5a026c/85f7edc62c2cab80.jpg"
-  ],
-  "url": "https://item.jd.com/10087203319482.html",
-  "src": "https://www.jd.com/jiage/1318ae1694d9daef093d.html"
- },
- {
-  "id": 45,
-  "cat": 5,
-  "level": 0,
-  "name": "迪卡侬 MH100 半拉链",
-  "spec": "基础抓绒",
-  "price": 69.9,
-  "basis": "平台参考",
-  "pro": "轻便保暖，配现有软壳就能开始试穿",
-  "con": "半拉链通风范围有限，穿脱需要卸包",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/417511/13/468/29039/69d5f281F05b38f99/008332032058ef51.jpg"
-  ],
-  "url": "https://item.jd.com/10199571963455.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-jia-ke-v1"
- },
- {
-  "id": 46,
-  "cat": 5,
-  "level": 0,
-  "name": "优衣库 摇粒绒拉链茄克",
-  "spec": "469956",
-  "price": 99.0,
-  "basis": "平台参考",
-  "pro": "全拉链，日常穿也自然",
-  "con": "叠穿时衣身较宽，收进包里占空间",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/535406/3/3566/46495/6ad1db11F247b08e3/0083320320e7869a.jpg"
-  ],
-  "url": "https://item.jd.com/10177339554721.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-you-yi-ku-yao-li-rong-wai-tao-v1"
- },
- {
-  "id": 47,
-  "cat": 5,
-  "level": 0,
-  "name": "优衣库 柔滑弹力摇粒绒",
-  "spec": "481184 半拉链",
-  "price": 129.0,
-  "basis": "平台参考",
-  "pro": "薄款活动方便，适合偏凉的行进阶段",
-  "con": "静止避风能力有限，需要另外的保暖外套",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/583279/13/7405/62018/6afd76f2Fcf593764/00833203207e77c2.jpg"
-  ],
-  "url": "https://item.jd.com/10239453960573.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-you-yi-ku-yao-li-rong-wai-tao-v1"
- },
- {
-  "id": 48,
-  "cat": 5,
-  "level": 1,
-  "name": "迪卡侬 MH500 徒步抓绒",
-  "spec": "全拉链外套",
-  "price": 169.9,
-  "basis": "平台参考",
-  "pro": "上坡热了方便敞开，适合高频穿脱",
-  "con": "面料透风，山脊上需配防风外层",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/604100/28/5374/61022/6b1ebddaF935f4c02/00833203201626a6.png"
-  ],
-  "url": "https://item.jd.com/10111128392244.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-jia-ke-v1"
- },
- {
-  "id": 49,
-  "cat": 5,
-  "level": 1,
-  "name": "伯希和 11331011",
-  "spec": "200G 立领套头",
-  "price": 169.0,
-  "basis": "平台参考",
-  "pro": "领口保暖，适合降温后叠穿",
-  "con": "爬升出汗时调节不如全开襟方便",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/583747/37/6869/131582/6afcfd3bF2daf1e58/0083320320228e84.jpg"
-  ],
-  "url": "https://item.jd.com/100064765625.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-bo-xi-he-yao-li-rong-v1"
- },
- {
-  "id": 50,
-  "cat": 5,
-  "level": 1,
-  "name": "伯希和 经典 2.0",
-  "spec": "115110021",
-  "price": 219.0,
-  "basis": "预算估算",
-  "pro": "立领外套加减方便，也能日常穿",
-  "con": "版型要与软壳配套试，太紧影响活动",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/552940/21/8651/269915/6ae31dd8F56dd24d0/00835a05a040c627.jpg"
-  ],
-  "url": "https://item.jd.com/100033458513.html",
-  "src": null
- },
- {
-  "id": 51,
-  "cat": 5,
-  "level": 2,
-  "name": "凯乐石 冬青",
-  "spec": "半拉链抓绒",
-  "price": 350.0,
-  "basis": "预算估算",
-  "pro": "半拉链减少衣身堆叠，适合行进穿",
-  "con": "透风路段仍要外搭，套头穿脱较慢",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/476767/10/17877/32155/6a642956F62977107/00833203203bad8e.jpg"
-  ],
-  "url": "https://item.jd.com/100284275095.html",
-  "src": "https://www.jd.com/brand/131873635cb15cf30ffd.html"
- },
- {
-  "id": 52,
-  "cat": 5,
-  "level": 2,
-  "name": "Patagonia R1 Air",
-  "spec": "40275 全拉链",
-  "price": 1100.0,
-  "basis": "预算估算",
-  "pro": "透气性突出，适合高输出爬升",
-  "con": "表面易因背包摩擦起毛，风中不适合单穿",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/598785/8/6400/82188/6b18e31aFed0d043a/008332032039fb08.png"
-  ],
-  "url": "https://item.jd.com/10169064320917.html",
-  "src": "https://www.jd.com/jiage/17132cf5b1cd76ad22d8.html"
- },
- {
-  "id": 53,
-  "cat": 5,
-  "level": 2,
-  "name": "Patagonia Better Sweater",
-  "spec": "25528 立领",
-  "price": 1200.0,
-  "basis": "预算估算",
-  "pro": "针织外观日常好搭，凉天通勤也能穿",
-  "con": "收纳体积大，快走容易热",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/598989/37/6443/85565/6b18e31aF2e00b7f7/0083320320138923.png"
-  ],
-  "url": "https://item.jd.com/10120194952380.html",
-  "src": "https://www.jd.com/jiage/17132cf5b1cd76ad22d8.html"
- },
- {
-  "id": 54,
-  "cat": 6,
-  "level": 0,
-  "name": "迪卡侬 TREK100",
-  "spec": "立领轻薄羽绒服",
-  "price": 349.9,
-  "basis": "平台参考",
-  "pro": "轻便可收，冬天休息时能快速加穿",
-  "con": "遇水要保护，严寒或大风下可能不够",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/603821/13/4827/42721/6b1ebddbF3066f46b/0083320320d4bb4e.png"
-  ],
-  "url": "https://item.jd.com/10172546355957.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-qing-bo-yu-rong-fu-v1"
- },
- {
-  "id": 55,
-  "cat": 6,
-  "level": 0,
-  "name": "优衣库 高级轻型羽绒",
-  "spec": "478273 立领",
-  "price": 499.0,
-  "basis": "平台参考",
-  "pro": "适合日常通勤和塞包备用",
-  "con": "轻薄型保暖余量有限，注意新旧货号",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/597019/19/7990/73532/6b17ec36F4582ef9a/00833203206bfab8.jpg"
-  ],
-  "url": "https://item.jd.com/10240252923310.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-you-yi-ku-nan-zhuang-yu-rong-fu-v1"
- },
- {
-  "id": 56,
-  "cat": 6,
-  "level": 0,
-  "name": "优衣库 便携式羽绒茄克",
-  "spec": "478275",
-  "price": 499.0,
-  "basis": "预算估算",
-  "pro": "收纳方便，日常利用率高",
-  "con": "衣领无法代替保暖帽，湿冷要防水",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/541451/27/11250/66616/6ad1db17Fb423ad0e/008332032024ef01.jpg"
-  ],
-  "url": "https://item.jd.com/10177550216292.html",
-  "src": null
- },
- {
-  "id": 57,
-  "cat": 6,
-  "level": 1,
-  "name": "优衣库 轻量蓬松羽绒",
-  "spec": "486177",
-  "price": 599.0,
-  "basis": "平台参考",
-  "pro": "版型宽松，适合在抓绒外加穿",
-  "con": "蓬松衣身更占空间，建议装进背包试装",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/598446/30/7399/78670/6b1757c0F2d84dc88/00833203202fcd71.jpg"
-  ],
-  "url": "https://item.jd.com/10230200114804.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-you-yi-ku-nan-zhuang-yu-rong-fu-v1"
- },
- {
-  "id": 58,
-  "cat": 6,
-  "level": 1,
-  "name": "伯希和 经典 2.0 羽绒服",
-  "spec": "11340821",
-  "price": 649.99,
-  "basis": "平台参考",
-  "pro": "轻量立领，兼顾通勤和冬季停留",
-  "con": "充绒量需按尺码核对，蓬松度不能单看",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/419122/38/22326/118916/69e6ededF87e0e1d7/0083320320280d1b.jpg"
-  ],
-  "url": "https://item.jd.com/100241345367.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-bo-xi-he-jing-dian-yu-rong-fu-v1"
- },
- {
-  "id": 59,
-  "cat": 6,
-  "level": 1,
-  "name": "优衣库 无缝羽绒连帽外套",
-  "spec": "478279",
-  "price": 699.0,
-  "basis": "平台参考",
-  "pro": "连帽覆盖好，适合怕冷或休息较久的人",
-  "con": "体积偏大，25L 要先试装",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/495726/20/3088/52851/6a704213Fe76eb8e2/008332032023914d.jpg"
-  ],
-  "url": "https://item.jd.com/10182641102523.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-you-yi-ku-nan-zhuang-yu-rong-fu-v1"
- },
- {
-  "id": 60,
-  "cat": 6,
-  "level": 2,
-  "name": "Patagonia Nano Puff",
-  "spec": "84213 合成棉",
-  "price": 1600.0,
-  "basis": "预算估算",
-  "pro": "偏潮湿环境可考虑合成保温，能压缩收纳",
-  "con": "同预算追求干冷保暖时需比较厚度",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/603031/22/1750/80945/6b18fa24Fa421d7da/008332032028ce74.png"
-  ],
-  "url": "https://item.jd.com/10191982758106.html",
-  "src": "https://www.jd.com/jiage/13188806daf55eb4b358.html?catID=9762&electedExtAttrSet=&extAttrValue=expand_name%2C&sort_type=sort_default"
- },
- {
-  "id": 61,
-  "cat": 6,
-  "level": 2,
-  "name": "Patagonia Down Sweater",
-  "spec": "84675 立领",
-  "price": 2399.0,
-  "basis": "平台参考",
-  "pro": "适合干冷天气，轻量和蓬松兼顾",
-  "con": "不带帽，湿冷天气要格外注意防水",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/603055/3/1589/319468/6b18e319F9e1891b6/0083320320878acc.png"
-  ],
-  "url": "https://item.jd.com/10066367338962.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-patagonia-yu-rong-fu-v1"
- },
- {
-  "id": 62,
-  "cat": 6,
-  "level": 2,
-  "name": "Patagonia Down Sweater Hoody",
-  "spec": "84702 连帽",
-  "price": 2699.0,
-  "basis": "平台参考",
-  "pro": "休息时能连头颈一起保暖",
-  "con": "与雨壳双帽叠穿可能局促，通勤成本高",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/603912/13/1327/60812/6b18e31aFdc8f484e/00833203206dc390.png"
-  ],
-  "url": "https://item.jd.com/10066832286078.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-patagonia-yu-rong-fu-v1"
- },
- {
-  "id": 63,
-  "cat": 7,
-  "level": 0,
-  "name": "米家 轻享保温杯 2",
-  "spec": "500 mL · 旋盖",
-  "price": 89.0,
-  "basis": "平台参考",
-  "pro": "半升温水适合冬季短休，日常也好用",
-  "con": "旋盖通常需双手打开，还要另外带常温水",
-  "pics": [
-   "https://img14.360buyimg.com/n1/jfs/t1/497217/4/13870/39324/6a85165dF56d45d50/0083320320cf7185.jpg"
-  ],
-  "url": "https://item.jd.com/100304189725.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-mi-jia-bao-wen-bei-v1"
- },
- {
-  "id": 64,
-  "cat": 7,
-  "level": 0,
-  "name": "哈尔斯 316L 直饮杯",
-  "spec": "520 mL · 亚光黑",
-  "price": 47.53,
-  "basis": "平台参考",
-  "pro": "容量略大，预算低也能带温水",
-  "con": "留意是否带茶隔，零件多时清洗稍麻烦",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/474246/2/3386/97183/6a48bd0eF39d13668/00835a05a0280cd1.jpg"
-  ],
-  "url": "https://item.jd.com/10177930893140.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-ha-er-si-bao-wen-shui-hu-v1"
- },
- {
-  "id": 65,
-  "cat": 7,
-  "level": 0,
-  "name": "膳魔师 JNL-500",
-  "spec": "500 mL · 咖啡黑",
-  "price": 102.19,
-  "basis": "京东标价",
-  "pro": "弹盖便于单手操作，通勤使用方便",
-  "con": "密封圈需拆洗，放进包里前要锁盖",
-  "pics": [
-   "https://img12.360buyimg.com/n1/jfs/t1/449739/7/18229/88788/6a341bd5Fddefe2f3/008332032023d418.jpg",
-   "https://img12.360buyimg.com/n1/jfs/t1/243260/35/8074/65509/667bea2fF6091db47/49d34a4a3df59908.jpg",
-    "https://img12.360buyimg.com/n1/jfs/t1/237228/18/19812/115531/667cccdbF598f26f1/9a860f19d6142156.jpg",
-   "https://img12.360buyimg.com/n1/jfs/t1/179117/30/51275/84573/67289869F7c3a2a42/3868d4cd3a2735f8.jpg"
-  ],
-  "url": "https://item.jd.com/product/QoD4B1HXGU8SSyQiVgCKLw.html",
-  "src": null
- },
- {
-  "id": 66,
-  "cat": 7,
-  "level": 1,
-  "name": "象印 SM-SF48",
-  "spec": "480 mL · 弹盖",
-  "price": 119.0,
-  "basis": "平台参考",
-  "pro": "开合快，频繁停下喝水很顺手",
-  "con": "弹盖零件多，需检查锁扣和密封圈",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/497140/27/13198/87448/6a8ba071F7b24fd7f/008332032039afbe.jpg"
-  ],
-  "url": "https://item.jd.com/100018239444.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-xiang-yin-bao-wen-bei-480ml-v1"
- },
- {
-  "id": 67,
-  "cat": 7,
-  "level": 1,
-  "name": "象印 SM-JF48",
-  "spec": "480 mL · 旋盖",
-  "price": 169.0,
-  "basis": "平台参考",
-  "pro": "结构简洁，日常清洁方便",
-  "con": "旋盖需要腾出双手，戴手套操作较慢",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/384696/36/1798/86179/695399aaFa973e417/5e1317485dd0c84c.jpg"
-  ],
-  "url": "https://item.jd.com/100007906820.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-xiang-yin-bao-wen-bei-480ml-v1"
- },
- {
-  "id": 68,
-  "cat": 7,
-  "level": 1,
-  "name": "虎牌 MMZ-W050",
-  "spec": "500 mL · 轻量杯",
-  "price": 210.0,
-  "basis": "预算估算",
-  "pro": "直筒轻量，适合买一个杯子长期通勤用",
-  "con": "用作白水杯时，价格优势有限",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/431063/11/13764/54226/6a02ef75Fe88e6b00/0083320320149823.jpg"
-  ],
-  "url": "https://item.jd.com/100071330684.html",
-  "src": null
- },
- {
-  "id": 69,
-  "cat": 7,
-  "level": 2,
-  "name": "膳魔师 山专 FFX-502",
-  "spec": "500 mL · 杯盖饮用",
-  "price": 320.0,
-  "basis": "预算估算",
-  "pro": "可倒进杯盖慢慢喝，戴手套也好握",
-  "con": "同容量通常比日常轻量杯更占地方",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/380009/2/15658/9772/695244aeFcc09182c/c80d9b191f7dc567.jpg"
-  ],
-  "url": "https://item.jd.com/10207567200419.html",
-  "src": "https://www.thermos.jp/product/pickup/climbing.html"
- },
- {
-  "id": 70,
-  "cat": 7,
-  "level": 2,
-  "name": "膳魔师 山专 FFX-752",
-  "spec": "750 mL · 杯盖饮用",
-  "price": 390.0,
-  "basis": "预算估算",
-  "pro": "适合冬天热饮需求较大的人",
-  "con": "装满比半升款多背 250 g 水",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/431516/40/21080/30705/6a0967e6Fd936c23b/0083320320edf834.jpg"
-  ],
-  "url": "https://item.jd.com/10222140401876.html",
-  "src": "https://www.thermos.jp/product/pickup/climbing.html"
- },
- {
-  "id": 71,
-  "cat": 7,
-  "level": 2,
-  "name": "膳魔师 山专 FFX-902",
-  "spec": "900 mL · 杯盖饮用",
-  "price": 450.0,
-  "basis": "预算估算",
-  "pro": "可与同伴分热水，长时间低温路线可选",
-  "con": "满装水就有 900 g，个人轻装多数用不到",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/381657/9/8000/10742/69524476F95156b92/6eceb3a98002b02b.jpg"
-  ],
-  "url": "https://item.jd.com/10207567200425.html",
-  "src": "https://www.thermos.jp/product/pickup/climbing.html"
- },
- {
-  "id": 72,
-  "cat": 8,
-  "level": -1,
-  "name": "小米 10000 口袋版 2026",
-  "spec": "自带线充电宝",
-  "price": 129.0,
-  "basis": "品牌标价",
-  "pro": "小巧，方便给手机补电",
-  "con": "确认线材接口和批次，出发前先充满",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/593179/34/4434/120490/6b0a8914F7fefe151/00835a05a082269c.jpg"
-  ],
-  "url": "https://www.mi.com/shop/buy/detail?cfrom=search&product_id=24891",
-  "src": "https://xxgk.jcgov.gov.cn/szfgzbm/jcsscjdglj/fdzdgknr_31503/xfsc/202608/t20260811_2379804.shtml"
- },
- {
-  "id": 73,
-  "cat": 9,
-  "level": -1,
-  "name": "蓝帆医疗 户外徒步包",
-  "spec": "便携急救包",
-  "price": 34.4,
-  "basis": "平台参考",
-  "pro": "易分装，临时取用方便",
-  "con": "需另核对水泡贴、绷带和个人常用药",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/463444/26/6551/112067/6a3c9074F1ad3d6b0/00833203208c0166.jpg"
-  ],
-  "url": "https://item.jd.com/100371531088.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-hu-wai-ji-jiu-bao-tu-bu-ying-ji-bao-v1"
- },
- {
-  "id": 74,
-  "cat": 10,
-  "level": -1,
-  "name": "瑞尔士 WRELS 便捷包",
-  "spec": "保温毯与口哨套装",
-  "price": 19.9,
-  "basis": "平台参考",
-  "pro": "小体积，提供应急保温和求救信号",
-  "con": "只作应急，不能替代保暖衣和常规急救包",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/600980/5/8088/90101/6b1f5c17F18b4c693/0083320320ddf079.jpg"
-  ],
-  "url": "https://item.jd.com/10079263622471.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-hu-wai-ji-jiu-bao-tu-bu-ying-ji-bao-v1"
- },
- {
-  "id": 75,
-  "cat": 11,
-  "level": -1,
-  "name": "挪客 卷口收纳袋",
-  "spec": "光学白 8 L",
-  "price": 35.0,
-  "basis": "预算估算",
-  "pro": "保暖衣和备用袜分开防潮",
-  "con": "只有 8 L，装整包物品可先用厚内衬袋",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/301843/28/10354/29072/683670e2F7339ab6a/5759250900423975.jpg"
-  ],
-  "url": "https://item.jd.com/10158577127906.html",
-  "src": null
- },
- {
-  "id": 76,
-  "cat": 12,
-  "level": -1,
-  "name": "迪卡侬 HIKE100",
-  "spec": "快干鸭舌帽",
-  "price": 29.9,
-  "basis": "平台参考",
-  "pro": "轻巧，日常也可以戴",
-  "con": "耳朵和后颈仍需遮挡或防晒",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/395735/35/5318/32543/698beb6cFc41c9acd/00833203209f9f64.jpg"
-  ],
-  "url": "https://item.jd.com/100244031509.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-fang-shai-mao-v1"
- },
- {
-  "id": 77,
-  "cat": 13,
-  "level": -1,
-  "name": "蜜丝婷 小黄帽",
-  "spec": "防晒霜 40 mL",
-  "price": 59.0,
-  "basis": "平台参考",
-  "pro": "便于携带，适合户外补涂",
-  "con": "核对版本和肤质，出汗后需要补涂",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/414448/21/20320/87405/69ddf7c5F4852384e/00833203203cd39b.jpg"
-  ],
-  "url": "https://item.jd.com/100099612836.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-ri-chang-fang-shai-shuang-spf-v1"
- },
- {
-  "id": 78,
-  "cat": 14,
-  "level": -1,
-  "name": "迪卡侬 MH100 太阳镜",
-  "spec": "黑色徒步款",
-  "price": 70.0,
-  "basis": "预算估算",
-  "pro": "减轻强光干扰，日常也可用",
-  "con": "需核对防紫外线标识，进入暗处及时取下",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/597765/31/12179/21778/6b1ebe52F5d1dd501/00833203205c9ef0.png"
-  ],
-  "url": "https://item.jd.com/10148198517494.html",
-  "src": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202608/t20260830_4842893.html"
- },
- {
-  "id": 79,
-  "cat": 15,
-  "level": -1,
-  "name": "迪卡侬 MT100 手套",
-  "spec": "摇粒绒 4361578",
-  "price": 19.9,
-  "basis": "平台参考",
-  "pro": "干冷时方便握杖，价格低",
-  "con": "挡风防水能力有限，湿冷天另选",
-  "pics": [
-   "https://img14.360buyimg.com/n1/jfs/t1/299579/5/16383/48232/685ba0d6F8a4787f9/23008786eae4fc97.jpg"
-  ],
-  "url": "https://item.jd.com/100080160491.html",
-  "src": "https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-jia-rong-shou-tao-v1"
- },
- {
-  "id": 80,
-  "cat": 16,
-  "level": -1,
-  "name": "迪卡侬 摇粒绒冬帽",
-  "spec": "2130173",
-  "price": 14.9,
-  "basis": "京东标价",
-  "pro": "能覆盖耳朵，轻便可折叠",
-  "con": "大风中需搭配外套帽兜",
-  "pics": [
-   "https://img11.360buyimg.com/n1/jfs/t1/332129/21/23985/41354/68f1ba7dF69b1c478/89f9f7edc187a76b.jpg",
-   "https://img11.360buyimg.com/n1/jfs/t1/322144/39/12111/359131/68ae6cd6Fc028f6b5/a2bf62ef55b09f2e.jpg",
-   "https://img11.360buyimg.com/n1/jfs/t1/331182/14/4745/359263/68ae6cd9Fa6b14087/2cccf6cdfda0d703.jpg",
-   "https://img11.360buyimg.com/n1/jfs/t1/331458/25/4721/43054/68ae6cdaFd80acb8c/43c568302d964767.jpg",
-   "https://img11.360buyimg.com/n1/jfs/t1/323826/7/11693/40296/68ae6cdbF3b2202d4/58810b86d2dc6931.jpg"
-  ],
-  "url": "https://item.jd.com/product/rJ-JkN8F86QN2zZJzjsTfQ.html",
-  "src": null
- },
- {
-  "id": 81,
-  "cat": 17,
-  "level": -1,
-  "name": "迪卡侬 多用途脖套",
-  "spec": "成人运动黑色款",
-  "price": 49.9,
-  "basis": "京东标价",
-  "pro": "方便护颈和擦汗，收起很小",
-  "con": "轻薄款保暖有限，高领够用可省",
-  "pics": [
-   "https://img11.360buyimg.com/n1/jfs/t1/598199/11/11725/72333/6b1eb3a0F1a6667b2/00833203205e756a.png",
-   "https://img11.360buyimg.com/n1/jfs/t1/309853/38/20932/63568/68888fbeF60737aef/1eb207bc278216c6.jpg",
-   "https://img11.360buyimg.com/n1/jfs/t1/294133/3/20917/62632/68888fbdF47f3d2b5/5e89c1a32b864791.jpg"
-  ],
-  "url": "https://item.jd.com/product/EsfwOkJE2p_MMWDkPHHcfA.html",
-  "src": null
- },
- {
-  "id": 82,
-  "cat": 18,
-  "level": -1,
-  "name": "迪卡侬 山地快开水瓶",
-  "spec": "1.2 L · 墨绿",
-  "price": 60.0,
-  "basis": "预算估算",
-  "pro": "可反复用，放在侧袋拿取方便",
-  "con": "单瓶通常不够全程，瓶装水也能替代",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/600146/1/9416/156869/6b1ebe50F4b124c53/0083320320bfd2fa.png"
-  ],
-  "url": "https://item.jd.com/10091436021805.html",
-  "src": null
- },
- {
-  "id": 83,
-  "cat": 19,
-  "level": -1,
-  "name": "迪卡侬 NH500 雨裤",
-  "spec": "4833693 防水套裤",
-  "price": 150.0,
-  "basis": "预算估算",
-  "pro": "湿冷天气罩在徒步裤外",
-  "con": "晴天可以留在家，长爬升时热量不易散出",
-  "pics": [
-   "https://img30.360buyimg.com/n1/jfs/t1/351119/24/18412/42018/690057fcF3adb95bd/c56170a2556aac11.jpg"
-  ],
-  "url": "https://item.jd.com/100250649962.html",
-  "src": "https://www.decathlon.co.uk/p/men-s-waterproof-hiking-over-trousers-nh500-imper/345947/c382m8796550?gQT=1&gStoreCode=1588"
- }
+{"id":0,"cat":0,"level":0,"name":"鹰图 INOXTO 8122","spec":"25L · 黑色","price":325.0,"basis":"京东标价","pro":"悬浮背板留出通风空间，黑色通勤耐看","con":"主仓较扁，腰细的人尤其要试腰封","pics":["https://img13.360buyimg.com/n1/jfs/t1/410616/35/17559/95365/69d0a6b8F381bcd39/0083320320795901.jpg","https://img13.360buyimg.com/n1/jfs/t1/415212/15/878/102190/69d0a719F96c22744/008332032016fa43.jpg","https://img13.360buyimg.com/n1/jfs/t1/410744/1/19848/106845/69d0a6b8F80361390/0083320320470406.jpg","https://img13.360buyimg.com/n1/jfs/t1/414255/38/5783/109680/69d0a719F241a4319/0083320320b445ff.jpg","https://img13.360buyimg.com/n1/jfs/t1/413311/38/8282/145154/69d0a719Fe8110e40/0083320320276416.jpg"],"url":"https://item.jd.com/product/-r_axBoTVaV_bFxXzaKvGw.html","src":null},
+{"id":1,"cat":0,"level":0,"name":"伯希和 云川 165025040","spec":"30L · 海鸥灰","price":339.0,"basis":"京东标价","pro":"硬质背板加铝条，厚外套和路餐好装","con":"侧面压缩有限，装得少时包体仍偏大","pics":["https://img14.360buyimg.com/n1/jfs/t1/599951/36/8124/114965/6b1d0f78F36e7a7ee/0083320320c417c6.jpg","https://img14.360buyimg.com/n1/jfs/t1/534287/30/2518/187447/6ab4e09cF1be3b228/00835a05a04d8751.jpg","https://img14.360buyimg.com/n1/jfs/t1/522524/4/12197/128031/6ab4e09cFd70abf15/00835a05a0fb8825.jpg","https://img14.360buyimg.com/n1/jfs/t1/384985/30/21528/430691/69709650Fdf998aa4/00835a05a0d1a525.jpg","https://img14.360buyimg.com/n1/jfs/t1/381420/17/2110/184367/6944e2a8Fc681a36c/a21b8127a2bbf8aa.jpg"],"url":"https://item.jd.com/product/Qv6bu_7K9aWiVd-0XzqXbQ.html","src":"https://post.smzdm.com/p/agopkvdd/"},
+{"id":2,"cat":0,"level":0,"name":"艾王 AIONE 1751","spec":"25L · 黑色","price":219.0,"basis":"预算估算","pro":"悬浮背负，套装含防雨罩，入手成本低","con":"背长调节信息有限，买之前要负重试背","pics":["https://img30.360buyimg.com/n1/jfs/t1/218241/3/40034/76059/6644738dFb66cda5c/5b43f7671a06762c.jpg"],"url":"https://item.jd.com/10102906240266.html","src":"https://www.jd.com/jiage/17329bfd07f1a54e7f0dd.html"},
+{"id":3,"cat":0,"level":1,"name":"迪卡侬 MH500","spec":"25L · 午夜蓝","price":449.9,"basis":"京东标价","pro":"背长可调，网背透气，前袋放外套，两侧放水","con":"约 975 g，腰封有存在感，空包也不扁","pics":["https://img11.360buyimg.com/n1/jfs/t1/601069/8/7582/57982/6b1ebddaF8961bf2d/0083320320001628.png","https://img11.360buyimg.com/n1/jfs/t1/571655/25/3520/338830/6aed6af8F17fefae1/008332032014f092.jpg","https://img11.360buyimg.com/n1/jfs/t1/549833/40/13162/2101024/6aed6b07F2b1c8d14/00835dc5dc808402.jpg","https://img11.360buyimg.com/n1/jfs/t1/580480/12/387/91733/6aed6af5F44e2a1bf/0083320320033be2.jpg","https://img11.360buyimg.com/n1/jfs/t1/569594/33/5607/193842/6aed6af4F50c5ab98/00833203209ca73f.jpg"],"url":"https://item.jd.com/product/-p7IAoqX0at_35Fd2Dmazw.html","src":"https://www.decathlon.co.uk/p/25-l-ventilated-hiking-backpack-mh500-blue/353060/c188m8916234"},
+{"id":4,"cat":0,"level":1,"name":"迪卡侬 MH900","spec":"25L · 浅灰","price":599.9,"basis":"京东标价","pro":"分区多，能把杖、水和小物分开放","con":"浅色容易显脏，商品页提示新旧款混发","pics":["https://img12.360buyimg.com/n1/jfs/t1/604715/12/3592/59596/6b1ebddaF30b76203/00833203201c179d.png","https://img12.360buyimg.com/n1/jfs/t1/566464/15/5941/503383/6aed3329F1c2debbf/00835dc5dcb11884.jpg","https://img12.360buyimg.com/n1/jfs/t1/569274/36/3639/133797/6aed3322F49f3fedd/00833203205057cd.jpg","https://img12.360buyimg.com/n1/jfs/t1/568076/22/5224/151851/6aed3322Fff8d4b6e/0083320320e3cdaa.jpg","https://img12.360buyimg.com/n1/jfs/t1/557853/24/9866/120780/6aed3321Fa7bfe7dc/00833203201b4467.jpg"],"url":"https://item.jd.com/product/lcWrgdV0NnfGg_l8wiaplA.html","src":"https://www.decathlon.co.uk/p/25-l-comfortable-and-light-mountain-hiking-backpack-mh900-grey/_/R-p-324604/"},
+{"id":5,"cat":0,"level":1,"name":"牧高笛 悬川 2D","spec":"30L · NX25664007","price":439.0,"basis":"平台参考","pro":"衣物、饭盒分开装更从容，夜幕黑好搭","con":"冬衣少时空余较多，先试腰封是否贴合","pics":["https://img30.360buyimg.com/n1/jfs/t1/600504/13/8298/62705/6b1f8ccbFf7965314/00833203205fc33c.jpg"],"url":"https://item.jd.com/100230936827.html","src":"https://post.smzdm.com/p/agg4m5ed/"},
+{"id":6,"cat":0,"level":2,"name":"Osprey 星光 Sportlite","spec":"25L · 新款 O/S","price":1499.0,"basis":"品牌标价","pro":"贴背式背板配软垫腰带，拉链开口取物方便","con":"价格高，贴背感明显，老款分码别混买","pics":["https://img30.360buyimg.com/n1/jfs/t1/600865/8/7712/62794/6b1ec1d8F29ec5523/0083320320d49209.png"],"url":"https://item.jd.com/10234359965788.html","src":"https://www.osprey.com/cn/en/sportlite-25"},
+{"id":7,"cat":0,"level":2,"name":"格里高利 林海 Citro","spec":"30L · 蓝色","price":1641.0,"basis":"平台参考","pro":"张紧网背通风好，包覆式腰封适合长时间走","con":"背架占空间，通勤挤地铁不够轻巧","pics":["https://img30.360buyimg.com/n1/jfs/t1/604982/17/4021/81821/6b1f617cF41ad6f4a/00833203203ab822.png"],"url":"https://item.jd.com/10072790697899.html","src":"https://eu.gregorypacks.com/dk-en/citro-30-rc--brick-red/141309-1129.html?cgid=packs-mens"},
+{"id":8,"cat":0,"level":2,"name":"格里高利 探迹 Zulu","spec":"30L · 火山黑","price":1499.0,"basis":"预算估算","pro":"网背和可调背负适合长距离，腰部包裹好","con":"日常背略厚重，部分尺码实际容量有差异","pics":["https://img30.360buyimg.com/n1/jfs/t1/605755/15/3373/79450/6b1f454fF80e55c5e/00833203209bd74b.jpg"],"url":"https://item.jd.com/10222902217575.html","src":"https://www.gregory.com/packs/day-packs/zulu-30/145ZUL30.html?cgid=ideal-fit-mens-packs%2Cideal-fit-mens-packs&dwvar_145ZUL30_color=Rust+Red"},
+{"id":9,"cat":1,"level":0,"name":"挪客 晴雪 Base","spec":"61–135 cm · 两根","price":138.0,"basis":"单价乘二","pro":"三节铝合金，价格低，坡路调节余量足","con":"收起仍约 61 cm，通常需要外挂","pics":["https://img13.360buyimg.com/n1/jfs/t1/597737/15/12169/56913/6b1f44d8Fae3d51a9/008332032030e14f.png","https://img13.360buyimg.com/n1/jfs/t1/225189/16/22659/237079/6698c4daF525172cb/a8c7a193e9fae88a.jpg","https://img13.360buyimg.com/n1/jfs/t1/18852/39/21494/46826/6698c516Faa04ea20/43d6be3b6676a5f5.jpg","https://img13.360buyimg.com/n1/jfs/t1/87964/30/40637/67455/65f26ea2Ff04d8e81/40292de23b16a555.jpg","https://img13.360buyimg.com/n1/jfs/t1/85931/9/42010/75859/65f26ea1F843bb24b/81b6fce292559d5c.jpg"],"url":"https://item.jd.com/product/FIBN8AlJGtpNEppKFNfgGQ.html","src":null},
+{"id":10,"cat":1,"level":0,"name":"鲁滨逊 铝合金三节","spec":"63–135 cm · 两根","price":176.0,"basis":"两根估算","pro":"外锁调节直观，蓝色容易辨认","con":"缩短后仍较长，放小包里不方便","pics":["https://img30.360buyimg.com/n1/jfs/t1/92664/24/25366/19494/642f6f34F53e55303/3d77825a61dac539.jpg"],"url":"https://item.jd.com/10072509013844.html","src":"https://www.maigoo.com/brand/product_4123611.html?brandid=4123611&catwebsiteid=4901&dynamic=1"},
+{"id":11,"cat":1,"level":0,"name":"挪客 晴雪 Pro","spec":"61–135 cm · 雅黑双支装","price":189.0,"basis":"京东标价","pro":"一套两支，外锁好调，频繁上下坡省事","con":"比 Base 贵约 51 元，收纳长度没有缩短","pics":["https://img14.360buyimg.com/n1/jfs/t1/601959/27/5808/59573/6b1f3e63F8656e2d0/0083320320f8d264.png","https://img14.360buyimg.com/n1/jfs/t1/385936/32/4320/125404/695dfc54F89d589ff/3c0a86bc97dee7c5.jpg","https://img14.360buyimg.com/n1/jfs/t1/174381/20/39905/58957/64f6f1a6F25ca35ed/b1eeb3cbcde8dbe3.jpg","https://img14.360buyimg.com/n1/jfs/t1/182230/10/37163/102348/64f6f1a9F260fd90e/a6953c7c45f0d00c.jpg","https://img14.360buyimg.com/n1/jfs/t1/116094/11/34765/93612/64f6f1adF577df349/c6edf436c0ef421c.jpg"],"url":"https://item.jd.com/product/okNZ4h4Z3BkaM2ykethJ7Q.html","src":"https://item.jd.com/product/ki7zlGL5d0H_bOGH0pM9ug.html"},
+{"id":12,"cat":1,"level":1,"name":"鲁滨逊 猎人 T3H","spec":"135 cm 长款 · 两根","price":300.0,"basis":"预算估算","pro":"碳素伸缩杆，长时间摆动较轻便","con":"注意避免侧向卡杖，版本和颜色较多","pics":["https://img30.360buyimg.com/n1/jfs/t19261/262/2245979909/77859/f562b3ac/5aebda6cNcccf1f00.jpg"],"url":"https://item.jd.com/10009112029.html","src":"https://www.jd.com/jiage/1318ee4e44007be3f362.html"},
+{"id":13,"cat":1,"level":1,"name":"迪卡侬 MT500","spec":"105–130 cm · 两根","price":320.0,"basis":"预算估算","pro":"上节外锁可微调，长泡棉握把适合坡路","con":"通常单根售卖，最长只到 130 cm","pics":["https://img14.360buyimg.com/n1/jfs/t1/600476/3/7835/94253/6b1f4e33Fbf68e70c/00833203200ae9a0.png"],"url":"https://item.jd.com/10073146621979.html","src":"https://www.decathlon.co.uk/p/1-hiking-pole-with-quick-and-precise-adjustment-mt500-blue/173277/c81m8974572"},
+{"id":14,"cat":1,"level":1,"name":"鲁滨逊 鲁小西","spec":"115–135 cm · 长款两根","price":320.0,"basis":"预算估算","pro":"五节折叠，坐车或收进背包更方便","con":"最低 115 cm，陡上坡的缩短空间小","pics":["https://img30.360buyimg.com/n1/jfs/t1/29470/34/13945/76356/5ca488f7E7c58920d/7d716cb114ebf25a.jpg"],"url":"https://item.jd.com/44645638401.html","src":"https://www.jd.com/brand/1318b0285d3191339271.html"},
+{"id":15,"cat":1,"level":2,"name":"挪客 初雪 EXT1","spec":"62–135 cm · 两根","price":338.0,"basis":"预算估算","pro":"碳纤维伸缩杆，适合在意摆动重量的人","con":"收起仍长，碎石缝中避免侧向受力","pics":["https://img30.360buyimg.com/n1/jfs/t1/601612/4/7605/47200/6b1ec89eF241288e4/008332032031dec1.png"],"url":"https://item.jd.com/10101350323643.html","src":"https://m.smzdm.com/p/179932716/"},
+{"id":16,"cat":1,"level":2,"name":"Black Diamond Trail Back","spec":"112552 · 100–140 cm 双支","price":550.0,"basis":"预算估算","pro":"三节铝杆，调节范围宽，适合坡度变化大的路","con":"收起约 61.5 cm，轻装短线优势有限","pics":["https://img30.360buyimg.com/n1/jfs/t1/601036/15/5067/89417/6b1b9fd8F6251bfb2/0083320320396094.jpg"],"url":"https://item.jd.com/10221693248489.html","src":"https://blackdiamondequipment.com/products/trail-back-trekking-poles"},
+{"id":17,"cat":1,"level":2,"name":"Black Diamond Trail Vista Shock","spec":"112561 · 100–140 cm 双支","price":980.0,"basis":"预算估算","pro":"自带缓冲，偏好柔和触地手感可试","con":"缓冲感因人而异，价格高，建议先试握","pics":["https://img30.360buyimg.com/n1/jfs/t1/600942/6/359/85196/6b160c36Fa8f626ef/0083320320c0f162.jpg"],"url":"https://item.jd.com/10230200346646.html","src":"https://blackdiamondequipment.com/products/trail-vista-shock-trekking-poles"},
+{"id":18,"cat":2,"level":0,"name":"神火 GX-U8","spec":"USB 充电 · 应急","price":32.9,"basis":"平台参考","pro":"价格低，短时备用够方便","con":"版本较多，出发前要实测照明和续航","pics":["https://img30.360buyimg.com/n1/jfs/t1/249275/40/9487/210477/664eabd3F813b6500/6a9417aa9996f2b0.jpg"],"url":"https://item.jd.com/100001168724.html","src":"https://dir.jd.com/guide/jd-geo-guide-ye-jian-tu-bu-tou-deng-liang-du-v1"},
+{"id":19,"cat":2,"level":0,"name":"迪卡侬 HL100 USB","spec":"120 流明 · 2422755","price":99.9,"basis":"历史参考","pro":"基础充电头灯，天黑前返程可作应急","con":"视野和亮度余量有限，不优先用于整段夜路","pics":["https://img30.360buyimg.com/n1/jfs/t1/307669/28/12248/22807/685b948bFebb86a81/984fbdc492048a01.jpg"],"url":"https://item.jd.com/100021152869.html","src":"https://www.jd.com/chanpin/12273118.html"},
+{"id":20,"cat":2,"level":0,"name":"神火 HL65","spec":"轻型感应款","price":59.0,"basis":"预算估算","pro":"体积小，戴手套也能挥手切换","con":"树枝靠近时可能误触感应，先学会关感应","pics":["https://img30.360buyimg.com/n1/jfs/t1/160413/33/29962/89177/632aabefEd63bc34b/2e1abb4c0ba56046.jpg"],"url":"https://item.jd.com/10061117906717.html","src":null},
+{"id":21,"cat":2,"level":1,"name":"奈特科尔 NU20 Classic","spec":"38 g · USB-C","price":168.0,"basis":"预算估算","pro":"含头带约 38 g，平时常放包里负担小","con":"内置电池，途中不能直接换干电池","pics":["https://img30.360buyimg.com/n1/jfs/t1/603414/17/86/279497/6b169784F5dbf9313/0083320320a6491c.png"],"url":"https://item.jd.com/10112241913354.html","src":"https://www.nitecore.cn/product/nu20Classic"},
+{"id":22,"cat":2,"level":1,"name":"菲尼克斯 HL16","spec":"AAA 电池版","price":180.0,"basis":"预算估算","pro":"带备用电池即可更换，适合忘记充电的人","con":"要另带电池，长期存放前应取出电池","pics":["https://img30.360buyimg.com/n1/jfs/t1/51745/11/25038/58905/66a8a66bFb6853dd5/4ef9bde3fcfb32d9.jpg"],"url":"https://item.jd.com/100058710458.html","src":"https://www.jd.com/zuozhe/13182ffb782a9666c37c.html"},
+{"id":23,"cat":2,"level":1,"name":"奈特科尔 NU25 MCT","spec":"多色温标准版","price":229.0,"basis":"预算估算","pro":"可调色温，应对林地近照和步道远照","con":"按键和挡位多，第一次用要提前熟悉","pics":["https://img30.360buyimg.com/n1/jfs/t1/599091/13/8023/100591/6b1a7670F1aa7ba91/0083320320c20067.jpg"],"url":"https://item.jd.com/10142464061559.html","src":"https://www.jd.com/jiage/1318d8a9d99932dc7353.html"},
+{"id":24,"cat":2,"level":2,"name":"菲尼克斯 HM50R V2.0","spec":"短筒充电款","price":340.0,"basis":"预算估算","pro":"灯体紧凑，兼顾营地外的日常应急照明","con":"需核对备用电池规格，总价高于基础头灯","pics":["https://img30.360buyimg.com/n1/jfs/t1/238770/1/14057/51036/66a88d07F188223ed/a19d86967c4aa5ad.jpg"],"url":"https://item.jd.com/100022433949.html","src":"https://www.jd.com/zuozhe/13182ffb782a9666c37c.html"},
+{"id":25,"cat":2,"level":2,"name":"Petzl ACTIK CORE","spec":"充电版 · 黑色","price":520.0,"basis":"预算估算","pro":"兼顾远近照明，频繁走到傍晚时更实用","con":"不同代际亮度不同，电池包替换成本高","pics":["https://img30.360buyimg.com/n1/jfs/t1/421621/9/15903/27147/69f1a4d0F3fb8da8a/0083320320906cc0.jpg"],"url":"https://item.jd.com/10219703556306.html","src":"https://www.jd.com/jiage/1318e7ffa710222c5dbc.html"},
+{"id":26,"cat":2,"level":2,"name":"菲尼克斯 HL32R-T","spec":"800 流明版","price":420.0,"basis":"预算估算","pro":"宽头带适合快走，光照余量较多","con":"高亮耗电快，只作备用偏重","pics":["https://img30.360buyimg.com/n1/jfs/t1/229699/34/15549/59784/662259a3F82039b2c/fc3920374af104a5.jpg"],"url":"https://item.jd.com/10073301902045.html","src":"https://www.jd.com/zuozhe/13182ffb782a9666c37c.html"},
+{"id":27,"cat":3,"level":0,"name":"迪卡侬 Raincut 半拉链","spec":"5117914 · 备用雨衣","price":99.9,"basis":"京东标价","pro":"轻便易收，主接缝压胶，适合突遇小雨","con":"套头穿脱要先卸包，持续风雨优先换全压胶款","pics":["https://img10.360buyimg.com/n1/jfs/t1/301085/2/6190/21887/6822ffaeF8119a7fb/9f47c5e48893a2de.jpg","https://img10.360buyimg.com/n1/jfs/t1/281248/30/14231/16638/67ed15e2Fde8650ca/51ec5f6e9c192bcf.jpg","https://img10.360buyimg.com/n1/jfs/t1/281079/4/13875/21591/67ed15e1F0eab1e09/76b17cf22c155a01.jpg","https://img10.360buyimg.com/n1/jfs/t1/274756/22/15069/18948/67ed15e1F7f46bd7d/65f1eac32b30f764.jpg","https://img10.360buyimg.com/n1/jfs/t1/274771/16/15046/26736/67ed15e0F90601219/f95847cf2f0a5412.jpg"],"url":"https://item.jd.com/product/t1R8t5G6VJakdgHQ_KgtXg.html","src":"https://www.decathlon.co.uk/p/mens-windproof-and-waterproof-hiking-jacket-raincut-1-2-zip-black/_/R-p-352054"},
+{"id":28,"cat":3,"level":0,"name":"挪客 210T 三合一雨披","spec":"格子布 · 亮绿","price":100.0,"basis":"预算估算","pro":"宽松罩身，方便一起遮住背包","con":"风大会飘，灌木容易勾挂，先试能否罩包","pics":["https://img30.360buyimg.com/n1/jfs/t1/475018/38/10173/61787/6a4fd628F5e84a18d/00833203202d3c57.jpg"],"url":"https://item.jd.com/10228995347490.html","src":"https://www.jd.com/zuozhe/1620b562d7643ed479d5.html"},
+{"id":29,"cat":3,"level":0,"name":"三峰出 210T 袖子款","spec":"活力橙 · 带袖雨衣","price":129.0,"basis":"预算估算","pro":"颜色醒目，带袖设计便于握杖","con":"宽松下摆过窄路要留意钩挂","pics":["https://img30.360buyimg.com/n1/jfs/t1/471558/2/11577/213024/6a4ddd7cF0e7878c0/00835a05a0b393e8.jpg"],"url":"https://item.jd.com/10228078063694.html","src":null},
+{"id":30,"cat":3,"level":1,"name":"迪卡侬 NH500 单层款","spec":"防水夹克 · 月光米","price":249.9,"basis":"平台参考","pro":"通勤好搭，比套头雨衣更容易穿脱","con":"同名三合一和保暖款多，要选单层版","pics":["https://img30.360buyimg.com/n1/jfs/t1/599913/25/9419/28145/6b1ebe5bF40a8da7f/0083320320a3c88d.png"],"url":"https://item.jd.com/10148934428546.html","src":"https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-hu-wai-chong-feng-yi-v1"},
+{"id":31,"cat":3,"level":1,"name":"伯希和 云壳","spec":"轻量单层硬壳","price":350.0,"basis":"预算估算","pro":"轻量收纳，适合平日随身带","con":"不同版本剪裁有别，需确认接缝和帽兜","pics":["https://img30.360buyimg.com/n1/jfs/t1/587335/14/4153/143077/6afa7991F9299de2a/00833203206d6950.jpg"],"url":"https://item.jd.com/100332496461.html","src":"https://www.jd.com/cppf/13184e9e0e9a47a42173.html"},
+{"id":32,"cat":3,"level":1,"name":"探路者 单层冲锋衣","spec":"TABBBL91965 / 92966","price":320.0,"basis":"预算估算","pro":"前开襟适合反复加减，能和抓绒叠穿","con":"换季货尺码可能不齐，先试抬臂活动","pics":["https://img30.360buyimg.com/n1/jfs/t1/102348/12/43799/55230/64e2c844F0fefbbae/7cafde2266c31e67.jpg"],"url":"https://item.jd.com/10081553760936.html","src":null},
+{"id":33,"cat":3,"level":2,"name":"迪卡侬 MH500 单层硬壳","spec":"亚洲版 · 霞光橙","price":599.9,"basis":"平台参考","pro":"山路防风雨，亮色便于同伴辨认","con":"热天活动更闷，装包体积大于备用雨衣","pics":["https://img30.360buyimg.com/n1/jfs/t1/599387/16/10200/165479/6b1ebddbF4aff0917/0083320320137722.jpg"],"url":"https://item.jd.com/10168361162052.html","src":"https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-hu-wai-chong-feng-yi-v1"},
+{"id":34,"cat":3,"level":2,"name":"土拨鼠 PreCip Eco","spec":"NanoPro 单层雨壳","price":700.0,"basis":"预算估算","pro":"适合需要轻量全拉链雨壳的人","con":"海外版型要核对胸围，退换相对麻烦","pics":["https://img30.360buyimg.com/n1/jfs/t1/602659/13/5615/42511/6b1ed635Fbb7e5dd5/0083320320608dd1.png"],"url":"https://item.jd.com/10223730374193.html","src":"https://www.jd.com/hotitem/1318739711f76fef4468.html"},
+{"id":35,"cat":3,"level":2,"name":"土拨鼠 Minimalist","spec":"Pertex 版 · 黑色","price":1050.0,"basis":"预算估算","pro":"风雨天气覆盖更全面，颜色适合城市","con":"同名面料版本多，偶遇阵雨用不上高预算","pics":["https://img30.360buyimg.com/n1/jfs/t1/600113/14/10091/41879/6b1ed636F553fad4b/00833203202eb50d.png"],"url":"https://item.jd.com/10223725255446.html","src":"https://www.jd.com/hotitem/1318739711f76fef4468.html"},
+{"id":36,"cat":4,"level":0,"name":"挪客 COOLMAX","spec":"速干中筒 · 两双","price":60.0,"basis":"预算估算","pro":"适合温暖天气和容易出汗的脚","con":"足底缓冲要搭配鞋垫试，寒冷时偏薄","pics":["https://img30.360buyimg.com/n1/jfs/t1/255628/37/27809/147839/67c55bc8F232550a7/274c73c4ae51d23c.jpg"],"url":"https://item.jd.com/10140189633660.html","src":"https://www.jd.com/jiage/1318ae1694d9daef093d.html"},
+{"id":37,"cat":4,"level":0,"name":"埃尔蒙特 徒步 3.0","spec":"CoolMax 中筒 · 两双","price":70.0,"basis":"预算估算","pro":"毛圈垫脚，适合鞋内有余量的人","con":"鞋头偏紧时，厚袜可能加重挤压","pics":["https://img30.360buyimg.com/n1/jfs/t1/448317/9/8816/115854/6a292cf2F8d05ab9f/0083320320df2f9f.jpg"],"url":"https://item.jd.com/10216741784803.html","src":null},
+{"id":38,"cat":4,"level":0,"name":"伯希和 165035008","spec":"中筒冬袜 · 两双","price":90.0,"basis":"预算估算","pro":"冬天穿，覆盖脚踝，兼顾日常","con":"夏天偏热，要配合鞋内空间","pics":["https://img30.360buyimg.com/n1/jfs/t1/556418/40/11669/168208/6af686f5Fedaa1637/00835a05a052b981.jpg"],"url":"https://item.jd.com/100127337962.html","src":null},
+{"id":39,"cat":4,"level":1,"name":"挪客 美利奴混纺薄款","spec":"春夏中筒 · 两双","price":98.0,"basis":"单价乘二","pro":"透气、易轮换，适合多数温和天气","con":"低温可能不够暖，鞋帮高时需核对袜高","pics":["https://img30.360buyimg.com/n1/jfs/t1/600400/16/7610/65310/6b1ec8c9F1d9b919f/0083320320cee3e8.png"],"url":"https://item.jd.com/10211415676745.html","src":"https://dir.jd.com/guide/jd-geo-guide-mei-li-nu-yang-mao-wa-tu-bu-v1"},
+{"id":40,"cat":4,"level":1,"name":"迪卡侬 4531840","spec":"中高筒冬袜 · 两双装","price":150.0,"basis":"预算估算","pro":"袜筒高，适合冬天和中帮鞋","con":"天热时偏厚，要确认脚趾能伸展","pics":["https://img30.360buyimg.com/n1/jfs/t1/343419/5/5208/91095/68ccd6dfFc7e4f146/e0e145c1b222f8d0.jpg"],"url":"https://item.jd.com/100213341315.html","src":null},
+{"id":41,"cat":4,"level":1,"name":"挪客 雾雪","spec":"轻量减震中筒 · 两双","price":120.0,"basis":"预算估算","pro":"减震袜底，长下坡可多一点缓冲","con":"不同区域厚度有别，紧鞋要先试","pics":["https://img30.360buyimg.com/n1/jfs/t1/599162/19/10673/210510/6b1f47d1F8239ef3f/0083320320f180fe.jpg"],"url":"https://item.jd.com/10136304423173.html","src":null},
+{"id":42,"cat":4,"level":2,"name":"Smartwool Hike 1615","spec":"轻量图案款 · 两双","price":300.0,"basis":"预算估算","pro":"轻量设计，适合长时间行走和日常穿着","con":"单价较高，脚码在分界时要试","pics":["https://img30.360buyimg.com/n1/jfs/t1/604618/15/3331/167994/6b1e5a65F096e43ee/0083320320a4233d.jpg"],"url":"https://item.jd.com/10036345593306.html","src":"https://www.jd.com/hprm/1318b4932685c4d54c30.html"},
+{"id":43,"cat":4,"level":2,"name":"Darn Tough Hiker 1466","spec":"中量缓冲款 · 两双","price":420.0,"basis":"预算估算","pro":"毛圈底适合凉天和较硬鞋底","con":"厚度占鞋内空间，温暖天气可能偏热","pics":["https://img30.360buyimg.com/n1/jfs/t1/289837/2/2330/107040/6815b61dFff6286a3/23e44cd12995d5a8.jpg"],"url":"https://item.jd.com/10175952222678.html","src":"https://www.jd.com/jiage/1318ae1694d9daef093d.html"},
+{"id":44,"cat":4,"level":2,"name":"Darn Tough ATC 1956","spec":"Hike 系列 · 两双","price":430.0,"basis":"预算估算","pro":"中厚缓冲，脚底和脚踝包裹感强","con":"材质较厚，第一次购买不建议囤货","pics":["https://img30.360buyimg.com/n1/jfs/t1/337599/27/19381/104532/68eb5714F9f5a026c/85f7edc62c2cab80.jpg"],"url":"https://item.jd.com/10087203319482.html","src":"https://www.jd.com/jiage/1318ae1694d9daef093d.html"},
+{"id":45,"cat":5,"level":0,"name":"迪卡侬 MH100 半拉链","spec":"基础抓绒","price":69.9,"basis":"平台参考","pro":"轻便保暖，配现有软壳就能开始试穿","con":"半拉链通风范围有限，穿脱需要卸包","pics":["https://img30.360buyimg.com/n1/jfs/t1/417511/13/468/29039/69d5f281F05b38f99/008332032058ef51.jpg"],"url":"https://item.jd.com/10199571963455.html","src":"https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-jia-ke-v1"},
+{"id":46,"cat":5,"level":0,"name":"优衣库 摇粒绒拉链茄克","spec":"469956","price":99.0,"basis":"平台参考","pro":"全拉链，日常穿也自然","con":"叠穿时衣身较宽，收进包里占空间","pics":["https://img30.360buyimg.com/n1/jfs/t1/535406/3/3566/46495/6ad1db11F247b08e3/0083320320e7869a.jpg"],"url":"https://item.jd.com/10177339554721.html","src":"https://dir.jd.com/guide/jd-geo-guide-you-yi-ku-yao-li-rong-wai-tao-v1"},
+{"id":47,"cat":5,"level":0,"name":"优衣库 柔滑弹力摇粒绒","spec":"481184 半拉链","price":129.0,"basis":"平台参考","pro":"薄款活动方便，适合偏凉的行进阶段","con":"静止避风能力有限，需要另外的保暖外套","pics":["https://img30.360buyimg.com/n1/jfs/t1/583279/13/7405/62018/6afd76f2Fcf593764/00833203207e77c2.jpg"],"url":"https://item.jd.com/10239453960573.html","src":"https://dir.jd.com/guide/jd-geo-guide-you-yi-ku-yao-li-rong-wai-tao-v1"},
+{"id":48,"cat":5,"level":1,"name":"迪卡侬 MH500 徒步抓绒","spec":"全拉链外套","price":169.9,"basis":"平台参考","pro":"上坡热了方便敞开，适合高频穿脱","con":"面料透风，山脊上需配防风外层","pics":["https://img30.360buyimg.com/n1/jfs/t1/604100/28/5374/61022/6b1ebddaF935f4c02/00833203201626a6.png"],"url":"https://item.jd.com/10111128392244.html","src":"https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-jia-ke-v1"},
+{"id":49,"cat":5,"level":1,"name":"伯希和 11331011","spec":"200G 立领套头","price":169.0,"basis":"平台参考","pro":"领口保暖，适合降温后叠穿","con":"爬升出汗时调节不如全开襟方便","pics":["https://img30.360buyimg.com/n1/jfs/t1/583747/37/6869/131582/6afcfd3bF2daf1e58/0083320320228e84.jpg"],"url":"https://item.jd.com/100064765625.html","src":"https://dir.jd.com/guide/jd-geo-guide-bo-xi-he-yao-li-rong-v1"},
+{"id":50,"cat":5,"level":1,"name":"伯希和 经典 2.0","spec":"115110021","price":219.0,"basis":"预算估算","pro":"立领外套加减方便，也能日常穿","con":"版型要与软壳配套试，太紧影响活动","pics":["https://img30.360buyimg.com/n1/jfs/t1/552940/21/8651/269915/6ae31dd8F56dd24d0/00835a05a040c627.jpg"],"url":"https://item.jd.com/100033458513.html","src":null},
+{"id":51,"cat":5,"level":2,"name":"凯乐石 冬青","spec":"半拉链抓绒","price":350.0,"basis":"预算估算","pro":"半拉链减少衣身堆叠，适合行进穿","con":"透风路段仍要外搭，套头穿脱较慢","pics":["https://img30.360buyimg.com/n1/jfs/t1/476767/10/17877/32155/6a642956F62977107/00833203203bad8e.jpg"],"url":"https://item.jd.com/100284275095.html","src":"https://www.jd.com/brand/131873635cb15cf30ffd.html"},
+{"id":52,"cat":5,"level":2,"name":"Patagonia R1 Air","spec":"40275 全拉链","price":1100.0,"basis":"预算估算","pro":"透气性突出，适合高输出爬升","con":"表面易因背包摩擦起毛，风中不适合单穿","pics":["https://img30.360buyimg.com/n1/jfs/t1/598785/8/6400/82188/6b18e31aFed0d043a/008332032039fb08.png"],"url":"https://item.jd.com/10169064320917.html","src":"https://www.jd.com/jiage/17132cf5b1cd76ad22d8.html"},
+{"id":53,"cat":5,"level":2,"name":"Patagonia Better Sweater","spec":"25528 立领","price":1200.0,"basis":"预算估算","pro":"针织外观日常好搭，凉天通勤也能穿","con":"收纳体积大，快走容易热","pics":["https://img30.360buyimg.com/n1/jfs/t1/598989/37/6443/85565/6b18e31aF2e00b7f7/0083320320138923.png"],"url":"https://item.jd.com/10120194952380.html","src":"https://www.jd.com/jiage/17132cf5b1cd76ad22d8.html"},
+{"id":54,"cat":6,"level":0,"name":"迪卡侬 TREK100","spec":"立领轻薄羽绒服","price":349.9,"basis":"平台参考","pro":"轻便可收，冬天休息时能快速加穿","con":"遇水要保护，严寒或大风下可能不够","pics":["https://img30.360buyimg.com/n1/jfs/t1/603821/13/4827/42721/6b1ebddbF3066f46b/0083320320d4bb4e.png"],"url":"https://item.jd.com/10172546355957.html","src":"https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-qing-bo-yu-rong-fu-v1"},
+{"id":55,"cat":6,"level":0,"name":"优衣库 高级轻型羽绒","spec":"478273 立领","price":499.0,"basis":"平台参考","pro":"适合日常通勤和塞包备用","con":"轻薄型保暖余量有限，注意新旧货号","pics":["https://img30.360buyimg.com/n1/jfs/t1/597019/19/7990/73532/6b17ec36F4582ef9a/00833203206bfab8.jpg"],"url":"https://item.jd.com/10240252923310.html","src":"https://dir.jd.com/guide/jd-geo-guide-you-yi-ku-nan-zhuang-yu-rong-fu-v1"},
+{"id":56,"cat":6,"level":0,"name":"优衣库 便携式羽绒茄克","spec":"478275","price":499.0,"basis":"预算估算","pro":"收纳方便，日常利用率高","con":"衣领无法代替保暖帽，湿冷要防水","pics":["https://img30.360buyimg.com/n1/jfs/t1/541451/27/11250/66616/6ad1db17Fb423ad0e/008332032024ef01.jpg"],"url":"https://item.jd.com/10177550216292.html","src":null},
+{"id":57,"cat":6,"level":1,"name":"优衣库 轻量蓬松羽绒","spec":"486177","price":599.0,"basis":"平台参考","pro":"版型宽松，适合在抓绒外加穿","con":"蓬松衣身更占空间，建议装进背包试装","pics":["https://img30.360buyimg.com/n1/jfs/t1/598446/30/7399/78670/6b1757c0F2d84dc88/00833203202fcd71.jpg"],"url":"https://item.jd.com/10230200114804.html","src":"https://dir.jd.com/guide/jd-geo-guide-you-yi-ku-nan-zhuang-yu-rong-fu-v1"},
+{"id":58,"cat":6,"level":1,"name":"伯希和 经典 2.0 羽绒服","spec":"11340821","price":649.99,"basis":"平台参考","pro":"轻量立领，兼顾通勤和冬季停留","con":"充绒量需按尺码核对，蓬松度不能单看","pics":["https://img30.360buyimg.com/n1/jfs/t1/419122/38/22326/118916/69e6ededF87e0e1d7/0083320320280d1b.jpg"],"url":"https://item.jd.com/100241345367.html","src":"https://dir.jd.com/guide/jd-geo-guide-bo-xi-he-jing-dian-yu-rong-fu-v1"},
+{"id":59,"cat":6,"level":1,"name":"优衣库 无缝羽绒连帽外套","spec":"478279","price":699.0,"basis":"平台参考","pro":"连帽覆盖好，适合怕冷或休息较久的人","con":"体积偏大，25L 要先试装","pics":["https://img30.360buyimg.com/n1/jfs/t1/495726/20/3088/52851/6a704213Fe76eb8e2/008332032023914d.jpg"],"url":"https://item.jd.com/10182641102523.html","src":"https://dir.jd.com/guide/jd-geo-guide-you-yi-ku-nan-zhuang-yu-rong-fu-v1"},
+{"id":60,"cat":6,"level":2,"name":"Patagonia Nano Puff","spec":"84213 合成棉","price":1600.0,"basis":"预算估算","pro":"偏潮湿环境可考虑合成保温，能压缩收纳","con":"同预算追求干冷保暖时需比较厚度","pics":["https://img30.360buyimg.com/n1/jfs/t1/603031/22/1750/80945/6b18fa24Fa421d7da/008332032028ce74.png"],"url":"https://item.jd.com/10191982758106.html","src":"https://www.jd.com/jiage/13188806daf55eb4b358.html?catID=9762&electedExtAttrSet=&extAttrValue=expand_name%2C&sort_type=sort_default"},
+{"id":61,"cat":6,"level":2,"name":"Patagonia Down Sweater","spec":"84675 立领","price":2399.0,"basis":"平台参考","pro":"适合干冷天气，轻量和蓬松兼顾","con":"不带帽，湿冷天气要格外注意防水","pics":["https://img30.360buyimg.com/n1/jfs/t1/603055/3/1589/319468/6b18e319F9e1891b6/0083320320878acc.png"],"url":"https://item.jd.com/10066367338962.html","src":"https://dir.jd.com/guide/jd-geo-guide-patagonia-yu-rong-fu-v1"},
+{"id":62,"cat":6,"level":2,"name":"Patagonia Down Sweater Hoody","spec":"84702 连帽","price":2699.0,"basis":"平台参考","pro":"休息时能连头颈一起保暖","con":"与雨壳双帽叠穿可能局促，通勤成本高","pics":["https://img30.360buyimg.com/n1/jfs/t1/603912/13/1327/60812/6b18e31aFdc8f484e/00833203206dc390.png"],"url":"https://item.jd.com/10066832286078.html","src":"https://dir.jd.com/guide/jd-geo-guide-patagonia-yu-rong-fu-v1"},
+{"id":63,"cat":7,"level":0,"name":"米家 轻享保温杯 2","spec":"500 mL · 旋盖","price":89.0,"basis":"平台参考","pro":"半升温水适合冬季短休，日常也好用","con":"旋盖通常需双手打开，还要另外带常温水","pics":["https://img14.360buyimg.com/n1/jfs/t1/497217/4/13870/39324/6a85165dF56d45d50/0083320320cf7185.jpg"],"url":"https://item.jd.com/100304189725.html","src":"https://dir.jd.com/guide/jd-geo-guide-mi-jia-bao-wen-bei-v1"},
+{"id":64,"cat":7,"level":0,"name":"哈尔斯 316L 直饮杯","spec":"520 mL · 亚光黑","price":47.53,"basis":"平台参考","pro":"容量略大，预算低也能带温水","con":"留意是否带茶隔，零件多时清洗稍麻烦","pics":["https://img30.360buyimg.com/n1/jfs/t1/474246/2/3386/97183/6a48bd0eF39d13668/00835a05a0280cd1.jpg"],"url":"https://item.jd.com/10177930893140.html","src":"https://dir.jd.com/guide/jd-geo-guide-ha-er-si-bao-wen-shui-hu-v1"},
+{"id":65,"cat":7,"level":0,"name":"膳魔师 JNL-500","spec":"500 mL · 咖啡黑","price":102.19,"basis":"京东标价","pro":"弹盖便于单手操作，通勤使用方便","con":"密封圈需拆洗，放进包里前要锁盖","pics":["https://img12.360buyimg.com/n1/jfs/t1/449739/7/18229/88788/6a341bd5Fddefe2f3/008332032023d418.jpg","https://img12.360buyimg.com/n1/jfs/t1/243260/35/8074/65509/667bea2fF6091db47/49d34a4a3df59908.jpg","https://img12.360buyimg.com/n1/jfs/t1/237228/18/19812/115531/667cccdbF598f26f1/9a860f19d6142156.jpg","https://img12.360buyimg.com/n1/jfs/t1/179117/30/51275/84573/67289869F7c3a2a42/3868d4cd3a2735f8.jpg"],"url":"https://item.jd.com/product/QoD4B1HXGU8SSyQiVgCKLw.html","src":null},
+{"id":66,"cat":7,"level":1,"name":"象印 SM-SF48","spec":"480 mL · 弹盖","price":119.0,"basis":"平台参考","pro":"开合快，频繁停下喝水很顺手","con":"弹盖零件多，需检查锁扣和密封圈","pics":["https://img30.360buyimg.com/n1/jfs/t1/497140/27/13198/87448/6a8ba071F7b24fd7f/008332032039afbe.jpg"],"url":"https://item.jd.com/100018239444.html","src":"https://dir.jd.com/guide/jd-geo-guide-xiang-yin-bao-wen-bei-480ml-v1"},
+{"id":67,"cat":7,"level":1,"name":"象印 SM-JF48","spec":"480 mL · 旋盖","price":169.0,"basis":"平台参考","pro":"结构简洁，日常清洁方便","con":"旋盖需要腾出双手，戴手套操作较慢","pics":["https://img30.360buyimg.com/n1/jfs/t1/384696/36/1798/86179/695399aaFa973e417/5e1317485dd0c84c.jpg"],"url":"https://item.jd.com/100007906820.html","src":"https://dir.jd.com/guide/jd-geo-guide-xiang-yin-bao-wen-bei-480ml-v1"},
+{"id":68,"cat":7,"level":1,"name":"虎牌 MMZ-W050","spec":"500 mL · 轻量杯","price":210.0,"basis":"预算估算","pro":"直筒轻量，适合买一个杯子长期通勤用","con":"用作白水杯时，价格优势有限","pics":["https://img30.360buyimg.com/n1/jfs/t1/431063/11/13764/54226/6a02ef75Fe88e6b00/0083320320149823.jpg"],"url":"https://item.jd.com/100071330684.html","src":null},
+{"id":69,"cat":7,"level":2,"name":"膳魔师 山专 FFX-502","spec":"500 mL · 杯盖饮用","price":320.0,"basis":"预算估算","pro":"可倒进杯盖慢慢喝，戴手套也好握","con":"同容量通常比日常轻量杯更占地方","pics":["https://img30.360buyimg.com/n1/jfs/t1/380009/2/15658/9772/695244aeFcc09182c/c80d9b191f7dc567.jpg"],"url":"https://item.jd.com/10207567200419.html","src":"https://www.thermos.jp/product/pickup/climbing.html"},
+{"id":70,"cat":7,"level":2,"name":"膳魔师 山专 FFX-752","spec":"750 mL · 杯盖饮用","price":390.0,"basis":"预算估算","pro":"适合冬天热饮需求较大的人","con":"装满比半升款多背 250 g 水","pics":["https://img30.360buyimg.com/n1/jfs/t1/431516/40/21080/30705/6a0967e6Fd936c23b/0083320320edf834.jpg"],"url":"https://item.jd.com/10222140401876.html","src":"https://www.thermos.jp/product/pickup/climbing.html"},
+{"id":71,"cat":7,"level":2,"name":"膳魔师 山专 FFX-902","spec":"900 mL · 杯盖饮用","price":450.0,"basis":"预算估算","pro":"可与同伴分热水，长时间低温路线可选","con":"满装水就有 900 g，个人轻装多数用不到","pics":["https://img30.360buyimg.com/n1/jfs/t1/381657/9/8000/10742/69524476F95156b92/6eceb3a98002b02b.jpg"],"url":"https://item.jd.com/10207567200425.html","src":"https://www.thermos.jp/product/pickup/climbing.html"},
+{"id":72,"cat":8,"level":1,"name":"小米 10000 口袋版 2026","spec":"自带线充电宝","price":129.0,"basis":"品牌标价","pro":"小巧，方便给手机补电","con":"确认线材接口和批次，出发前先充满","pics":["https://img30.360buyimg.com/n1/jfs/t1/593179/34/4434/120490/6b0a8914F7fefe151/00835a05a082269c.jpg"],"url":"https://www.mi.com/shop/buy/detail?cfrom=search&product_id=24891","src":"https://xxgk.jcgov.gov.cn/szfgzbm/jcsscjdglj/fdzdgknr_31503/xfsc/202608/t20260811_2379804.shtml"},
+{"id":73,"cat":9,"level":0,"name":"蓝帆医疗 户外徒步包","spec":"便携急救包","price":34.4,"basis":"平台参考","pro":"易分装，临时取用方便","con":"需另核对水泡贴、绷带和个人常用药","pics":["https://img30.360buyimg.com/n1/jfs/t1/463444/26/6551/112067/6a3c9074F1ad3d6b0/00833203208c0166.jpg"],"url":"https://item.jd.com/100371531088.html","src":"https://dir.jd.com/guide/jd-geo-guide-hu-wai-ji-jiu-bao-tu-bu-ying-ji-bao-v1"},
+{"id":74,"cat":10,"level":0,"name":"瑞尔士 WRELS 便捷包","spec":"保温毯与口哨套装","price":19.9,"basis":"平台参考","pro":"小体积，提供应急保温和求救信号","con":"只作应急，不能替代保暖衣和常规急救包","pics":["https://img30.360buyimg.com/n1/jfs/t1/600980/5/8088/90101/6b1f5c17F18b4c693/0083320320ddf079.jpg"],"url":"https://item.jd.com/10079263622471.html","src":"https://dir.jd.com/guide/jd-geo-guide-hu-wai-ji-jiu-bao-tu-bu-ying-ji-bao-v1"},
+{"id":75,"cat":11,"level":1,"name":"挪客 卷口收纳袋","spec":"光学白 8 L","price":35.0,"basis":"预算估算","pro":"保暖衣和备用袜分开防潮","con":"只有 8 L，装整包物品可先用厚内衬袋","pics":["https://img30.360buyimg.com/n1/jfs/t1/301843/28/10354/29072/683670e2F7339ab6a/5759250900423975.jpg"],"url":"https://item.jd.com/10158577127906.html","src":null},
+{"id":76,"cat":12,"level":0,"name":"迪卡侬 HIKE100","spec":"快干鸭舌帽","price":29.9,"basis":"平台参考","pro":"轻巧，日常也可以戴","con":"耳朵和后颈仍需遮挡或防晒","pics":["https://img30.360buyimg.com/n1/jfs/t1/395735/35/5318/32543/698beb6cFc41c9acd/00833203209f9f64.jpg"],"url":"https://item.jd.com/100244031509.html","src":"https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-fang-shai-mao-v1"},
+{"id":77,"cat":13,"level":0,"name":"蜜丝婷 小黄帽","spec":"防晒霜 40 mL","price":59.0,"basis":"平台参考","pro":"便于携带，适合户外补涂","con":"核对版本和肤质，出汗后需要补涂","pics":["https://img30.360buyimg.com/n1/jfs/t1/414448/21/20320/87405/69ddf7c5F4852384e/00833203203cd39b.jpg"],"url":"https://item.jd.com/100099612836.html","src":"https://dir.jd.com/guide/jd-geo-guide-ri-chang-fang-shai-shuang-spf-v1"},
+{"id":78,"cat":14,"level":0,"name":"迪卡侬 MH100 太阳镜","spec":"黑色徒步款","price":70.0,"basis":"预算估算","pro":"减轻强光干扰，日常也可用","con":"需核对防紫外线标识，进入暗处及时取下","pics":["https://img30.360buyimg.com/n1/jfs/t1/597765/31/12179/21778/6b1ebe52F5d1dd501/00833203205c9ef0.png"],"url":"https://item.jd.com/10148198517494.html","src":"https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202608/t20260830_4842893.html"},
+{"id":79,"cat":15,"level":0,"name":"迪卡侬 MT100 手套","spec":"摇粒绒 4361578","price":19.9,"basis":"平台参考","pro":"干冷时方便握杖，价格低","con":"挡风防水能力有限，湿冷天另选","pics":["https://img14.360buyimg.com/n1/jfs/t1/299579/5/16383/48232/685ba0d6F8a4787f9/23008786eae4fc97.jpg"],"url":"https://item.jd.com/100080160491.html","src":"https://dir.jd.com/guide/jd-geo-guide-di-ka-nong-jia-rong-shou-tao-v1"},
+{"id":80,"cat":16,"level":0,"name":"迪卡侬 摇粒绒冬帽","spec":"2130173","price":14.9,"basis":"京东标价","pro":"能覆盖耳朵，轻便可折叠","con":"大风中需搭配外套帽兜","pics":["https://img11.360buyimg.com/n1/jfs/t1/332129/21/23985/41354/68f1ba7dF69b1c478/89f9f7edc187a76b.jpg","https://img11.360buyimg.com/n1/jfs/t1/322144/39/12111/359131/68ae6cd6Fc028f6b5/a2bf62ef55b09f2e.jpg","https://img11.360buyimg.com/n1/jfs/t1/331182/14/4745/359263/68ae6cd9Fa6b14087/2cccf6cdfda0d703.jpg","https://img11.360buyimg.com/n1/jfs/t1/331458/25/4721/43054/68ae6cdaFd80acb8c/43c568302d964767.jpg","https://img11.360buyimg.com/n1/jfs/t1/323826/7/11693/40296/68ae6cdbF3b2202d4/58810b86d2dc6931.jpg"],"url":"https://item.jd.com/product/rJ-JkN8F86QN2zZJzjsTfQ.html","src":null},
+{"id":81,"cat":17,"level":1,"name":"迪卡侬 多用途脖套","spec":"成人运动黑色款","price":49.9,"basis":"京东标价","pro":"方便护颈和擦汗，收起很小","con":"轻薄款保暖有限，高领够用可省","pics":["https://img11.360buyimg.com/n1/jfs/t1/598199/11/11725/72333/6b1eb3a0F1a6667b2/00833203205e756a.png","https://img11.360buyimg.com/n1/jfs/t1/309853/38/20932/63568/68888fbeF60737aef/1eb207bc278216c6.jpg","https://img11.360buyimg.com/n1/jfs/t1/294133/3/20917/62632/68888fbdF47f3d2b5/5e89c1a32b864791.jpg"],"url":"https://item.jd.com/product/EsfwOkJE2p_MMWDkPHHcfA.html","src":null},
+{"id":82,"cat":18,"level":1,"name":"迪卡侬 山地快开水瓶","spec":"1.2 L · 墨绿","price":60.0,"basis":"预算估算","pro":"可反复用，放在侧袋拿取方便","con":"单瓶通常不够全程，瓶装水也能替代","pics":["https://img30.360buyimg.com/n1/jfs/t1/600146/1/9416/156869/6b1ebe50F4b124c53/0083320320bfd2fa.png"],"url":"https://item.jd.com/10091436021805.html","src":null},
+{"id":83,"cat":19,"level":0,"name":"迪卡侬 NH500 雨裤","spec":"4833693 防水套裤","price":150.0,"basis":"预算估算","pro":"湿冷天气罩在徒步裤外","con":"晴天可以留在家，长爬升时热量不易散出","pics":["https://img30.360buyimg.com/n1/jfs/t1/351119/24/18412/42018/690057fcF3adb95bd/c56170a2556aac11.jpg"],"url":"https://item.jd.com/100250649962.html","src":"https://www.decathlon.co.uk/p/men-s-waterproof-hiking-over-trousers-nh500-imper/345947/c382m8796550?gQT=1&gStoreCode=1588"},
+{"cat":8,"id":84,"level":0,"name":"京东京造 JP325","spec":"10000mAh·22.5W","pro":"低预算也有自带线，轻装好收","con":"先对接口，不适合高功率电脑","price":39.89,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/476178/30/15626/88881/6a5dbc5eF0ea5188e/0038320320a9ebf3.jpg","https://img13.360buyimg.com/n1/jfs/t1/279167/6/20960/189185/67ff6313Fe3cb9a86/ca798890a1a93654.jpg","https://img13.360buyimg.com/n1/jfs/t1/276700/38/22179/38897/67ff6311Fe83371d5/da93f468392c8ade.jpg"],"src":null,"url":"https://item.jd.com/product/1cAxTEWAZ9kvl3LJFACOYg.html"},
+{"cat":8,"id":85,"level":0,"name":"纽曼 AL35","spec":"10000mAh·自带线","pro":"日常补电和山里导航可共用","con":"快充功率取决于手机协议","price":72.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/330457/14/7948/61187/68b69a62Fec9a23bc/c0a11012f486619e.jpg","https://img13.360buyimg.com/n1/jfs/t1/287803/3/19442/62308/68b69a5fF0be0c3ab/6799ac96b07ce246.jpg","https://img13.360buyimg.com/n1/jfs/t1/338399/36/5504/52615/68b69a5fF24c511f0/99974b6a4e134a0a.jpg"],"src":null,"url":"https://item.jd.com/product/HtvTSx82uUSlUT6X_tVEdw.html"},
+{"cat":8,"id":86,"level":0,"name":"倍思 E0027Z","spec":"10000mAh·45W","pro":"自带线，手机支持时充得快","con":"不支持对应快充时增益有限","price":85.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/582965/32/4641/49901/6af6e05dFbc44f1bf/00833203203bd5f4.png","https://img13.360buyimg.com/n1/jfs/t1/562935/39/1437/81962/6ae2fa28F34a4034a/0083320320e9e2b4.jpg","https://img13.360buyimg.com/n1/jfs/t1/553258/9/6718/67209/6ae2fa25F9e51af12/0083320320985e58.jpg"],"src":null,"url":"https://item.jd.com/product/_YH2UI0sjLBkr1nzc3p9pA.html"},
+{"cat":8,"id":87,"level":1,"name":"小米 PB1033MI","spec":"10000mAh·33W","pro":"线和电源一体，少漏一件","con":"线坏后要核对备用输出口","price":99.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/312905/34/12622/58132/685e62fdFc647c950/1bfbf3f6f82bf0da.jpg","https://img13.360buyimg.com/n1/jfs/t1/106245/5/48008/29947/66d95e58F872364ff/7e33e782a8732a2f.jpg","https://img13.360buyimg.com/n1/jfs/t1/239139/23/17486/35366/66d95e58Fe00ec6e9/02f9428bb1c81472.jpg"],"src":null,"url":"https://item.jd.com/product/XPzCPmvQ4rcMb8Z_1kjCdw.html"},
+{"cat":8,"id":88,"level":1,"name":"酷态科 WPB100L","spec":"10000mAh·磁吸","pro":"可有线补电，短休也能磁吸","con":"边走无线容易发热，优先插线","price":113.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/597151/9/12142/89786/6b1f5e6cF3cacfe01/0083320320279f33.jpg","https://img13.360buyimg.com/n1/jfs/t1/431160/15/1021/50812/69f75aadF514a8b18/0083320320551945.jpg","https://img13.360buyimg.com/n1/jfs/t1/425639/26/18226/73357/69f75aadFd3488899/008332032089af98.jpg"],"src":null,"url":"https://item.jd.com/product/WCXxPO7tmqGqODTILt5Xpw.html"},
+{"cat":8,"id":89,"level":2,"name":"安克 双线款","spec":"10000mAh·35W","pro":"双线能照顾两台兼容设备","con":"两根都是C口，老接口另备线","price":139.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/551555/20/14660/90907/6af2dd75F7c60765b/008332032011a336.jpg","https://img13.360buyimg.com/n1/jfs/t1/389862/34/8732/59466/697c3241Ff8e1018d/0083320320cdbf65.jpg","https://img13.360buyimg.com/n1/jfs/t1/392378/11/7795/98819/697c3240F807fc07c/0083320320910eb4.jpg"],"src":null,"url":"https://item.jd.com/product/AL-WUiPmpTb6HOBM5E7y3Q.html"},
+{"cat":8,"id":90,"level":2,"name":"闪极 随行Pro P3","spec":"10000mAh·45W","pro":"一体线收纳适合频繁进出背包","con":"单日仅给手机补电可省差价","price":169.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/599456/38/992/100892/6b12abfbF2771cce0/0083320320ff20f5.jpg","https://img13.360buyimg.com/n1/jfs/t1/386359/33/7788/53990/6964b9dfFda5fbfe0/eb5ee8f550b0db37.jpg","https://img13.360buyimg.com/n1/jfs/t1/384949/23/10838/59452/6964b9d8F60a529e4/afd3f474b9dd4e9b.jpg"],"src":null,"url":"https://item.jd.com/product/zZxDWvjtW2HBoz35aVdn4g.html"},
+{"cat":8,"id":91,"level":2,"name":"安克 Mini伸缩款","spec":"10000mAh·45W","pro":"长线能从侧袋拉到手边","con":"伸缩机构增加重量和成本","price":289.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/601032/26/7662/65313/6b1ec5c9F5106fb55/0083320320915400.jpg","https://img13.360buyimg.com/n1/jfs/t1/374101/33/20285/90084/694a44ddF82055a0b/538fcad818fa9857.jpg","https://img13.360buyimg.com/n1/jfs/t1/383465/18/5058/44632/694a44ddF16d087b7/39f2365672206017.jpg"],"src":null,"url":"https://item.jd.com/product/ZHxhc1lvZQ7HRt5HzMn2Jw.html"},
+{"cat":9,"id":92,"level":0,"name":"博纳云 BNY-23","spec":"自配药品收纳包","pro":"已有敷料时按需组装","con":"仅作收纳，须自己配齐内容","price":19.8,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t20271205/599591/35/1671/129874/6b13a28dF0cfd990d/094432032073333b.jpg","https://img13.360buyimg.com/n1/jfs/t1/318075/39/9270/71701/68500c02F727929d8/e56d04b11c4b57b0.jpg","https://img13.360buyimg.com/n1/jfs/t1/320618/16/9598/114818/68500dbbFc7179c20/adf667e4fa61278c.jpg"],"src":null,"url":"https://item.jd.com/product/qJjgfQzVmJPC4k_kTJLpnA.html"},
+{"cat":9,"id":93,"level":0,"name":"弘生 便携急救包","spec":"12件套","pro":"随背包携带，按清单好核对","con":"数量不等于种类，先看内件","price":29.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/372944/27/19632/138708/69469f3eF590addf3/8282255307a1926c.jpg","https://img13.360buyimg.com/n1/jfs/t1/383548/33/2454/107245/69469f48F65e23eba/8d0d6991fa07b38b.jpg","https://img13.360buyimg.com/n1/jfs/t1/374528/23/17898/144527/69469f6cF3a38b310/f80bebc9aca67e6d.jpg"],"src":null,"url":"https://item.jd.com/product/A-uG3rbtTfs94RhcR-a3-g.html"},
+{"cat":9,"id":94,"level":1,"name":"海斯迪克 HKLY-80","spec":"12件组合","pro":"可分装成日常和户外两组","con":"大件可留家，补上防磨用品","price":39.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t20280821/505947/1/6249/224595/6a8935baF55bd0229/0a02320320a1e6c4.jpg","https://img13.360buyimg.com/n1/jfs/t1/153659/18/16658/135201/6095063aEd607bcbf/9de219dc76ae12fb.jpg","https://img13.360buyimg.com/n1/jfs/t1/187140/13/1849/92272/6095063aE4a570ea4/8f2f0ac214a655e2.jpg"],"src":null,"url":"https://item.jd.com/product/JqwrjA_jkqzvIipiDovQrw.html"},
+{"cat":9,"id":95,"level":1,"name":"康梦达 升级款","spec":"22件套","pro":"两人同行可以共用部分物品","con":"项目多易重复，先挑常用的","price":55.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/180261/5/50076/185436/6720b1b6Feb80c7fc/ec340c457c4b5a8c.jpg","https://img13.360buyimg.com/n1/jfs/t1/185775/17/44705/152195/662b76f3F529de68d/8ed000f019f39590.jpg","https://img13.360buyimg.com/n1/jfs/t1/181596/29/44333/140620/662b76f6Fd0c59d15/24fba884662db051.jpg"],"src":null,"url":"https://item.jd.com/product/rg27-0Wadtxl_B1hAEc11A.html"},
+{"cat":9,"id":96,"level":1,"name":"可孚 中号急救包","spec":"家用与出行","pro":"适合在家做补充储备","con":"整包可能偏大，登山前精简","price":69.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/291222/21/10819/126485/6856822dF243f975e/baae767b87f5d238.jpg","https://img13.360buyimg.com/n1/jfs/t1/292468/25/12716/86142/68463397Fd110a9e7/fb12ba70c9c923cf.jpg","https://img13.360buyimg.com/n1/jfs/t1/284123/23/11091/164137/67e7b7fdF25911ebf/e67b1a8ecb583944.jpg"],"src":null,"url":"https://item.jd.com/product/tSALNOpLblkqEcBpubKXVQ.html"},
+{"cat":9,"id":97,"level":2,"name":"AMK Ultralight .3","spec":"轻量防潮版","pro":"小体积适合个人短线","con":"进口包装先读说明和效期","price":129.0,"basis":"预算估算","pics":[],"src":"https://adventuremedicalkits.com/products/ultralight-watertight-medical-kit-3","url":"https://search.jd.com/Search?keyword=AMK%20Ultralight%20.3&enc=utf-8"},
+{"cat":9,"id":98,"level":2,"name":"AMK Ultralight .5","spec":"防潮收纳版","pro":"雨季便于隔离干燥敷料","con":"耗材更换成本比自配高","price":199.0,"basis":"预算估算","pics":[],"src":"https://adventuremedicalkits.com/products/ultralight-watertight-medical-kit-5","url":"https://search.jd.com/Search?keyword=AMK%20Ultralight%20.5&enc=utf-8"},
+{"cat":9,"id":99,"level":2,"name":"AMK Ultralight .7","spec":"多人补给版","pro":"适合经常结伴或多日行走","con":"短线个人用起来有富余","price":289.0,"basis":"预算估算","pics":[],"src":"https://adventuremedicalkits.com/products/ultralight-watertight-medical-kit-7","url":"https://search.jd.com/Search?keyword=AMK%20Ultralight%20.7&enc=utf-8"},
+{"cat":10,"id":100,"level":0,"name":"佳途 银色救生毯","spec":"铝膜毯","pro":"轻便，适合常放包底","con":"易刮破，需另备求救哨","price":8.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/87769/34/38421/114789/658131bdF0f81e58f/211c71491f5f1006.jpg","https://img13.360buyimg.com/n1/jfs/t1/228953/12/9418/71972/658131bdF58f85650/e2892f4be9c061d2.jpg","https://img13.360buyimg.com/n1/jfs/t1/233622/23/9024/102621/658131bcF3f11b933/5ec5cd213b74b662.jpg"],"src":null,"url":"https://item.jd.com/product/Qo3s48iYLoq5ysyCR2RnDA.html"},
+{"cat":10,"id":101,"level":0,"name":"骆驼 136BL04021","spec":"银色保温毯","pro":"折叠后好分装，易随身带","con":"包装破损就要检查，另带哨子","price":15.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/408059/11/4386/453556/69c0d006F5b238f3d/00835a05a0ff8163.jpg","https://img13.360buyimg.com/n1/jfs/t1/385331/39/3757/104695/695b74eeF48da12b9/5e13a84a0d7f7712.jpg","https://img13.360buyimg.com/n1/jfs/t1/385142/14/4870/280269/695b743fFce429c3d/51d68180723edbde.jpg"],"src":null,"url":"https://item.jd.com/product/q_sWpCX_fRQ9L-HvKrxT-g.html"},
+{"cat":10,"id":102,"level":1,"name":"Lifesystems Thermal Blanket","spec":"铝膜应急毯","pro":"适合小型应急袋","con":"进口溢价，哨子需另配","price":38.0,"basis":"预算估算","pics":[],"src":"https://www.lifesystems.co.uk/products/thermal-blanket","url":"https://search.jd.com/Search?keyword=Lifesystems%20Thermal%20Blanket&enc=utf-8"},
+{"cat":10,"id":103,"level":1,"name":"Lifesystems Heatshield","spec":"毯式防护","pro":"展开快，能给同伴披盖","con":"大风时边缘要固定，另备哨","price":65.0,"basis":"预算估算","pics":[],"src":"https://www.lifesystems.co.uk/products/heatshield-thermal-blanket","url":"https://search.jd.com/Search?keyword=Lifesystems%20Heatshield&enc=utf-8"},
+{"cat":10,"id":104,"level":1,"name":"SOL Emergency Blanket XL","spec":"加大应急毯","pro":"包裹范围更宽，适合结伴","con":"体积比单人款大，另带哨子","price":95.0,"basis":"预算估算","pics":[],"src":"https://www.surviveoutdoorslonger.com/products/emergency-blanket-xl","url":"https://search.jd.com/Search?keyword=SOL%20Emergency%20Blanket%20XL&enc=utf-8"},
+{"cat":10,"id":105,"level":2,"name":"Lifesystems Heatshield Poncho","spec":"应急披风","pro":"披穿时可腾出双手","con":"下身防护有限，另带求救哨","price":119.0,"basis":"预算估算","pics":[],"src":"https://www.lifesystems.co.uk/products/heatshield-poncho","url":"https://search.jd.com/Search?keyword=Lifesystems%20Heatshield%20Poncho&enc=utf-8"},
+{"cat":10,"id":106,"level":2,"name":"Lifesystems Heatshield Bag","spec":"袋式应急保温","pro":"能减少毯边被风吹开的情况","con":"袋内易结露，哨子需另配","price":159.0,"basis":"预算估算","pics":[],"src":"https://www.lifesystems.co.uk/products/bivi-bag","url":"https://search.jd.com/Search?keyword=Lifesystems%20Heatshield%20Bag&enc=utf-8"},
+{"cat":10,"id":107,"level":2,"name":"SOL Thermal Bivvy","spec":"袋式·带救援哨","pro":"一并收纳，偏远线可考虑","con":"占空间，日常近郊无需追高","price":269.0,"basis":"预算估算","pics":[],"src":"https://www.surviveoutdoorslonger.com/products/thermal-bivvy-with-rescue-whistle","url":"https://search.jd.com/Search?keyword=SOL%20Thermal%20Bivvy&enc=utf-8"},
+{"cat":11,"id":108,"level":0,"name":"博沃尼克 bwnk-snb1","spec":"束口分装袋","pro":"分隔湿物，短线够轻巧","con":"袋口不密封，不能保干","price":15.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/542873/16/14369/279313/6ae1a9dbF26a71b49/0083320320796889.jpg","https://img13.360buyimg.com/n1/jfs/t1/276794/27/13259/54482/67e9fb27F8fe1b212/1bac3136e0f467b2.jpg","https://img13.360buyimg.com/n1/jfs/t1/274150/16/12950/163499/67e9fb27F4f9a67dc/c6668ddc7af551bd.jpg"],"src":null,"url":"https://item.jd.com/product/ChKgjqyrTHlV2Hikg97YeA.html"},
+{"cat":11,"id":109,"level":0,"name":"蜂筑 旅行防水收纳袋","spec":"干湿分装","pro":"分装换洗袜和小毛巾方便","con":"不作防浸水容器","price":19.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/291124/16/24382/101512/68a42ee1F9898f926/30006d16c6ac3624.jpg","https://img13.360buyimg.com/n1/jfs/t1/328251/2/7274/111126/68a43025Fecc6c36c/b721cb6a6230a497.jpg","https://img13.360buyimg.com/n1/jfs/t1/331009/1/571/260578/68a42f6aFa4b1024a/c81b4800a9f5b03b.jpg"],"src":null,"url":"https://item.jd.com/product/-T5CMGCy2fR4iLLFu23cvQ.html"},
+{"cat":11,"id":110,"level":0,"name":"宜家 雷恩萨瑞","spec":"2.5L","pro":"适合电线小物分类","con":"容量小，外套要用更大袋","price":29.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/599701/29/12086/107839/6b20dc99Fabb5e7ee/0083320320db59e4.jpg","https://img13.360buyimg.com/n1/jfs/t1/449317/15/3184/59188/6a2135bfF6b2381b0/00833203200e94fc.jpg","https://img13.360buyimg.com/n1/jfs/t1/537300/25/8202/137641/6ac88920Fa2dc9901/0083320320cf91b2.jpg"],"src":null,"url":"https://item.jd.com/product/sbMNTonslolsfErfZND4HA.html"},
+{"cat":11,"id":111,"level":1,"name":"圆本 莫奈灰 M","spec":"涂硅尼龙分装袋","pro":"拉链开口，干湿衣物好分开","con":"拉链处要再做防水保护","price":39.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t20271214/602372/30/5955/118467/6b1f891cF8eb8286d/094432032050d5f3.jpg","https://img13.360buyimg.com/n1/jfs/t1/569848/37/3528/95396/6aed85d5F1afb5549/00835a05a009d154.jpg","https://img13.360buyimg.com/n1/jfs/t1/567567/40/7142/176570/6aec2bdbFcf3c8851/00835a05a070240e.jpg"],"src":null,"url":"https://item.jd.com/product/qTwPMZm4VDhK_ZawVG14dg.html"},
+{"cat":11,"id":112,"level":1,"name":"蜂筑 压缩收纳包","spec":"15L","pro":"适合周末换洗衣物","con":"整包隔水仍需内衬袋","price":59.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/441901/7/12660/93953/6a2239b8Ffa83e061/00835a05a0b5e98c.jpg","https://img13.360buyimg.com/n1/jfs/t1/314367/16/22103/67885/688dba51F81944dcb/f77e0eb0aac3aaa0.jpg","https://img13.360buyimg.com/n1/jfs/t1/317634/24/20399/92767/688db98bFae32ff11/e2a32de8b3e3649d.jpg"],"src":null,"url":"https://item.jd.com/product/QLHeolzS9IgkUPCZlqHdCA.html"},
+{"cat":11,"id":113,"level":2,"name":"Sea to Summit Lightweight","spec":"轻量卷口袋","pro":"多个容量可按衣物体积搭配","con":"同容量比普通收纳袋贵","price":129.0,"basis":"预算估算","pics":[],"src":"https://seatosummit.com/products/lightweight-dry-bag","url":"https://search.jd.com/Search?keyword=Sea%20to%20Summit%20Lightweight&enc=utf-8"},
+{"cat":11,"id":114,"level":2,"name":"Sea to Summit Ultra-Sil","spec":"超轻卷口袋","pro":"长距离时能减轻收纳重量","con":"薄面料怕尖角和粗糙地面","price":165.0,"basis":"预算估算","pics":["https://cdn.shopify.com/s/files/1/2467/2501/products/Ultra-SilDryBag_Family.jpg?v=1675205746","https://cdn.shopify.com/s/files/1/2467/2501/products/Ultra-SilDryBag3LSpicyOrange.jpg?v=1741380767&width=1200"],"src":"https://seatosummit.com/en-ca/products/ultra-sil-dry-bag","url":"https://search.jd.com/Search?keyword=Sea%20to%20Summit%20Ultra-Sil&enc=utf-8"},
+{"cat":11,"id":115,"level":2,"name":"Sea to Summit Evac","spec":"排气式干袋","pro":"压出空气后冬衣更省空间","con":"结构复杂，日常衣物不一定需要","price":209.0,"basis":"预算估算","pics":[],"src":"https://seatosummit.com/products/the-evac-dry-bag","url":"https://search.jd.com/Search?keyword=Sea%20to%20Summit%20Evac&enc=utf-8"},
+{"cat":12,"id":116,"level":0,"name":"啄木鸟 24-005","spec":"棒球帽","pro":"日常和休闲步道均可用","con":"夏季大汗优先速干面料","price":29.8,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/261952/38/17303/60289/67a5cfbfFfbbdea20/516f2c122b340038.jpg","https://img13.360buyimg.com/n1/jfs/t1/252823/12/18372/141784/67a5cfafFc2d8b3e7/39e0037e75416ac7.jpg","https://img13.360buyimg.com/n1/jfs/t1/231782/39/39123/47950/67a5cfafFcf42f2d5/e0c4fbfc0e25616b.jpg"],"src":null,"url":"https://item.jd.com/product/oJOboVUlmkHk_DKibBetUQ.html"},
+{"cat":12,"id":117,"level":0,"name":"卡尔美 1390084","spec":"速干鸭舌帽","pro":"出汗多时容易清洗晾干","con":"只遮正面，耳侧仍暴露","price":49.89,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/239153/15/7298/30941/6625c5dfF440f3664/fbfb73707c3327e0.jpg","https://img13.360buyimg.com/n1/jfs/t1/415848/34/10395/140228/69d88a1dF30c2e774/00835a05a0be3c21.jpg","https://img13.360buyimg.com/n1/jfs/t1/415006/16/13412/178527/69d88a1cFed3eebbb/00835a05a0a6d17c.jpg"],"src":null,"url":"https://item.jd.com/product/Hn1ki7iFe6FrBbhPZC4A8A.html"},
+{"cat":12,"id":118,"level":1,"name":"伯希和 165034017","spec":"浅卡其鸭舌帽","pro":"浅色易搭通勤服装","con":"帽檐无法覆盖后颈","price":69.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/602916/10/6018/98712/6b1f7ff5Feaad5a4c/0083320320c66915.jpg","https://img13.360buyimg.com/n1/jfs/t1/242228/11/3950/61817/6618b7a9F38171094/1aa0bc7d42a135e4.jpg","https://img13.360buyimg.com/n1/jfs/t1/223596/19/41265/78071/6618b7a9F2721bf0f/86270b6043967f73.jpg"],"src":null,"url":"https://item.jd.com/product/nNJEf2LoTHD42fUxWrtppw.html"},
+{"cat":12,"id":119,"level":1,"name":"伯希和 165034035","spec":"黑色速干帽","pro":"简洁百搭，汗后好打理","con":"炎热曝晒时深色吸热","price":129.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/600307/4/8094/93388/6b1f8057F99fac8b2/00833203205c6ff0.jpg","https://img13.360buyimg.com/n1/jfs/t1/468098/13/8617/315289/6a43d511F676f08b5/00835a05a0cf7fd7.jpg","https://img13.360buyimg.com/n1/jfs/t1/465358/26/11700/984550/6a43d510F8954505d/00835a05a017f7ee.jpg"],"src":null,"url":"https://item.jd.com/product/CVWdfjeqMr_iDMwHI3Ba4Q.html"},
+{"cat":12,"id":120,"level":1,"name":"哥伦比亚 CT9272","spec":"运动棒球帽","pro":"运动和城市散步可以共用","con":"均码需试头围，遮颈一般","price":139.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/263731/11/15132/62974/67931f53F889edf63/ab803e2df3ce8ad9.jpg","https://img13.360buyimg.com/n1/jfs/t1/258498/6/14881/76866/67931f52F60ecc711/f6f42cec21b1f21c.jpg","https://img13.360buyimg.com/n1/jfs/t1/256323/21/15361/90575/67931f53Fba52dc85/ea83c766c8593314.jpg"],"src":null,"url":"https://item.jd.com/product/W60ROMxR-6-uFYhFj9-_yg.html"},
+{"cat":12,"id":121,"level":2,"name":"北面 4VSV","spec":"运动遮阳帽","pro":"经典外形，适合长期日常戴","con":"品牌溢价，遮挡面积有限","price":179.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/391238/40/9126/70469/69786266F2cba1580/0083320320d48925.jpg","https://img13.360buyimg.com/n1/jfs/t1/390186/10/8398/73213/69786266F797ec74b/00833203208fd2b5.jpg"],"src":null,"url":"https://item.jd.com/product/XaQWqcIodYPSukylJGTXRg.html"},
+{"cat":12,"id":122,"level":2,"name":"凯乐石 KF2611513","spec":"可折叠快干帽","pro":"能压进背包，适合快走","con":"折叠帽檐挺度要试","price":199.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/428608/26/1916/33386/69f05fcfFac00ae67/0083320320af309d.jpg","https://img13.360buyimg.com/n1/jfs/t1/403958/5/15049/25215/69ba82f7Fda3601ea/008332032035913c.jpg","https://img13.360buyimg.com/n1/jfs/t1/406111/9/1720/116327/69ba82f7Ff39b7ec6/0083320320be275b.jpg"],"src":null,"url":"https://item.jd.com/product/0cGzmmOsrCu4j_ZrYtmFWw.html"},
+{"cat":12,"id":123,"level":2,"name":"BUFF 户外盆帽","spec":"防风绳渔夫帽","pro":"环形帽檐多遮耳朵和后颈","con":"林间或强风要留意视野","price":255.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/387386/23/6485/124974/6966f237F62653e57/d49d428e71327c35.jpg","https://img13.360buyimg.com/n1/jfs/t1/279331/21/18319/137532/67f8ce5cF5660cff0/aca173639ae0f4a5.png","https://img13.360buyimg.com/n1/jfs/t1/274636/13/18881/34122/67f8ce5bFf79b4b99/28b99311c865620f.png"],"src":null,"url":"https://item.jd.com/product/LsxdBrYRHYPQnRNctK_Keg.html"},
+{"cat":13,"id":124,"level":0,"name":"曼秀雷敦 新碧轻透润色","spec":"30g·润色","pro":"日常通勤可兼用","con":"润色款要试肤色与耐受性","price":39.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/405960/37/19072/97139/69ca3de9Ffc1ce9d4/008332032096e46d.jpg","https://img13.360buyimg.com/n1/jfs/t1/398792/30/21188/93071/69b2526aF3f705a82/0083320320724a11.jpg","https://img13.360buyimg.com/n1/jfs/t1/401635/15/13693/58930/69b2526aFd4b3290b/008332032025f433.jpg"],"src":null,"url":"https://item.jd.com/product/EN4PeAnifLJ3SvFw-lWXPg.html"},
+{"cat":13,"id":125,"level":1,"name":"欧莱雅 小金管","spec":"60mL·SPF50+","pro":"比旅行装充裕，适合多次补涂","con":"看清耐水说明和具体版本","price":79.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/475283/2/10512/127779/6a509835Fd6c85974/0083320320a18231.jpg","https://img13.360buyimg.com/n1/jfs/t1/280006/30/9560/53157/67e36377Fab8dd19a/08da2f23a261128a.jpg","https://img13.360buyimg.com/n1/jfs/t1/213304/7/15240/70757/6239287eE97b5a382/d47309d7bdbebc44.jpg"],"src":null,"url":"https://item.jd.com/product/BtgQspZWKkSy5fcZ6JKmEQ.html"},
+{"cat":13,"id":126,"level":1,"name":"谷雨 白叶子组合","spec":"30mL×2","pro":"小包装分开装，适合两人","con":"款式有别，分别看标签","price":99.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/432612/27/6961/79112/6a03eb0eF526c44e5/00833203202d858b.jpg","https://img13.360buyimg.com/n1/jfs/t1/488996/22/11693/47073/6a797733F30546324/00833203209c1d92.png","https://img13.360buyimg.com/n1/jfs/t1/494892/2/10627/61562/6a797732F5b5d4763/00833203208a5bef.png"],"src":null,"url":"https://item.jd.com/product/fuoW4hKi2pJwvT0_UbNKSg.html"},
+{"cat":13,"id":127,"level":1,"name":"无印良品 保湿防晒乳","spec":"50g·SPF50+","pro":"面部和身体均可使用","con":"大量出汗时另核耐水性","price":108.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/605418/2/4307/22693/6b200a47F8b3b250b/00833203201c7bfd.png","https://img13.360buyimg.com/n1/jfs/t1/405121/30/8869/65133/69ba512dF4640feac/00833203209b6c9f.jpg","https://img13.360buyimg.com/n1/jfs/t1/403328/36/21134/32514/69ba512dF65559b62/00833203206c69cd.jpg"],"src":null,"url":"https://item.jd.com/product/erlQwO8sK0QRYvu9unXKYQ.html"},
+{"cat":13,"id":128,"level":2,"name":"薇诺娜 焕亮修颜","spec":"50g·SPF50","pro":"带修饰效果，日常使用便利","con":"不想润色可选素面型","price":149.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/603521/20/6682/143308/6b20da3dF487745b6/00833203208bff7b.jpg","https://img13.360buyimg.com/n1/jfs/t1/597255/39/404/63056/6b0d4c39Feeff9c35/0083320320d8023f.jpg","https://img13.360buyimg.com/n1/jfs/t1/398545/5/3503/102187/699eb282F3cf75100/0083320320cbd301.jpg"],"src":null,"url":"https://item.jd.com/product/zaH0hdlx_qIhm_LpUxJVNA.html"},
+{"cat":13,"id":129,"level":2,"name":"薇姿 滋润保湿防晒乳","spec":"50mL·SPF50+","pro":"偏滋润，干燥季节可试","con":"闷热时先小面积试用","price":168.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/305392/29/23219/28741/688c698fF312e2a6a/057c6741a6bbcaae.jpg","https://img13.360buyimg.com/n1/jfs/t1/291890/19/19788/29217/688c698fFbb3561b1/f79098dd39afc28a.jpg","https://img13.360buyimg.com/n1/jfs/t1/327355/18/24/40324/688c6990Fa05b106f/322466995a2d08dd.jpg"],"src":null,"url":"https://item.jd.com/product/nPNcUAVwSE7fXdtiOET6Cw.html"},
+{"cat":13,"id":130,"level":2,"name":"资生堂 新艳阳夏","spec":"50mL·SPF50+","pro":"户外运动可重点比较耐汗标识","con":"注意包装容量与渠道差异","price":218.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/605320/4/4475/241007/6b2097d8F8e9e5ab6/00834e64e6d78fc3.jpg","https://img13.360buyimg.com/n1/jfs/t1/464520/3/17325/41496/6a45c82aF26d6873c/00833203208792c0.jpg","https://img13.360buyimg.com/n1/jfs/t1/221456/4/41625/96174/66629889F63af8e8b/eda9fa725acaf235.jpg"],"src":null,"url":"https://item.jd.com/product/QWrhai3ZUwCMZvFW7XpylQ.html"},
+{"cat":13,"id":131,"level":0,"name":"薇诺娜 清透水感","spec":"15g·SPF50","pro":"小管试用成本低","con":"按克算不便宜，全程补涂要备够","price":39.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/278938/2/10428/77776/67e3d117F56d6cbf7/096a33c27633c117.jpg","https://img13.360buyimg.com/n1/jfs/t1/271004/28/11114/33382/67e3cebaFa1b80333/e2871c4c2071aa19.jpg","https://img13.360buyimg.com/n1/jfs/t1/281001/35/9270/70895/67e3cebaFb7ee16e2/a46deeeefa3159db.jpg"],"src":null,"url":"https://item.jd.com/product/z4MW6522lM3bpnmmV7N0Cw.html"},
+{"cat":14,"id":132,"level":0,"name":"叩素 偏光夹片","spec":"近视镜搭配","pro":"减少另配度数太阳镜的成本","con":"重量压在原镜架上，先试稳固度","price":29.8,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/416312/4/14885/151623/69dc590eF7df22b09/00833203203c5c0d.jpg","https://img13.360buyimg.com/n1/jfs/t1/452129/24/13418/43481/6a670af0F2f647ea5/008332032047786c.jpg","https://img13.360buyimg.com/n1/jfs/t1/380356/14/21294/58330/695b87d5Fd5f7d0b2/e8c70d5e7433e41a.jpg"],"src":null,"url":"https://item.jd.com/product/kvuEe4hSQSZx-0FTCTE1TA.html"},
+{"cat":14,"id":133,"level":0,"name":"京东京造 经典飞行员","spec":"偏光多边框","pro":"日常通勤和湖边可兼用","con":"包覆程度不如运动镜","price":58.89,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/360692/2/3512/74429/69159060Fa2c33fe1/5b04bee3c8763fc3.jpg","https://img13.360buyimg.com/n1/jfs/t1/254462/10/28891/96119/67c7bedeFc065c296/848c85a0dda9aa5b.jpg","https://img13.360buyimg.com/n1/jfs/t1/259774/1/28117/48502/67c7bedeF78e308f0/1ebffc808b291be7.jpg"],"src":null,"url":"https://item.jd.com/product/axbylu7WBG7JOziU6Ul-rw.html"},
+{"cat":14,"id":134,"level":1,"name":"BUBBLE BB2303C3X9","spec":"折叠运动镜","pro":"折小后方便收入随身包","con":"铰链较多，沙尘后要清理","price":99.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t20271117/575593/34/8503/138557/6afbb7e3Fa435bdf1/094432032084996b.jpg","https://img13.360buyimg.com/n1/jfs/t1/258898/38/6922/62289/67765125F4bbd4d49/fc6a03e58936a532.png","https://img13.360buyimg.com/n1/jfs/t1/236521/7/36098/18435/67b68ae8Fa4292ba0/4555bd3b4bf36878.jpg"],"src":null,"url":"https://item.jd.com/product/j-4A35THDB-HlV3t_Rni3w.html"},
+{"cat":14,"id":135,"level":1,"name":"米家 MSG03GL","spec":"尼龙偏光飞行员款","pro":"日常易搭，湖面反光时实用","con":"低头时要检查鼻托会不会滑","price":99.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t20271214/605214/35/4020/162436/6b1f99e6Ff0b1050b/09443203206e42f2.jpg","https://img13.360buyimg.com/n1/jfs/t1/218363/14/24404/72749/642be3a0F79626fa5/bc27a09d73254000.jpg","https://img13.360buyimg.com/n1/jfs/t1/174137/23/36023/32123/642be419F7baebeb1/9076776744b46536.jpg"],"src":null,"url":"https://item.jd.com/product/4y-b2VzeqQn5fmQFtq63Tw.html"},
+{"cat":14,"id":136,"level":1,"name":"马孔多 水银","spec":"跑步偏光款","pro":"运动取向，侧面挡风面积较大","con":"镜面怕刮，要配硬盒","price":124.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t20271214/602783/11/6096/209572/6b1f7c64F41110fb5/09443203209f26da.jpg","https://img13.360buyimg.com/n1/jfs/t1/477026/30/5729/49324/6a4f369cF25c6bd3e/0083320320c693c7.jpg","https://img13.360buyimg.com/n1/jfs/t1/135830/37/26003/122057/624e3e07E138c6bc1/6e90065f0efb7a8b.jpg"],"src":null,"url":"https://item.jd.com/product/C2RYR7MS6uPo7MRlHUlJjg.html"},
+{"cat":14,"id":137,"level":2,"name":"卡普沃 晴空","spec":"跑步偏光款","pro":"适合晴天长时间户外使用","con":"林下暗处应及时摘下","price":159.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/391551/12/9261/398962/6979cd3bF2c60d344/00835dc5dc7aa65a.jpg","https://img13.360buyimg.com/n1/jfs/t1/388423/38/15130/233274/6979cd20Fa0370e74/00835dc5dc807f0e.jpg","https://img13.360buyimg.com/n1/jfs/t1/393247/24/3533/528926/6979cd1fF81a8b164/00835dc5dc4b5a4f.jpg"],"src":null,"url":"https://item.jd.com/product/NcjJCgjwFvttcFHuFRC5-g.html"},
+{"cat":14,"id":138,"level":2,"name":"芬驰 GM 2009","spec":"黑框灰片·偏光","pro":"灰片色调日常适用","con":"休闲框要试低头防滑","price":159.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/314183/23/3587/90677/68315d90Fc298b9a8/21264adeac4bc7dc.jpg","https://img13.360buyimg.com/n1/jfs/t1/291006/6/747/52688/680f4611F5b4c96c9/53a63ae1b5832c00.jpg","https://img13.360buyimg.com/n1/jfs/t1/300370/27/9019/95334/682fce01F688b70cb/80d84791081867af.jpg"],"src":null,"url":"https://item.jd.com/product/aPk9RJhOpCjJPGrVtVqW0w.html"},
+{"cat":14,"id":139,"level":2,"name":"Julbo CAMINO","spec":"Spectron系列","pro":"遮挡范围大，强光长线适用","con":"镜片等级需按环境选择，价格高","price":799.0,"basis":"预算估算","pics":[],"src":"https://www.julbo.com/en_wo/p/camino-spectron","url":"https://search.jd.com/Search?keyword=Julbo%20CAMINO&enc=utf-8"},
+{"cat":15,"id":140,"level":0,"name":"卡尔美 1390031","spec":"针织触屏手套","pro":"便宜轻便，适合日常干冷","con":"风大或潮湿时保暖有限","price":17.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/217729/32/38764/224905/660a1b2dF5e4da45c/873885fc858bf9b3.jpg","https://img13.360buyimg.com/n1/jfs/t1/220284/25/39403/114678/660a1b2dF5d029d8b/16b74ef95249816f.jpg","https://img13.360buyimg.com/n1/jfs/t1/220030/23/37888/191900/660a1b2cFcfb35179/5b44de00730204ab.jpg"],"src":null,"url":"https://item.jd.com/product/D4zOJovLGtU2c56njvbT-w.html"},
+{"cat":15,"id":141,"level":0,"name":"卡尔美 162031","spec":"针织帽手套两件套","pro":"缺两件时能一次补齐","con":"已有帽子会重复","price":26.89,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/581299/26/4224/156664/6af58145Fd15b5edd/0083320320d238a0.jpg","https://img13.360buyimg.com/n1/jfs/t1/537986/13/11396/76346/6acef210F31aac66c/0083320320cd60d8.jpg","https://img13.360buyimg.com/n1/jfs/t1/545643/13/2957/133134/6acef210F91e034a8/00833203200c84ea.jpg"],"src":null,"url":"https://item.jd.com/product/QNPw97uDibn96x44XYfujg.html"},
+{"cat":15,"id":142,"level":1,"name":"卡尔美 1390008","spec":"加绒触屏款","pro":"骑行与徒步可共用","con":"厚度可能影响握杖手感","price":39.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/227148/21/16861/104851/6631d841F26b60563/0b9a0c0e7ed1e55e.jpg","https://img13.360buyimg.com/n1/jfs/t1/344174/6/18495/151636/6900811cF0ed44f5e/11e8958336c093f3.jpg","https://img13.360buyimg.com/n1/jfs/t1/353792/4/2215/108310/6900811cF7eef6f97/af3ad9a716ae139c.jpg"],"src":null,"url":"https://item.jd.com/product/7Nj3-lJYH_WCutH-02hO9g.html"},
+{"cat":15,"id":143,"level":1,"name":"Keep 21417725","spec":"触屏防风款","pro":"冷风中操作手机方便","con":"出汗后仍应准备干手套","price":45.89,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/339687/2/21047/69658/690183b4F6b52b05c/c846a9afa461f229.jpg","https://img13.360buyimg.com/n1/jfs/t1/94078/15/41165/84540/65f40027Fdb13585c/fc1a2b4fd86a189c.jpg","https://img13.360buyimg.com/n1/jfs/t1/217940/20/27473/122266/65f4002aF02775556/cc50b85a0fc9ba01.jpg"],"src":null,"url":"https://item.jd.com/product/FXOAmSEX2tS25CYlpbCq5w.html"},
+{"cat":15,"id":144,"level":1,"name":"迪卡侬 MT500 4531445","spec":"摇粒绒款","pro":"适合长时间握杖，活动灵活","con":"长时间淋雨需防水外层","price":49.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/354928/35/19515/80321/69267567F1a689784/9454c918e7746666.jpg","https://img13.360buyimg.com/n1/jfs/t1/359830/12/14972/64765/69266e69F5e725077/b76f99ff6df14523.jpg","https://img13.360buyimg.com/n1/jfs/t1/318663/21/11363/48173/685af9d0Fc16282c0/5db4aa7569530fbb.jpg"],"src":null,"url":"https://item.jd.com/product/DbDwGKUk_OEZrjMLpAfp-g.html"},
+{"cat":15,"id":145,"level":2,"name":"迪卡侬 MT500 触感版","spec":"触屏徒步手套","pro":"查地图时少脱手套","con":"湿屏触控仍可能不灵","price":69.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/598401/39/12302/30508/6b1ebe54Fe87e8364/0083320320b0f04a.png","https://img13.360buyimg.com/n1/jfs/t1/174216/16/48733/62934/6732f347F43f2b7cf/021885c507b95a61.jpg","https://img13.360buyimg.com/n1/jfs/t1/245550/19/23311/36879/6732f347F5a872392/6e8587ec097e6f15.jpg"],"src":null,"url":"https://item.jd.com/product/3qBFpsB-VtNHWuXkrA_RsA.html"},
+{"cat":15,"id":146,"level":2,"name":"回力 IA330G05021BK","spec":"加绒防泼水款","pro":"骑行通勤和冷天共用","con":"填充厚，先试腕带松紧","price":75.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/193419/19/46739/75708/672ad0f2Fdc08859f/84d3d31946b767f7.jpg","https://img13.360buyimg.com/n1/jfs/t1/104104/2/52122/46771/6700a4ddF9dba31a4/3bae5065373ae975.jpg","https://img13.360buyimg.com/n1/jfs/t1/192992/26/49535/108486/6700a4e8F067a0e61/d4f18a3ce05c708d.jpg"],"src":null,"url":"https://item.jd.com/product/aosWKZK3r2n6ZN4JTJ9RBA.html"},
+{"cat":15,"id":147,"level":2,"name":"迪卡侬 8738582","spec":"加厚分指保暖款","pro":"适合休息时保暖","con":"走热后体积偏大","price":79.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t20271211/601384/27/5004/92480/6b1bb8a1F58278b76/0944320320a34332.jpg","https://img13.360buyimg.com/n1/jfs/t1/352227/32/4258/41583/692ea2c5Fc3d48bfb/d2dca55c792f3f21.jpg","https://img13.360buyimg.com/n1/jfs/t1/351685/19/7991/45348/692ea2c5F8b6ea3fb/41d495bd3d6168bd.jpg"],"src":null,"url":"https://item.jd.com/product/zmEzBAtvmlm6ZtiuuHXqdw.html"},
+{"cat":16,"id":148,"level":0,"name":"卡尔美 BC1490065B","spec":"护耳针织帽","pro":"能覆盖耳部，通勤也好搭","con":"大汗后注意更换","price":25.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/339997/4/24997/133691/69118596F6d900128/b2369ea60e6e059c.jpg","https://img13.360buyimg.com/n1/jfs/t1/361583/25/1613/88418/69118595Fb3a7e137/205c3f49f5658728.jpg","https://img13.360buyimg.com/n1/jfs/t1/349733/6/23465/303950/69118595F65ffbda3/d8d6c5bc3d82b40a.jpg"],"src":null,"url":"https://item.jd.com/product/GGCohxNE0j55AhXeH1rA-A.html"},
+{"cat":16,"id":149,"level":0,"name":"卡尔美 1490065","spec":"运动针织帽","pro":"适合日常步行和慢跑","con":"先试能否盖住耳朵","price":35.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/226382/35/33775/60817/675f7396Fd25649c2/cb5e19acd1a3db31.jpg","https://img13.360buyimg.com/n1/jfs/t1/124069/39/48162/29013/66eaa0fdF2ca04204/0217f8463a42da15.jpg","https://img13.360buyimg.com/n1/jfs/t1/167485/37/45498/93488/66eaa0fdF49234c4e/96f283da138a0569.jpg"],"src":null,"url":"https://item.jd.com/product/aQJ6F37VW67MJ0VevnORdQ.html"},
+{"cat":16,"id":150,"level":1,"name":"迪卡侬 OVWH","spec":"56–59cm针织帽","pro":"款式简洁，方便日常用","con":"头围较大先试松紧","price":49.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/598729/10/11086/113018/6b1ebe4fF16c73ac4/008332032086494c.png","https://img13.360buyimg.com/n1/jfs/t1/366089/5/9159/91518/692e5704F8a30fa60/f94a6c3520d044cb.jpg","https://img13.360buyimg.com/n1/jfs/t1/370139/25/9047/52818/692e5704F253a3b14/11a8389e3aa25731.jpg"],"src":null,"url":"https://item.jd.com/product/j47vhTzA_sUDiLE2zdDbyw.html"},
+{"cat":16,"id":151,"level":1,"name":"迪卡侬 5789824","spec":"运动针织帽","pro":"停下休息能快速戴上","con":"林间连续爬升可能偏热","price":59.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/347336/32/19030/95787/6901c27cF637ee72c/64121067ebaaca9e.jpg","https://img13.360buyimg.com/n1/jfs/t1/336279/25/26393/125650/6901b7d6F92825839/0c42510b8a8f4e86.jpg","https://img13.360buyimg.com/n1/jfs/t1/342192/25/19676/51489/6901b7d6Fe9ae9ffa/c0c78fa0bca24db5.jpg"],"src":null,"url":"https://item.jd.com/product/HObZV8IcY7GBTmr2OEvoeg.html"},
+{"cat":16,"id":152,"level":1,"name":"WRELS 双层护耳帽","spec":"双层针织","pro":"耳边更厚，停留时实用","con":"与帽兜叠加会有些挤","price":69.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/599578/25/10033/94316/6b1f4becF6c0b5c06/0083320320c41e65.jpg","https://img13.360buyimg.com/n1/jfs/t1/181743/29/38409/132822/64f98532F739a4e26/e68674502591fb01.jpg","https://img13.360buyimg.com/n1/jfs/t1/174209/38/39633/190605/64f98532F3dc22df8/eda0722c4190277b.jpg"],"src":null,"url":"https://item.jd.com/product/QmgN0vfV6twnty8Q_KcQMw.html"},
+{"cat":16,"id":153,"level":2,"name":"卡尔美 BC-1490063","spec":"户外护耳冷帽","pro":"适合冷风天和通勤","con":"头灯带要重新调节","price":79.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/342647/12/17249/108244/690068c8F3d1b3cc9/a9615ab1238a7c1f.jpg","https://img13.360buyimg.com/n1/jfs/t1/345041/23/18672/155729/690068e0F4f29a3f9/7e34a6d85f87c548.jpg","https://img13.360buyimg.com/n1/jfs/t1/350577/15/18958/103214/69006247F9118eca4/8e3e42567ea2aa1b.jpg"],"src":null,"url":"https://item.jd.com/product/UT0wJXvwdPPhBMJjI3oXJg.html"},
+{"cat":16,"id":154,"level":2,"name":"伯希和 165034012","spec":"抓绒两用冷帽","pro":"适合冷天切换帽子和护颈","con":"不用重复买同款围脖","price":89.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/600265/15/8230/113892/6b1f7fe0F7fc5ebd1/0083320320a325b7.jpg","https://img13.360buyimg.com/n1/jfs/t1/190791/34/44281/92069/6618b25cF69dc2706/bd4f9bc9f88cb1a0.jpg","https://img13.360buyimg.com/n1/jfs/t1/392766/33/15069/221562/6990455cFe0036b59/00835a05a077382c.jpg"],"src":null,"url":"https://item.jd.com/product/X5iVNyU4Ex-jYyqlAfRrhw.html"},
+{"cat":16,"id":155,"level":2,"name":"迪卡侬 4314208","spec":"纯羊毛针织帽","pro":"保暖柔软，日常穿戴频率高","con":"洗涤护理比抓绒麻烦","price":99.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/304250/27/13217/89398/685b9ff2F48448859/7b3bb783ac7284f9.jpg","https://img13.360buyimg.com/n1/jfs/t1/303171/32/12660/72340/685aad2eF43943899/b26683b71d732fef.jpg","https://img13.360buyimg.com/n1/jfs/t1/299658/10/17371/62594/685aad2eF2f4ca358/2c66b5e1f902a3cd.jpg"],"src":null,"url":"https://item.jd.com/product/xXSvatErpLUGqSBFjbetPQ.html"},
+{"cat":17,"id":156,"level":0,"name":"迪卡侬 383093","spec":"抓绒套头围脖","pro":"低预算即可补足领口空隙","con":"运动量大时比较闷","price":14.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/365705/3/8941/45238/692d65d6F0c33a9b6/cd55d0808a3304c3.jpg","https://img13.360buyimg.com/n1/jfs/t1/371350/40/3024/43609/692d5c35Fd6324bc4/0ee416cf7d36a803.jpg","https://img13.360buyimg.com/n1/jfs/t1/360737/21/13632/26369/692d5c34F50f3c4f3/3c9daf48466554f6.jpg"],"src":null,"url":"https://item.jd.com/product/cUCXknLfkrvvli8XdDa3KA.html"},
+{"cat":17,"id":157,"level":0,"name":"卡尔美 BC-1590036-B","spec":"摇粒绒护颈","pro":"可配无领抓绒挡风","con":"潮湿后需及时换干","price":29.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/329541/26/15872/100130/68d117e0F5a80db8a/2f99123ebb5d6654.jpg","https://img13.360buyimg.com/n1/jfs/t1/338820/15/13694/83739/68d117dfF9995b93a/24a021f1058d3eb9.jpg","https://img13.360buyimg.com/n1/jfs/t1/324029/22/22918/88944/68d117deFd679a4c5/962c5b51eccfecb4.jpg"],"src":null,"url":"https://item.jd.com/product/Q9wUy3CRtn51jtlL183FHQ.html"},
+{"cat":17,"id":158,"level":0,"name":"卡尔美 1490237","spec":"抓绒保暖面巾","pro":"低温时可拉高遮耳","con":"连续上坡容易闷","price":25.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/329905/30/25684/76983/68f72de8F5ebf6191/44949676a2c2b335.jpg","https://img13.360buyimg.com/n1/jfs/t1/332865/4/25873/107945/68f72de7Ff225fa84/720a6bd409fd6024.jpg","https://img13.360buyimg.com/n1/jfs/t1/334888/1/25322/60303/68f72de7F3978098b/4f7318b7824ef1d6.jpg"],"src":null,"url":"https://item.jd.com/product/InsxuKOc33Uub0Exm8DXdg.html"},
+{"cat":17,"id":159,"level":1,"name":"骆驼 574CAXA620","spec":"抓绒两用款","pro":"护颈和帽子可切换","con":"与同类两用帽功能重复","price":46.2,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/602162/23/5858/95598/6b1ed37bFde284df6/00833203207c5354.jpg","https://img13.360buyimg.com/n1/jfs/t1/585595/27/2644/248107/6af5598fF6bbdae6f/00835a05a06d80ad.jpg","https://img13.360buyimg.com/n1/jfs/t1/569011/27/7531/311888/6af5598dF59c17225/00835a05a065b778.jpg"],"src":null,"url":"https://item.jd.com/product/JRzMeupYU2_rsK-oIiXa9w.html"},
+{"cat":17,"id":160,"level":1,"name":"骑兵连 WB2","spec":"防风面罩款","pro":"风口能覆盖口鼻区域","con":"湿气容易让眼镜起雾","price":59.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/336938/24/24418/129694/68fc0cb9Fa0420abe/fc803644ea78060a.jpg","https://img13.360buyimg.com/n1/jfs/t1/242005/21/34919/122968/68ec620cF8274c43a/dc800784665c056e.jpg","https://img13.360buyimg.com/n1/jfs/t1/350877/21/12363/34742/68ec620bFbb7cf352/f0cef42f074206e3.jpg"],"src":null,"url":"https://item.jd.com/product/AmsZRKFPndVFot5x6lcY-Q.html"},
+{"cat":17,"id":161,"level":2,"name":"JEEP A0636","spec":"加绒针织护颈","pro":"城市和冷天慢行都可戴","con":"运动时厚，晾干较慢","price":79.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/321217/3/16883/140190/68786a34F1132b828/5b5ba5b3e8290e90.jpg","https://img13.360buyimg.com/n1/jfs/t1/164390/25/34921/74295/65d6f12cFb2c19075/c14e5a54694407e7.jpg","https://img13.360buyimg.com/n1/jfs/t1/225276/37/13385/131726/65d6f12dFe87f3c57/00200876695d4ccf.jpg"],"src":null,"url":"https://item.jd.com/product/dIM-eC_apkLKcmkat-kHnA.html"},
+{"cat":17,"id":162,"level":2,"name":"柯娜洛宾 加绒围脖","spec":"加厚护颈","pro":"适合休息时补领口空隙","con":"跑动闷热，先确认面料","price":69.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/39423/8/24816/124791/66daa160F02234bca/748ce386bf39f40f.jpg","https://img13.360buyimg.com/n1/jfs/t1/228644/16/25584/159891/66daa163Fc138d5c1/3b38457bae91a309.jpg","https://img13.360buyimg.com/n1/jfs/t1/149445/20/45162/157652/66daa165F71b08ec0/c74a48e87ebcf951.jpg"],"src":null,"url":"https://item.jd.com/product/0FvxVKQ6M5_fPb-_B17iqw.html"},
+{"cat":17,"id":163,"level":2,"name":"李宁 427","spec":"加绒全脸头套","pro":"冷风中覆盖更完整","con":"多数近郊路线用不上","price":99.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/527221/22/11926/241179/6aba2be3F5198743f/00835a05a0d400d3.jpg","https://img13.360buyimg.com/n1/jfs/t1/330637/26/20336/156144/68e47947Fc651dbe6/1fafa2c0a7269ae3.jpg","https://img13.360buyimg.com/n1/jfs/t1/329734/22/20386/87607/68e47946F27e0c273/97077d206f63fbc5.jpg"],"src":null,"url":"https://item.jd.com/product/ZVCChzwB9x9uLonwa2z3Iw.html"},
+{"cat":18,"id":164,"level":0,"name":"乐扣乐扣 一键运动杯","spec":"550mL·带提手","pro":"单手开盖，方便分次饮水","con":"小容量要另加备水","price":29.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/205641/27/39790/52861/6674d18aF99d49e85/34d13751c272c561.jpg","https://img13.360buyimg.com/n1/jfs/t1/246011/23/28133/17326/6756a0e1F18c6b1dd/400f80bb0c00817e.jpg","https://img13.360buyimg.com/n1/jfs/t1/148139/26/29777/74786/65bb2cf0F47aa8795/f70a76d57ad6b2a0.jpg"],"src":null,"url":"https://item.jd.com/product/dkLe_QdjpiTKAkETZVQeMQ.html"},
+{"cat":18,"id":165,"level":0,"name":"乐扣乐扣 ABF797GRY","spec":"700mL·有刻度","pro":"容易估量剩余饮水","con":"收入背包前检查杯盖","price":39.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/323034/9/16095/61565/68c7b577F928b2345/27b2cb63b37d8824.jpg","https://img13.360buyimg.com/n1/jfs/t1/340230/16/9449/31581/68c7a6c7Ff115a3f0/f6697ee9cc7eff2d.jpg","https://img13.360buyimg.com/n1/jfs/t1/338045/20/8915/53880/68c7a6bbFf089613e/a9cd7657ace1b452.jpg"],"src":null,"url":"https://item.jd.com/product/XjJbEKNhlnQWNZDqYHOEsw.html"},
+{"cat":18,"id":166,"level":0,"name":"康知缘 Tritan渐变款","spec":"650mL","pro":"可拆出来日常用","con":"要核实杯体能否放入侧袋","price":59.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/164394/8/21791/96381/6246c62fE3ae40fd9/4aca505fd0ecf365.jpg","https://img13.360buyimg.com/n1/jfs/t1/232427/11/13717/65686/65df0c5dF92d15393/8e740a0871f515d0.jpg","https://img13.360buyimg.com/n1/jfs/t1/178955/37/41725/66003/65559349F18ba8e8a/4636a290d43e11f6.jpg"],"src":null,"url":"https://item.jd.com/product/fuxdeMKlP-lxLTxSfSwoaw.html"},
+{"cat":18,"id":167,"level":1,"name":"特百惠 乐活","spec":"750mL·吸管杯","pro":"休息时无需仰头大口喝","con":"吸管和阀门要拆洗","price":99.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/495821/32/8231/125313/6a79992cF4a9f060c/008332032083e66d.jpg","https://img13.360buyimg.com/n1/jfs/t1/419287/35/19110/77325/69e59853Fb33a9d87/0083320320991170.jpg","https://img13.360buyimg.com/n1/jfs/t1/421587/39/8383/61313/69e59853F499ae5fc/0083320320da48b5.jpg"],"src":null,"url":"https://item.jd.com/product/OADRusHBbIGZgpxKReHYaQ.html"},
+{"cat":18,"id":168,"level":1,"name":"Nalgene Wide Mouth","spec":"32oz·约946mL","pro":"大口径易清洗和灌水","con":"侧袋过窄会放不下","price":119.0,"basis":"预算估算","pics":["https://nalgene.com/wp-content/uploads/2025/12/nalgene-water-bottles.jpg"],"src":"https://nalgene.com/product/32oz-wide-mouth-bottle/","url":"https://search.jd.com/Search?keyword=Nalgene%20Wide%20Mouth&enc=utf-8"},
+{"cat":18,"id":169,"level":2,"name":"CamelBak Eddy+","spec":"25oz·约740mL","pro":"咬嘴吸管适合少量多次饮水","con":"零件多，冷天先检查阀门","price":159.0,"basis":"预算估算","pics":[],"src":"https://www.camelbak.com/product/eddy%2B-25oz%2C-charcoal/CB-2465001075.html","url":"https://search.jd.com/Search?keyword=CamelBak%20Eddy%2B&enc=utf-8"},
+{"cat":18,"id":170,"level":2,"name":"HydraPak Stow","spec":"1L·软水瓶","pro":"空瓶可折叠，适合做备用水","con":"抓握不及硬瓶稳定","price":179.0,"basis":"预算估算","pics":[],"src":"https://www.hydrapak.com/products/stow-1-l-2021","url":"https://search.jd.com/Search?keyword=HydraPak%20Stow&enc=utf-8"},
+{"cat":18,"id":171,"level":2,"name":"HydraPak Flux","spec":"1L·可压缩","pro":"补水后体积逐渐缩小","con":"薄壁应远离钥匙尖角","price":229.0,"basis":"预算估算","pics":[],"src":"https://www.hydrapak.com/collections/water-bottles/products/flux%E2%84%A2-1l","url":"https://search.jd.com/Search?keyword=HydraPak%20Flux&enc=utf-8"},
+{"cat":19,"id":172,"level":0,"name":"乐活旅行 分体雨衣裤","spec":"一次性·应急","pro":"低预算作为临时遮雨备份","con":"连脚设计不适合走山路，限平地短时使用","price":12.8,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/435644/21/18454/201935/6a0ed880F9edb55ff/0083320320de249d.jpg","https://img13.360buyimg.com/n1/jfs/t1/239947/3/25177/46573/67480245F80866da3/d64dae29f584f151.jpg","https://img13.360buyimg.com/n1/jfs/t1/245822/34/25538/76942/67480245Fe9d4966d/0c84a01221c7116d.jpg"],"src":null,"url":"https://item.jd.com/product/uApXwNpWTpN3uOd6kxEzvQ.html"},
+{"cat":19,"id":173,"level":0,"name":"安达通 经典单雨裤","spec":"均码·骑行款","pro":"入门挡雨，通勤也可以用","con":"抬腿和透湿有限，先测试裤脚","price":26.5,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/273390/3/11340/124141/67e63e8eF692fd662/791e1cc4b24ca8e4.jpg","https://img13.360buyimg.com/n1/jfs/t1/409062/31/12207/76953/69c78db8F7c0fce28/00832ee2eee5c3b2.jpg","https://img13.360buyimg.com/n1/jfs/t1/409416/40/11274/42031/69c78dc6F8de8fc8b/008332032088c26d.jpg"],"src":null,"url":"https://item.jd.com/product/lEGEdaGP521-OGFU24-FTA.html"},
+{"cat":19,"id":174,"level":1,"name":"迪卡侬 MH500","spec":"防水徒步长裤","pro":"适合常遇湿冷路线","con":"要确认能否带鞋穿脱","price":399.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/603111/16/5554/210028/6b1ebdd9Fc6245994/0083320320d40cb5.jpg","https://img13.360buyimg.com/n1/jfs/t1/281655/10/20660/147449/67fe0179F702a2b4f/af088c5787bbb369.jpg","https://img13.360buyimg.com/n1/jfs/t1/273301/13/20084/93788/67fe017aF99399d2b/12cf7f2ca737b824.jpg"],"src":null,"url":"https://item.jd.com/product/YFLZh4fEqfGavXgTwNFmWQ.html"},
+{"cat":19,"id":175,"level":1,"name":"Marmot PreCip Eco","spec":"轻量雨裤","pro":"防雨层可独立增减","con":"闷热时出汗仍需通风","price":559.0,"basis":"预算估算","pics":[],"src":"https://www.marmot.com/p/mens-precip-eco-rain-pants/SP_216590.html","url":"https://search.jd.com/Search?keyword=Marmot%20PreCip%20Eco&enc=utf-8"},
+{"cat":19,"id":176,"level":1,"name":"北面 Antora Rain Pants","spec":"防雨长裤","pro":"多雨季通勤和徒步可共用","con":"国内版本与尺码需核对","price":699.0,"basis":"预算估算","pics":[],"src":"https://www.thenorthface.com/en-us/p/mens/mens-bottoms/mens-pants-224219/mens-antora-rain-pants-NF0A7UKP","url":"https://search.jd.com/Search?keyword=%E5%8C%97%E9%9D%A2%20Antora%20Rain%20Pants&enc=utf-8"},
+{"cat":19,"id":177,"level":2,"name":"Outdoor Research Helium UL","spec":"超轻雨裤","pro":"适合常驻背包以防突降雨","con":"轻薄面料要避开灌木刮擦","price":899.0,"basis":"预算估算","pics":[],"src":"https://www.outdoorresearch.com/collections/mens-rain-pants/products/mens-helium-ul-pant-322685","url":"https://search.jd.com/Search?keyword=Outdoor%20Research%20Helium%20UL&enc=utf-8"},
+{"cat":19,"id":178,"level":2,"name":"Patagonia Torrentshell 3L","spec":"三层雨裤","pro":"经常徒步时更值得考虑","con":"偶遇阵雨利用率偏低","price":1190.0,"basis":"预算估算","pics":[],"src":"https://www.patagonia.com/product/mens-torrentshell-3-layer-rain-pants-regular/85266.html","url":"https://search.jd.com/Search?keyword=Patagonia%20Torrentshell%203L&enc=utf-8"},
+{"cat":19,"id":179,"level":2,"name":"Outdoor Research Foray 3L","spec":"三层雨裤","pro":"适合高频多雨路线","con":"价格高，先试穿看活动度","price":1399.0,"basis":"预算估算","pics":[],"src":"https://www.outdoorresearch.com/collections/hiking-pants/products/mens-foray-3l-pants-322089","url":"https://search.jd.com/Search?keyword=Outdoor%20Research%20Foray%203L&enc=utf-8"},
+{"cat":20,"id":180,"level":0,"name":"迪卡侬 MH100","spec":"速干短袖","pro":"便宜好洗，适合日常和备用","con":"手臂需另做防晒","price":39.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/602736/7/5686/31222/6b1ebe4cF3cd65aef/0083320320f03167.png","https://img13.360buyimg.com/n1/jfs/t1/389543/39/9713/140565/6979a45eF466ba084/00836406409f3f44.jpg","https://img13.360buyimg.com/n1/jfs/t1/389730/11/9356/145923/6979a45fF16685063/008364064000279d.jpg"],"src":null,"url":"https://item.jd.com/product/GrreNPbU7Wm-D63harLwSA.html"},
+{"cat":20,"id":181,"level":0,"name":"迪卡侬 8398867","spec":"长袖速干衣","pro":"覆盖手臂，减少裸露","con":"盛夏无风时可能偏热","price":59.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/507830/36/1887/61655/6a82e965F0cb03ee5/008364064070209e.jpg","https://img13.360buyimg.com/n1/jfs/t1/298221/22/18228/39371/685a1651F36896b48/5be93eb108093dde.jpg","https://img13.360buyimg.com/n1/jfs/t1/505740/27/3387/27270/6a82e977F58c64845/0083320320a97965.jpg"],"src":null,"url":"https://item.jd.com/product/u7hmuSKa0NNv_gu0xX08HQ.html"},
+{"cat":20,"id":182,"level":0,"name":"骆驼 J25CA86004","spec":"速干立领长袖","pro":"立领减少背带附近摩擦风险","con":"领口叠穿要试贴合度","price":89.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/597077/1/12453/61066/6b1fba38F98b85392/00833203206e82e1.jpg","https://img13.360buyimg.com/n1/jfs/t1/484721/30/15077/64063/6a7541a9Fc593907a/0083320320e276f2.jpg","https://img13.360buyimg.com/n1/jfs/t1/498234/9/4839/39148/6a7541a8F1e14e360/00833203208d8491.jpg"],"src":null,"url":"https://item.jd.com/product/cnreq1HoHCQfIRDgSJ5Lsw.html"},
+{"cat":20,"id":183,"level":1,"name":"迪卡侬 8911095","spec":"半拉链长袖","pro":"爬升热时能开领通风","con":"拉链附近要避免磨下巴","price":129.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/315611/34/22782/73055/6891b3faFcb966f35/5854c6529843574f.jpg","https://img13.360buyimg.com/n1/jfs/t1/317944/2/21770/85498/6891b3faF18cbe9ba/101e046378e5bce3.jpg","https://img13.360buyimg.com/n1/jfs/t1/307215/12/22963/67598/6891b3f9F259aba00/b10d75f6c0fc0291.png"],"src":null,"url":"https://item.jd.com/product/96cr7jOIFgDao566lz2NeQ.html"},
+{"cat":20,"id":184,"level":1,"name":"迪卡侬 8928494","spec":"秋冬训练长袖","pro":"冷天慢行可作为打底","con":"高强度时保暖可能过量","price":159.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t20271211/603283/32/3442/104280/6b1bb8a8F4bc91035/09443203206efc83.jpg","https://img13.360buyimg.com/n1/jfs/t1/326350/20/8669/135009/68a6c988F8c337b46/2f33f0ead67fffbd.jpg","https://img13.360buyimg.com/n1/jfs/t1/324908/11/8676/139421/68a6c98aFc7396279/c059a771d1a0b0e4.jpg"],"src":null,"url":"https://item.jd.com/product/2k6-BhxYZMyp_yeJIM089w.html"},
+{"cat":20,"id":185,"level":1,"name":"迪卡侬 8580374","spec":"美利奴长袖","pro":"适合连续穿着和低温打底","con":"湿后干得慢，按洗标护理","price":269.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/390625/20/12147/204841/6981a03dFe76a6046/00833e83e8ecf0b4.jpg","https://img13.360buyimg.com/n1/jfs/t1/333426/15/23547/36514/68f1bba7Fc324f967/59ee8e2ad18b3f0c.jpg","https://img13.360buyimg.com/n1/jfs/t1/390778/13/13354/88057/69819eabF7d5a4b3e/00833e83e8b5af90.jpg"],"src":null,"url":"https://item.jd.com/product/7fmsRkuVmoaLH4BD2SxEQA.html"},
+{"cat":20,"id":186,"level":2,"name":"Outdoor Research Echo","spec":"短袖速干衣","pro":"夏天和快走时轻薄易收","con":"轻薄料摩擦区要爱护","price":329.0,"basis":"预算估算","pics":[],"src":"https://www.outdoorresearch.com/collections/echo-collection/products/mens-echo-t-shirt-287628","url":"https://search.jd.com/Search?keyword=Outdoor%20Research%20Echo&enc=utf-8"},
+{"cat":20,"id":187,"level":2,"name":"Patagonia Capilene Cool Daily","spec":"日常速干短袖","pro":"日常运动都能穿，利用率高","con":"单日入门可用平价款","price":399.0,"basis":"预算估算","pics":[],"src":"https://www.patagonia.com/product/mens-capilene-cool-daily-shirt/45216.html","url":"https://search.jd.com/Search?keyword=Patagonia%20Capilene%20Cool%20Daily&enc=utf-8"},
+{"cat":20,"id":188,"level":2,"name":"始祖鸟 Cormac SS","spec":"运动短袖","pro":"常跑山时适合试版型","con":"溢价高，合身优先","price":659.0,"basis":"预算估算","pics":[],"src":"https://arcteryx.com/us/en/shop/mens/cormac-crew-neck-shirt-ss-0292","url":"https://search.jd.com/Search?keyword=%E5%A7%8B%E7%A5%96%E9%B8%9F%20Cormac%20SS&enc=utf-8"},
+{"cat":21,"id":189,"level":0,"name":"迪卡侬 8736670","spec":"防泼水软壳","pro":"日常通勤与挡风两用","con":"帆船版型，抬臂前先试","price":249.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/309386/1/12167/27932/685a865aF9053c263/065c520055a6bf79.png","https://img13.360buyimg.com/n1/jfs/t1/287845/32/15542/35732/685a865aFfad32721/2a403f4f0931e13c.jpg","https://img13.360buyimg.com/n1/jfs/t1/292013/20/9031/31668/685a865bF7eb331f3/d243beaea36215b7.jpg"],"src":null,"url":"https://item.jd.com/product/4u12vCDlXGsh-bOWfvcoog.html"},
+{"cat":21,"id":190,"level":0,"name":"迪卡侬 8789111","spec":"抓绒软壳","pro":"挡风与保暖合并一层","con":"连续爬升不如分层灵活","price":299.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/381680/8/3518/51369/6948e04bF06d3a375/e056775100f9668f.jpg","https://img13.360buyimg.com/n1/jfs/t1/382305/7/4067/77243/6948e04bFe599851e/402e03730d1c9860.jpg","https://img13.360buyimg.com/n1/jfs/t1/381949/16/4203/56202/6948e04cF2e6a8a23/2d2b41acba9e6e61.jpg"],"src":null,"url":"https://item.jd.com/product/_WLArQoe3-9T5F4lFCofXg.html"},
+{"cat":21,"id":191,"level":0,"name":"Simond 8612372","spec":"秋冬软壳","pro":"登山取向，适合冷风山脊","con":"领口与背带接触需试","price":379.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/545692/30/1569/174708/6acc92deF24364644/00839c49c40d7db4.jpg","https://img13.360buyimg.com/n1/jfs/t1/522318/36/4676/127049/6aa37430F1055cc61/008332032086e1bc.jpg","https://img13.360buyimg.com/n1/jfs/t1/522442/35/3995/569351/6aa37430F4b5a49af/00833203207507a4.jpg"],"src":null,"url":"https://item.jd.com/product/ae0Q2lHxx_7orIPHs16YHA.html"},
+{"cat":21,"id":192,"level":1,"name":"迪卡侬 MT500","spec":"加绒防泼水款","pro":"冷天慢走省去频繁加衣","con":"尺码偏紧，试穿时套内层","price":449.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/603647/10/5329/113298/6b1ebe5fF0d5d8c17/008332032063e6bd.jpg","https://img13.360buyimg.com/n1/jfs/t1/382142/22/9566/16215/695341ecFd54769a3/ee9060f49e2534f1.jpg","https://img13.360buyimg.com/n1/jfs/t1/383151/24/9817/107100/695341dcF3fc1fd60/5f0ce839ff4db977.jpg"],"src":null,"url":"https://item.jd.com/product/0wj-2RXzMsLyM8roMLNkog.html"},
+{"cat":21,"id":193,"level":1,"name":"Outdoor Research Ferrosi Hoodie","spec":"连帽软壳","pro":"偏向灵活和透气，适合爬升","con":"静止保暖要靠额外衣物","price":829.0,"basis":"预算估算","pics":[],"src":"https://www.outdoorresearch.com/products/mens-ferrosi-hoodie-322477","url":"https://search.jd.com/Search?keyword=Outdoor%20Research%20Ferrosi%20Hoodie&enc=utf-8"},
+{"cat":21,"id":194,"level":1,"name":"北面 Apex Bionic","spec":"软壳夹克","pro":"挡风和通勤场景兼顾","con":"不适合炎热潮湿的高强度线","price":1099.0,"basis":"预算估算","pics":[],"src":"https://www.thenorthface.com/en-us/p/mens/mens-featured/mens-best-sellers-c226103/mens-apex-bionic-jacket-NF0A4R2A","url":"https://search.jd.com/Search?keyword=%E5%8C%97%E9%9D%A2%20Apex%20Bionic&enc=utf-8"},
+{"cat":21,"id":195,"level":2,"name":"猛犸象 Ultimate VII SO","spec":"连帽软壳","pro":"高风环境可优先试穿","con":"比轻量风衣占空间","price":1699.0,"basis":"预算估算","pics":[],"src":"https://www.mammut.com/int/en/products/1011-01800-50589/ultimate-vii-so-hooded-jacket-men","url":"https://search.jd.com/Search?keyword=%E7%8C%9B%E7%8A%B8%E8%B1%A1%20Ultimate%20VII%20SO&enc=utf-8"},
+{"cat":21,"id":196,"level":2,"name":"始祖鸟 Gamma Hoody","spec":"连帽软壳","pro":"活动剪裁适合频繁抬臂","con":"单纯郊游预算利用率低","price":2799.0,"basis":"预算估算","pics":[],"src":"https://arcteryx.com/us/en/shop/mens/gamma-hoody-9905","url":"https://search.jd.com/Search?keyword=%E5%A7%8B%E7%A5%96%E9%B8%9F%20Gamma%20Hoody&enc=utf-8"},
+{"cat":21,"id":197,"level":2,"name":"始祖鸟 Gamma MX Hoody","spec":"保暖软壳","pro":"冷天可减少叠穿件数","con":"温和天气容易过热","price":3299.0,"basis":"预算估算","pics":[],"src":"https://arcteryx.com/us/en/shop/mens/gamma-mx-hoody-8485","url":"https://search.jd.com/Search?keyword=%E5%A7%8B%E7%A5%96%E9%B8%9F%20Gamma%20MX%20Hoody&enc=utf-8"},
+{"cat":22,"id":198,"level":0,"name":"马登 Easypants","spec":"四季软壳长裤","pro":"通勤和近郊都好搭","con":"先试大跨步是否拉扯","price":149.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t20271214/598992/18/11882/136068/6b1ff0c2F4a4bb7cb/094432032056862e.jpg","https://img13.360buyimg.com/n1/jfs/t1/409548/24/7654/73736/69c506caF54336045/00833203202e3dd1.jpg","https://img13.360buyimg.com/n1/jfs/t1/409592/22/5346/107276/69c48bf9F1f48864d/008332032015fda2.jpg"],"src":null,"url":"https://item.jd.com/product/y-WxZMO6OKP86SU3XFeHtQ.html"},
+{"cat":22,"id":199,"level":0,"name":"迪卡侬 TREK100","spec":"轻薄快干长裤","pro":"轻便易干，适合多数低山","con":"冷风里要再加防护","price":179.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/329695/20/25744/89670/68f71d29F0c3a1383/f4f2acf7e49b440b.jpg","https://img13.360buyimg.com/n1/jfs/t1/292181/3/17029/37861/685a0e2bFd6aa4e8d/bf6533c8c7b09869.jpg","https://img13.360buyimg.com/n1/jfs/t1/309749/29/12178/87275/685a0e2cFb45dd936/1219e31e48d8257e.jpg"],"src":null,"url":"https://item.jd.com/product/9VDYaxKodcHaEffMqPDE2g.html"},
+{"cat":22,"id":200,"level":0,"name":"迪卡侬 8618642","spec":"秋冬抓绒长裤","pro":"冬季平缓路线更保暖","con":"温度升高后不易调节","price":199.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/515191/2/9831/127397/6aa10d0aF397f576f/0083640640b8757e.jpg","https://img13.360buyimg.com/n1/jfs/t1/359775/10/12320/131121/691eaf44Fa02e4851/24a1bd5c566d8f42.jpg","https://img13.360buyimg.com/n1/jfs/t1/354523/12/15268/139325/691eaf44F6af33d1f/fdee290c14107472.jpg"],"src":null,"url":"https://item.jd.com/product/QCcxdy6torGXnED7COPU0g.html"},
+{"cat":22,"id":201,"level":1,"name":"迪卡侬 薄款弹力快干裤","spec":"夏季防晒长裤","pro":"有弹性，上台阶比较自在","con":"薄面料要避开尖刺","price":269.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/599182/3/10665/38402/6b1ebe65Fd0ce9397/0083320320aea0b7.png","https://img13.360buyimg.com/n1/jfs/t1/239322/6/32658/28625/68e88a50F27459f8c/cb7efcc9b9638f89.jpg","https://img13.360buyimg.com/n1/jfs/t1/240513/18/33910/27518/68e88a50F4122d52d/4cbdab6c3da387d7.jpg"],"src":null,"url":"https://item.jd.com/product/Pl_HOnUVxHgSj9g4ncfHag.html"},
+{"cat":22,"id":202,"level":1,"name":"探路者 TAMMCN91860","spec":"加绒防风软壳裤","pro":"低温和风口保暖有优势","con":"连续上坡容易积汗","price":277.0,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/599503/17/9549/66828/6b1f9b9eF9e55d623/00833203207adbda.jpg","https://img13.360buyimg.com/n1/jfs/t1/326476/20/11707/65193/68ae9551F5207065f/c147eb29f0e85873.jpg","https://img13.360buyimg.com/n1/jfs/t1/333258/6/4828/65417/68ae9550Fb7b64e32/6cbacc587fc64a26.jpg"],"src":null,"url":"https://item.jd.com/product/5WcnK3GW695pjs2OuH7oJQ.html"},
+{"cat":22,"id":203,"level":1,"name":"迪卡侬 MT900","spec":"拼接徒步长裤","pro":"适合经常爬坡和背包行走","con":"亚洲版型与常规版要分清","price":399.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/601436/21/7648/212582/6b1ebe5aF613b0408/008332032094b600.jpg","https://img13.360buyimg.com/n1/jfs/t1/263424/36/24813/56733/67bebc48F0179e345/fd56854863a03d8d.jpg","https://img13.360buyimg.com/n1/jfs/t1/253237/28/25983/229950/67bebc48Fdb7799b3/cdd91ff2e1f55336.jpg"],"src":null,"url":"https://item.jd.com/product/5CVod5w2gED9lbj17ZJ1XA.html"},
+{"cat":22,"id":204,"level":2,"name":"Outdoor Research Ferrosi Pant","spec":"弹力徒步裤","pro":"适合大步跨台阶","con":"看清内长规格，鞋帮处勿堆叠","price":799.0,"basis":"预算估算","pics":[],"src":"https://www.outdoorresearch.com/products/mens-ferrosi-pants-287642","url":"https://search.jd.com/Search?keyword=Outdoor%20Research%20Ferrosi%20Pant&enc=utf-8"},
+{"cat":22,"id":205,"level":2,"name":"北面 Exploration","spec":"两截式长裤","pro":"温差大时可调整裤长","con":"拉链部位要试是否磨腿","price":929.0,"basis":"预算估算","pics":[],"src":"https://www.thenorthface.com/en-us/p/mens/mens-bottoms/mens-pants-224219/mens-exploration-regular-tapered-convertible-pants-NF0A8EC3","url":"https://search.jd.com/Search?keyword=%E5%8C%97%E9%9D%A2%20Exploration&enc=utf-8"},
+{"cat":22,"id":206,"level":2,"name":"始祖鸟 Gamma Pant","spec":"软壳长裤","pro":"山路活动度与抗风兼顾","con":"低强度散步不必多花钱","price":1899.0,"basis":"预算估算","pics":[],"src":"https://arcteryx.com/us/en/shop/mens/gamma-pant-0481","url":"https://search.jd.com/Search?keyword=%E5%A7%8B%E7%A5%96%E9%B8%9F%20Gamma%20Pant&enc=utf-8"},
+{"cat":23,"id":207,"level":0,"name":"骆驼 青岩 F14B693073","spec":"透气徒步鞋","pro":"适合干燥步道和城市公园","con":"遇持续降雨要另做防护","price":229.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/603124/36/3611/111822/6b1bae03F110cc9af/00833203208adbd8.jpg","https://img13.360buyimg.com/n1/jfs/t1/342997/11/3/208314/68baa68dF4bc582a9/e6d14495148b9d49.jpg","https://img13.360buyimg.com/n1/jfs/t1/345307/22/1/254435/68baa68dF4e1d075f/2469d168f0f33ac6.jpg"],"src":null,"url":"https://item.jd.com/product/dsBYmjdZnsCXNer-OjMmEQ.html"},
+{"cat":23,"id":208,"level":0,"name":"骆驼 步云PRO F15B693020","spec":"透气户外鞋","pro":"短线轻装和通勤共用","con":"下坡要重点试脚趾余量","price":269.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/597708/1/9725/128545/6b1bae92F7f75dc4e/0083320320e2c273.jpg","https://img13.360buyimg.com/n1/jfs/t1/228163/26/36137/102048/6777bd68F8d146169/179653bbb70adfe6.jpg","https://img13.360buyimg.com/n1/jfs/t1/262104/16/7488/79100/6777bd69Fd0ba20cd/74282025891a4606.jpg"],"src":null,"url":"https://item.jd.com/product/rJkTtGe-mnMgHWTODCxKGA.html"},
+{"cat":23,"id":209,"level":0,"name":"迪卡侬 MH100 8555093","spec":"低帮透气款","pro":"低山入门，普通天气使用率高","con":"湿泥路和深水不适合","price":299.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t20271211/603528/19/3232/101931/6b1bb89fF2630c14d/0944320320043d55.jpg","https://img13.360buyimg.com/n1/jfs/t1/599218/16/4190/181535/6b1577f1Fd82e0187/008332032059bf25.jpg","https://img13.360buyimg.com/n1/jfs/t1/595592/15/10122/110887/6b1577f1F0f157281/00833203203df85d.jpg"],"src":null,"url":"https://item.jd.com/product/JRwe9J7EyylJ4dF_jsOEXA.html"},
+{"cat":23,"id":210,"level":1,"name":"迪卡侬 MH100 防水版","spec":"中帮防水款","pro":"湿草和小雨天更从容","con":"夏天透气性可能不如低帮","price":399.9,"basis":"京东标价","pics":["https://img13.360buyimg.com/n1/jfs/t1/602603/25/5658/84262/6b1ebddaF707ec325/0083320320f28776.png","https://img13.360buyimg.com/n1/jfs/t1/402488/39/6374/75054/69b136eaFbbf916e2/00833e83e843297a.jpg","https://img13.360buyimg.com/n1/jfs/t1/402886/32/5402/286464/69b136efF0d7a4ebe/0083640640ec05e5.jpg"],"src":null,"url":"https://item.jd.com/product/2jhyKWCkNhPNHbZYDD8ECw.html"},
+{"cat":23,"id":211,"level":1,"name":"斯凯奇 城岚 237692","spec":"休闲徒步鞋","pro":"城市和铺装长走均可用","con":"乱石路先试侧向支撑","price":499.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/599751/11/10301/151673/6b1f8bc2F27241734/0083320320dc7c94.jpg","https://img13.360buyimg.com/n1/jfs/t1/4767/17/23517/188513/66de97efFb0a7a6e6/cda0cf5d44ca24d9.jpg","https://img13.360buyimg.com/n1/jfs/t1/64971/8/26364/150750/66de97eeF5dd19301/ae18520c601f5a15.jpg"],"src":null,"url":"https://item.jd.com/product/CsICpGYeE_Sg-bDNUKDVzA.html"},
+{"cat":23,"id":212,"level":1,"name":"迪卡侬 MH500 8618767","spec":"中帮防水徒步鞋","pro":"常走湿冷山路可升级","con":"需确认脚背空间，先短线磨合","price":699.0,"basis":"预算估算","pics":["https://img13.360buyimg.com/n1/jfs/t1/598252/24/5096/208256/6b1570f8Fd7540283/00836406406c38c3.jpg","https://img13.360buyimg.com/n1/jfs/t1/597767/40/5774/169326/6b156eebFe9f98717/0083320320eae84c.png","https://img13.360buyimg.com/n1/jfs/t1/598769/26/4770/167346/6b156f1fF70db6f0f/08ee2ee2ee58532d.jpg"],"src":null,"url":"https://item.jd.com/product/d_DpBFdHghHQWyGS2AqAzw.html"},
+{"cat":23,"id":213,"level":2,"name":"迈乐 Moab 3 GTX","spec":"防水低帮款","pro":"湿草林道和长距离可试","con":"防水内衬湿透后不易快干","price":999.0,"basis":"预算估算","pics":["https://thekit.wolverineworldwide.com/match/media_lookup/MRLM-J00005396-091225-F26-000/?preset=dw-large"],"src":"https://www.merrell.com/UK/en_GB/moab-3-gore-tex/52978M.html","url":"https://search.jd.com/Search?keyword=%E8%BF%88%E4%B9%90%20Moab%203%20GTX&enc=utf-8"},
+{"cat":23,"id":214,"level":2,"name":"KEEN Targhee IV WP","spec":"防水徒步鞋","pro":"脚趾空间需求大可先试楦型","con":"后跟固定感要现场验证","price":1199.0,"basis":"预算估算","pics":[],"src":"https://www.keenfootwear.com/collections/mens-trail-shoes/products/mens-targhee-iv-waterproof-java-bison","url":"https://search.jd.com/Search?keyword=KEEN%20Targhee%20IV%20WP&enc=utf-8"},
+{"cat":23,"id":215,"level":2,"name":"萨洛蒙 X Ultra 5 GTX","spec":"防水徒步鞋","pro":"适合经常走起伏山路","con":"脚宽先比较宽楦，勿盲买","price":1399.0,"basis":"预算估算","pics":[],"src":"https://www.salomon.com/en-us/product/x-ultra-5-gore-tex-li6285/L49102700","url":"https://search.jd.com/Search?keyword=%E8%90%A8%E6%B4%9B%E8%92%99%20X%20Ultra%205%20GTX&enc=utf-8"}
 ];
 const checklist = [["查天气和路线", "出发前", "核对步道开放、爬升、下撤点和日落，约好最晚折返时间。"], ["结伴与报平安", "出发前", "把路线和预计返回时间发给亲友，下山后报平安。"], ["备份导航", "出发前", "下载地图和轨迹，测试离线定位，留好岔路图和求助电话。"], ["充电和照明", "出发前", "手机、头灯、充电宝充满，带线或备用电池，试亮头灯。"], ["日常四件", "穿在身上", "速干衣、软壳、徒步裤、磨合好的徒步鞋。按天气增减。"], ["徒步袜和遮阳", "穿在身上", "袜筒高于鞋帮，遮阳帽、太阳镜、防晒霜随身带。"], ["备水与路餐", "装进背包", "按路程和可靠补水点分段备水。带正餐、零食和备用食物。"], ["防风防雨", "装进背包", "雨衣放好取的地方。备用袜和干衣密封，湿冷天气加雨裤。"], ["急救与求助", "装进背包", "纱布、绷带、胶带、创可贴、水泡贴、个人药品、应急毯和哨子。"], ["背包和双杖", "装进背包", "腰封托住髋部，双杖分别锁紧试压，不用时固定在包外。"], ["随身杂物", "装进背包", "身份证、少量现金、纸巾、垃圾袋和修补胶带。"], ["停留保暖", "寒冷天气", "抓绒之外多带一件干燥保暖外套。手套、帽子、温水按需带。"]];
 const resources = {"safe1@1": "https://www.tonghua.gov.cn/yjgl/xxgk/yjkx/202604/t20260408_770145.html", "safe2@1": "https://www.rei.com/learn/expert-advice/ten-essentials.html", "safe4": "https://www.rei.com/learn/expert-advice/cold-weather-hiking.html", "fitb": "https://www.rei.com/learn/expert-advice/backpacks-adjusting-fit.html", "fitp2": "https://www.rei.com/learn/expert-advice/how-to-use-trekking-poles.html", "hydra@1": "https://www.rei.com/learn/expert-advice/hiking-for-beginners.html", "sunsafe": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202608/t20260830_4842893.html", "power@1": "https://xxgk.jcgov.gov.cn/szfgzbm/jcsscjdglj/fdzdgknr_31503/xfsc/202608/t20260811_2379804.shtml"};
