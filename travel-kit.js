@@ -167,7 +167,7 @@ function shopGuide(quoteIndex=null,productId=null){
  root.innerHTML='<div class="shop-head"><div><h2>上海先买，还是顺路买？</h2><p>从上海出发，先备好影响安全和合脚的装备。路上只为确有需要的款式比价。</p></div><button class="mode" data-go="order">购买顺序</button></div>'+
  '<div class="market-picker"><label>装备品类<select id="marketCat">'+names.map((n,i)=>'<option value="'+i+'" '+(i===cat?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>国内参考型号<select id="marketProduct">'+byType.map(x=>'<option value="'+x.id+'" '+(p.id===x.id?'selected':'')+'>'+esc(x.name)+' · '+money(x.price)+'</option>').join('')+'</select></label></div>'+
- '<div class="buyer-tip"><b>'+channelAdvice[cat][0]+'</b>　'+channelAdvice[cat][1]+' <button data-detail="'+p.id+'">查看商品</button>　'+buy(p)+'</div>'+
+ '<div class="buyer-tip"><b>'+channelAdvice[cat][0]+'</b>　'+channelAdvice[cat][1]+originPair(p)+' <button data-detail="'+p.id+'">查看商品</button>　'+buy(p)+'</div>'+
  '<section class="money-box"><div class="cash-head"><h3>顺路比价计算器</h3>'+marketLink('a20','查中国银行牌价')+'</div>'+
  '<p>'+(info?info[1]+'　'+info[6]+' '+marketLink(info[5],'查看当地标价'):'国内门店用 CNY。境外按当地单价输入，汇率默认值仅供试算。')+'</p>'+
  '<div class="cash-form">'+input('baseCNY','国内整套到手价 · 元',p.price)+'<label>当地币种<select id="localMoney">'+Object.keys(exchange).map(c=>'<option '+(currency===c?'selected':'')+'>'+c+'</option>').join('')+'</select></label>'+

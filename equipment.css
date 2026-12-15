@@ -379,3 +379,61 @@ body[data-view=where] #result>p,.shop-head p,.money-box p,.class-tile span,.mone
  body[data-view=order] .after-links button.quick-phone{display:inline-flex;align-items:center;border-radius:8px;background:#e9f1e9;padding:6px 12px;font-weight:600}
 }
 button.quick-phone{display:none}
+/* Brand and country of manufacture */
+.orig-pair{display:flex!important;gap:2px 14px;flex-wrap:wrap;margin:5px 0;font-size:12px;line-height:1.55;color:#244d40;font-weight:550;white-space:normal}
+.orig-pair>span{display:inline!important}
+.orig-pair em,.orig-row em{font-size:12px;font-weight:400;font-style:normal;color:#61736a;margin-right:5px}
+.origin-proof{margin-top:14px;background:#f1f6f1;border:1px solid #dce8dd;border-radius:14px;padding:14px 16px}
+.origin-proof h3{font-size:17px;margin:0}
+.origin-proof>div{padding:8px 0 10px;font-size:14px;border-bottom:1px solid #dbe6de}
+.origin-proof small{display:block;color:#586e62;font-size:13px}
+.origin-proof strong{font-size:15px;margin-right:10px}
+.origin-proof a{color:#22674c;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin-right:5px}
+.origin-proof p,.desc .origin-proof p{font-size:13px;line-height:1.65;color:#465e53;margin:4px 0 0}
+.origin-proof>p:last-child{margin-top:9px}
+body[data-view=origins] .after-links,body[data-view=supplies] .originNav{display:none}
+.unit [data-origin-cat]{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px;margin:0 4px}
+.unit [data-origin-cat]:hover{color:#8a4c17}
+.orig-view>p{margin:6px 0;color:#526a5e;font-size:14px}
+.orig-totals,.orig-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 19px;font-size:14px;color:var(--green)}
+.orig-totals{margin:13px 0 16px}
+.orig-totals b{font-size:17px}
+.orig-tools{display:grid;grid-template-columns:1.38fr repeat(4,1fr);gap:12px;background:#e8f0e7;padding:15px 17px;border-radius:14px}
+.orig-tools label{color:#405e50;font-size:13px;min-width:0;font-weight:600}
+.orig-tools input,.orig-tools select{display:block;width:100%;min-width:0;height:41px;margin-top:4px;line-height:1.3;border-radius:9px;background-color:white;color:var(--ink);padding:8px 10px;border:1px solid #c9d9ce;font-size:15px;font-weight:400}
+.orig-tools input:focus-visible{outline:3px solid #e88445;outline-offset:2px}
+.orig-bar{justify-content:space-between;margin:10px 0}
+#originRows{border-radius:13px;overflow:hidden;background:white;border:1px solid var(--line)}
+.orig-row,.orig-heading{display:grid;grid-template-columns:1.45fr 1fr 1.12fr .56fr;gap:14px;padding:12px 18px;width:100%;font-size:14px;align-items:center;text-align:left;overflow-wrap:anywhere}
+.orig-row{border-radius:0;border-top:1px solid #e1e8e2}
+.orig-row:hover,.orig-row:focus-visible{background:#f1f7ef}
+.orig-row:focus-visible{outline-offset:-3px}
+.orig-heading{color:#fff;background:#214e3e;font-size:13px}
+.orig-row em{display:none}
+.orig-row small{display:block;color:#596f64;font-size:12px}
+.orig-row b{font-size:15px}
+.orig-row>span:last-child{color:#245f4b;font-size:13px;font-weight:600}
+.orig-view #originRows+p{margin:15px 0}
+@media(max-width:790px){
+ .orig-tools{grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+ .orig-tools label:first-child{grid-column:1/-1}
+ .orig-tools input,.orig-tools select{font-size:16px}
+ .orig-heading{display:none}
+ .orig-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:14px}
+ .orig-row>span:first-child{padding-bottom:5px}
+ .orig-row>span:nth-child(2),.orig-row>span:nth-child(3){grid-column:1/-1}
+ .orig-row>span:nth-child(2) small{display:inline;margin-left:8px}
+ .orig-row>span:last-child{grid-area:1/2;align-self:start;padding-top:3px}
+ .orig-row:first-child{border:0}
+ .orig-row em{display:inline-block;min-width:4.5em}
+ .orig-totals{font-size:13px;gap:3px 12px}
+ .orig-totals b{width:100%}
+ .orig-view .shop-head{gap:3px;justify-content:space-between}
+ .orig-view .shop-head h2{font-size:20px}
+ .orig-view .mode{padding:6px 9px}
+ .origin-proof{padding:13px}
+}
+@media(max-width:370px){
+ .gear-links #directory select{max-width:117px}
+ .orig-row>span:nth-child(2) small{display:block;margin-left:59px}
+}

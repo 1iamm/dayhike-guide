@@ -1,4 +1,90 @@
 'use strict';
+// Brand history and manufacturing are independent. Never infer a factory from a brand address.
+const brandEntry=p=>brandList[brandByID[p.id]];
+const makeEntry=p=>madeByID[p.id];
+const originText=p=>brandEntry(p)[1];
+const sourceLabel=p=>{
+ const m=makeEntry(p);
+ return m?.[1]==='同系列'?'同系列参考':m?.[1]||'未核实';
+};
+function madeText(p){
+ const m=makeEntry(p);
+ if(!m)return '未核实';
+ const [where,kind]=m;
+ if(kind==='同系列')return '未核实 · 同系列参考 '+where;
+ if(kind==='评测样本')return '样品 '+where;
+ if(kind==='有差异')return '标注不一 · '+where;
+ return where;
+}
+function originPair(p){
+ const names=originText(p),m=makeEntry(p),different=m?.[1]==='有差异';
+ return '<span class="orig-pair"><span><em>品牌起源</em>'+esc(names)+'</span><span><em>制造地</em>'+esc(!m?'未核实':different?'资料不一':m[1]==='同系列'?'本款未核实':madeText(p))+'</span></span>';
+}
+function originEvidence(p){
+ const [brand,place,source,note]=brandEntry(p),m=makeEntry(p);
+ const clue=m?.[1]==='同系列',mixed=m?.[1]==='有差异';
+ const sources=m?.[3].map((u,j)=>ext(u,u.includes('hktvmall.com')?'历史销售页':m[3].length===1?'制造地来源':'来源 '+(j+1))).join(' ')||'';
+ return '<section class="origin-proof"><h3>品牌与制造地</h3><div><small>品牌起源 · '+esc(brand)+'</small><strong>'+esc(place)+'</strong>'+(source?ext(source,place==='待核实'?'相关线索':'品牌资料'):'')+
+ (note?'<p>'+esc(note)+'</p>':'')+'</div><div><small>制造地'+(m?' · '+sourceLabel(p):'')+'</small><strong>'+esc(!m||clue?'本款未核实':mixed?'标注不一':m[0])+'</strong>'+sources+
+ (m?'<p>'+((clue||mixed)?esc(m[0])+' · ':'')+esc(m[2])+'</p>':'')+'</div><p>'+labelAdvice(p.cat)+' 同款不同批次可能来自不同工厂。</p></section>';
+}
+function labelAdvice(c){
+ if([0,3,4,5,6,12,15,16,17,19,20,21,22,25,26,27].includes(c))return '看内侧缝标、洗标或吊牌上的「产地」或 Made in。';
+ if(c===23)return '看鞋舌内标，并和鞋盒上的货号核对。';
+ if(c===7||c===18||c===24)return '看杯底、瓶底或外包装，杯盖和配件可能单独标注。';
+ if(c===13)return '对照包装的生产企业、实际产地与备案资料。';
+ if(c===1)return '查杖身标签和包装，不要用铝材或碳材产地推断成品。';
+ if(c===8||c===2||c===29)return '核对机身铭牌、型号和包装的产地栏。';
+ return '查产品标签或外包装，发货地和经销商地址不能确定制造地。';
+}
+const brandCountry=p=>originText(p).split(' · ')[0];
+const searchOrigin=p=>[...brandEntry(p).slice(0,2),madeText(p),sourceLabel(p)].join(' ');
+function originOptions(rows,first){
+ return '<option value="">'+first+'</option>'+rows.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+}
+const hasManufacturingLabel=p=>['品牌资料','销售页','多地生产'].includes(sourceLabel(p));
+const labeledPlaces=p=>hasManufacturingLabel(p)?makeEntry(p)[0].split(' / ').map(x=>x.split(' · ')[0]):[];
+const originControls=['originFind','originType','originCountry','originKind','originMade'];
+function originView(){
+ const places=uniq(products.flatMap(labeledPlaces)).sort((a,b)=>a.localeCompare(b,'zh-CN'));
+ const countries=uniq(products.map(brandCountry)).sort((a,b)=>a.localeCompare(b,'zh-CN'));
+ const sort=uniq(products.map(p=>p.cat)).sort((a,b)=>rank(a)-rank(b));
+ const total=products.filter(p=>originText(p)!=='待核实').length;
+ const known=products.filter(hasManufacturingLabel).length;
+ root.innerHTML='<section class="orig-view"><div class="shop-head"><h2>品牌起源与制造地</h2><button class="mode" data-go="guide">选购图鉴 →</button></div>'+
+ '<p>品牌起源按创立历史记录。按制造地筛选时，只列出有对应标注的型号，多地生产的款式以实物为准。</p>'+
+ '<div class="orig-totals"><b>'+products.length+' 款装备</b><span>'+total+' 款有品牌起源资料</span><span>'+known+' 款有对应制造地标注</span></div>'+
+ '<div class="orig-tools"><label>按关键词找<input id="originFind" type="search" placeholder="品牌、货号、地区"></label><label>装备品类<select id="originType">'+originOptions(sort.map(c=>names[c]),'全部品类')+'</select></label>'+
+ '<label>品牌起源地<select id="originCountry">'+originOptions(countries,'全部起源地')+'</select></label><label>制造地<select id="originMade">'+originOptions(places,'全部制造地')+'</select></label><label>制造资料<select id="originKind">'+originOptions(['有对应标注','品牌资料','销售页','多地生产','同系列参考','有差异','评测样本','未核实'],'全部状态')+'</select></label></div>'+
+ '<div class="orig-bar"><strong id="originTally" aria-live="polite"></strong><button id="originReset" class="mode">清除筛选</button></div>'+
+ '<div id="originRows"></div><p>资料整理于 2026 年 12 月 15 日。产地可能随版本、市场和批次变化，购买前请核对实物。</p></section>';
+ const reset=()=>{for(const id of originControls)$('#'+id).value='';filterOrigins()};
+ $('#originFind').oninput=filterOrigins;
+ for(const id of originControls.slice(1))$('#'+id).onchange=()=>{
+  const kind=$('#originKind'),region=$('#originMade');
+  if(region.value&&kind.value&&!['有对应标注','销售页','多地生产','品牌资料'].includes(kind.value)){
+   if(id==='originMade')kind.value='';else region.value='';
+  }
+  filterOrigins();
+ };
+ $('#originReset').onclick=reset;
+ if(location.hash!=='#origins-all'&&location.hash.startsWith('#origins-'))$('#originType').value=names[cat];
+ filterOrigins();
+}
+function originMatch(p,text,type,country,kind,place){
+ const scope=sourceLabel(p),norm=v=>v.normalize('NFKC').toLowerCase();
+ return (!place||labeledPlaces(p).includes(place))&&(!type||names[p.cat]===type)&&(!country||brandCountry(p)===country)&&
+ (!kind||(kind==='有对应标注'?hasManufacturingLabel(p):scope===kind))&&
+ norm(text).trim().split(/\s+/).every(t=>norm([p.name,p.spec,names[p.cat],searchOrigin(p)].join(' ')).includes(t));
+}
+function filterOrigins(){
+ const values=originControls.map(id=>$('#'+id).value);
+ const arr=products.filter(p=>originMatch(p,...values)).sort((a,b)=>rank(a.cat)-rank(b.cat)||a.price-b.price);
+ if(values[1])cat=names.indexOf(values[1]);
+ $('#originTally').textContent='找到 '+arr.length+' 款 · 点型号看依据';
+ $('#originRows').innerHTML=arr.length?'<div class="orig-heading"><b>品类 / 型号</b><b>品牌起源</b><b>制造地</b><b>资料类型</b></div>'+arr.map(p=>'<button data-detail="'+p.id+'" class="orig-row"><span><small>'+names[p.cat]+'</small><b>'+esc(p.name)+'</b><small>'+esc(p.spec)+'</small></span><span><em>品牌起源</em>'+esc(originText(p))+'<small>'+esc(brandEntry(p)[0])+'</small></span><span><em>制造地</em>'+esc(makeEntry(p)?.[1]==='同系列'?'本款未核实':madeText(p))+'</span><span>'+(makeEntry(p)?sourceLabel(p):'核对方法')+' ›</span></button>').join(''):'<div class="zero">没有匹配的商品，请减少筛选条件。</div>';
+}
+
 const $=s=>document.querySelector(s),root=$('#result'),modal=$('#modal');
 const money=v=>'¥'+Number(v.toFixed(2)).toLocaleString('zh-CN',{minimumFractionDigits:Math.abs(v-Math.round(v))<0.001?0:2,maximumFractionDigits:2});
 const drawings={
@@ -124,12 +210,12 @@ function rowFor(c){
  '<div class="order-copy"><button class="order-title" data-cat="'+c+'"><b>'+pad(rank(c))+'</b>'+names[c]+icon('right',15)+'</button><p>'+equipment[c][6]+'</p></div></div>'+
  '<div class="offer"><button data-detail="'+p.id+'"><small>'+(selected?'已选':strategy===0?'推荐':plans[strategy])+'</small>'+esc(p.name)+'</button><strong>'+money(p.price)+'</strong></div>'+
  '<div class="shop-mini">'+stars(p)+'<button data-sourcing="'+c+'">'+channelAdvice[c][0]+' · 比价 →</button></div>'+
- '<p class="why">'+(best(p)?valueAdvice(c):esc(p.pro)+'。'+esc(p.con)+'。')+'</p>'+
+ originPair(p)+'<p class="why">'+(best(p)?valueAdvice(c):esc(p.pro)+'。'+esc(p.con)+'。')+'</p>'+
  '<div class="card-actions">'+ownButton(c)+'<button class="allnine" data-cat="'+c+'">看 9 款 '+icon('right',14)+'</button>'+choose(p)+'</div></article>';
 }
 function orderTable(cats){
  return '<div class="scroll order-table"><table><thead><tr><th>顺序 / 品类</th><th>推荐或已选</th><th>预算</th><th>为什么买</th><th>操作</th></tr></thead><tbody>'+
- cats.map(c=>{const p=potential(c);return '<tr><td><button data-cat="'+c+'">'+pad(rank(c))+' '+names[c]+'</button></td><td><button data-detail="'+p.id+'">'+esc(p.name)+'</button></td><td>'+money(p.price)+'</td><td>'+equipment[c][6]+'</td><td>'+ownButton(c)+choose(p)+'</td></tr>'}).join('')+'</tbody></table></div>';
+ cats.map(c=>{const p=potential(c);return '<tr><td><button data-cat="'+c+'">'+pad(rank(c))+' '+names[c]+'</button></td><td><button data-detail="'+p.id+'">'+esc(p.name)+'</button>'+originPair(p)+'</td><td>'+money(p.price)+'</td><td>'+equipment[c][6]+'</td><td>'+ownButton(c)+choose(p)+'</td></tr>'}).join('')+'</tbody></table></div>';
 }
 function valueAdvice(c){
  const x=scenarios[scene][4][c];
@@ -167,14 +253,14 @@ function contrast(p){
 }
 function card(p){
  return '<article class="product">'+contrast(p)+'<button class="media" data-detail="'+p.id+'" aria-label="查看 '+esc(p.name)+' 的详情">'+pic(p)+'<span class="zoom">'+(p.pics.length?p.pics.length+' 图 ':'详情 ')+icon('expand',14)+'</span></button>'+
- '<div class="desc"><div class="tagline"><span>'+tier(p)+'</span><b>'+delta(p)+'</b></div><button class="title" data-detail="'+p.id+'">'+esc(p.name)+'</button><small>'+esc(p.spec)+'</small>'+stars(p)+'<div class="price">'+money(p.price)+' <em>'+p.basis+'</em></div>'+pros(p)+'<div class="line">'+choose(p)+buy(p)+'</div></div></article>';
+ '<div class="desc"><div class="tagline"><span>'+tier(p)+'</span><b>'+delta(p)+'</b></div><button class="title" data-detail="'+p.id+'">'+esc(p.name)+'</button><small>'+esc(p.spec)+'</small>'+stars(p)+originPair(p)+'<div class="price">'+money(p.price)+' <em>'+p.basis+'</em></div>'+pros(p)+'<div class="line">'+choose(p)+buy(p)+'</div></div></article>';
 }
-const table=(arr,title)=>'<section class="tbl"><h3>'+title+'<span>'+arr.length+' 款</span></h3><div class="scroll"><table><thead><tr><th>商品与规格</th><th>参考价格</th><th>主要优点</th><th>需要权衡</th><th>购买与选择</th></tr></thead><tbody>'+arr.map(p=>'<tr><td><button class="compact" data-detail="'+p.id+'">'+pic(p)+'<span>'+esc(p.name)+'<small>'+esc(p.spec)+'</small>'+stars(p)+'</span></button>'+contrast(p)+'</td><td><b>'+money(p.price)+'</b><small>'+delta(p)+'</small></td><td>'+esc(p.pro)+'</td><td>'+esc(p.con)+'</td><td>'+choose(p)+buy(p)+'</td></tr>').join('')+'</tbody></table></div></section>';
+const table=(arr,title)=>'<section class="tbl"><h3>'+title+'<span>'+arr.length+' 款</span></h3><div class="scroll"><table><thead><tr><th>商品与规格</th><th>参考价格</th><th>主要优点</th><th>需要权衡</th><th>购买与选择</th></tr></thead><tbody>'+arr.map(p=>'<tr><td><button class="compact" data-detail="'+p.id+'">'+pic(p)+'<span>'+esc(p.name)+'<small>'+esc(p.spec)+'</small>'+stars(p)+originPair(p)+'</span></button>'+contrast(p)+'</td><td><b>'+money(p.price)+'</b><small>'+delta(p)+'</small></td><td>'+esc(p.pro)+'</td><td>'+esc(p.con)+'</td><td>'+choose(p)+buy(p)+'</td></tr>').join('')+'</tbody></table></div></section>';
 function showCompare(){
  const rows=compareIds.map(i=>products[i]);
  if(!rows.length)return;
  originModal='compare';
- const specs=[['推荐星级',p=>score(p)+' / 5'],['价位',p=>tier(p)],['参考价',p=>money(p.price)],['与推荐比',delta],['规格',p=>p.spec],['优点',p=>p.pro],['取舍',p=>p.con]];
+ const specs=[['推荐星级',p=>score(p)+' / 5'],['价位',p=>tier(p)],['参考价',p=>money(p.price)],['与推荐比',delta],['规格',p=>p.spec],['品牌起源',originText],['制造地',madeText],['资料类型',sourceLabel],['优点',p=>p.pro],['取舍',p=>p.con]];
  dialog(names[cat]+'对比','<div class="cm-scroll"><table><thead><tr><th>已选 '+rows.length+'</th>'+rows.map(p=>'<th><button class="part" data-detail="'+p.id+'">'+pic(p)+esc(p.name)+'</button></th>').join('')+'</tr></thead><tbody>'+specs.map(([k,f])=>'<tr><th>'+k+'</th>'+rows.map(p=>'<td>'+esc(f(p))+'</td>').join('')+'</tr>').join('')+'<tr><th>选择</th>'+rows.map(p=>'<td>'+choose(p)+buy(p)+'</td>').join('')+'</tr></tbody></table></div><p class="upgrade-note">'+equipment[cat][8]+'</p>','cm-modal');
 }
 function drawCompare(){
@@ -190,8 +276,8 @@ function showCategory(){
  const advice=equipment[cat][8];
  const heading='<button class="mode mobile-back" data-go="order">'+icon('left',14)+' 30 类购买顺序</button><div class="headline"><h2>'+names[cat]+'</h2><div class="switch"><button class="mode" data-go="lessons">使用教程</button><button data-go="'+(cmp?'guide':'compare')+'" class="mode">'+icon(cmp?'bag':'table',16)+(cmp?'看商品图':'看对比表')+'</button></div></div>'+
  '<div class="category-caption"><button data-go="order">第 '+rank(cat)+' 位　'+stages[stageOf(cat)]+' · '+scenarios[scene][1]+'</button>'+ownButton(cat)+'</div>'+
- '<div class="focus-card"><button class="focus-photo" data-detail="'+rec.id+'">'+pic(rec,0,false)+'</button><div><small>性价比推荐　/　'+extra+'</small><button class="focus-link" data-detail="'+rec.id+'">'+esc(rec.name)+'　'+money(rec.price)+'</button>'+stars(rec)+'<p>'+valueAdvice(cat)+'</p><p><b>何时升级</b>　'+advice+'</p></div><div class="focus-actions">'+choose(rec)+buy(rec)+'</div></div>'+
- '<div class="unit">'+equipment[cat][6]+' '+unit+'</div>';
+ '<div class="focus-card"><button class="focus-photo" data-detail="'+rec.id+'">'+pic(rec,0,false)+'</button><div><small>性价比推荐　/　'+extra+'</small><button class="focus-link" data-detail="'+rec.id+'">'+esc(rec.name)+'　'+money(rec.price)+'</button>'+stars(rec)+originPair(rec)+'<p>'+valueAdvice(cat)+'</p><p><b>何时升级</b>　'+advice+'</p></div><div class="focus-actions">'+choose(rec)+buy(rec)+'</div></div>'+
+ '<div class="unit">'+equipment[cat][6]+' '+unit+' <button data-origin-cat="'+cat+'">查本类 9 款的品牌与产地 →</button></div>';
  const controls=whereNote(cat)+'<div class="catalog-controls"><div class="tabs">'+['全部 9 款',...levels].map((x,i)=>'<button data-tier="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'" class="'+(filter===i-1?'active':'')+'">'+x+'</button>').join('')+'</div>'+
  '<select id="sortProducts" aria-label="排序">'+[['','按档位'],['asc','低价优先'],['desc','高价优先'],['value','推荐优先'],['stars','星级优先']].map(([id,t])=>'<option value="'+id+'" '+(sortKey===id?'selected':'')+'>'+t+'</option>').join('')+'</select></div>';
  const renderGroup=(arr,n)=>{
@@ -210,7 +296,7 @@ function showCategory(){
 }
 function draw(){
  const isLibrary=['notes','films'].includes(mode);
- const single=['field','where','order','prepare','sources','supplies','notes','films'].includes(mode);
+ const single=['origins','field','where','order','prepare','sources','supplies','notes','films'].includes(mode);
  $('#workspace').classList.toggle('single',single);
  document.body.dataset.view=mode;
  document.querySelectorAll('nav button').forEach(el=>el.classList.toggle('on',el.dataset.go===(isLibrary?'notes':mode)));
@@ -218,6 +304,7 @@ function draw(){
  $('#goCat').value='';
  $('#phoneMenu').hidden=single;
  drawCompare();
+ if(mode==='origins')return originView();
  if(mode==='field')return fieldGuide();
  if(mode==='where')return shopGuide();
  if(mode==='order')return order();
@@ -255,12 +342,12 @@ function detail(i,n=0){
  slide=n;
  const back=originModal?'<button class="back-dialog" data-back>'+icon('left',16)+'返回'+({search:'搜索',basket:'清单',compare:'对比'})[originModal]+'</button>':'';
  dialog(esc(p.name),back+'<div class="photo" data-id="'+i+'">'+pic(p,n,false)+(len>1?'<button data-photo="'+i+'-'+((n+len-1)%len)+'" aria-label="上一张">'+icon('left')+'</button><button data-photo="'+i+'-'+((n+1)%len)+'" aria-label="下一张">'+icon('right')+'</button><small>'+(n+1)+' / '+len+'</small>':'')+'</div>'+
- '<div class="desc"><small>'+one(p)+'　'+tier(p)+'　'+esc(p.spec)+'</small>'+stars(p)+'<div class="price">'+money(p.price)+' <em>'+p.basis+'　'+delta(p)+'</em></div>'+pros(p)+detailSpecs(p)+'<div class="line">'+choose(p)+ownButton(p.cat)+buy(p)+'</div>'+
+ '<div class="desc"><small>'+one(p)+'　'+tier(p)+'　'+esc(p.spec)+'</small>'+stars(p)+'<div class="price">'+money(p.price)+' <em>'+p.basis+'　'+delta(p)+'</em></div>'+pros(p)+originEvidence(p)+detailSpecs(p)+'<div class="line">'+choose(p)+ownButton(p.cat)+buy(p)+'</div>'+
  '<div class="footnote">'+(p.src?ext(p.src,'参考资料'):'')+(!includesSearch(p)?ext(p.url,'商品页'):'')+'<p>'+(len?'部分图片为同系列或其他配色。':'展示品类示意图，点参考资料看实物。')+'请核对规格、数量与到手价。</p></div>'+
  '<button class="next" data-open-cat="'+p.cat+'">看'+one(p)+'全部 9 款和升级建议 →</button></div>'+tutorial(p.cat,p.id),'details');
 }
 function resultList(list,basketView=false){
- return list.map(p=>'<div class="item"><button class="compact" data-detail="'+p.id+'">'+pic(p)+'<span>'+esc(p.name)+'<small>'+one(p)+'　'+esc(p.spec)+'</small>'+stars(p)+'</span></button>'+ext(p.url,money(p.price),'buy')+(basketView?'<button class="remove" data-remove="'+p.id+'" aria-label="移出'+esc(p.name)+'">'+icon('close')+'</button>':choose(p))+'</div>').join('');
+ return list.map(p=>'<div class="item"><button class="compact" data-detail="'+p.id+'">'+pic(p)+'<span>'+esc(p.name)+'<small>'+one(p)+'　'+esc(p.spec)+'</small>'+stars(p)+(basketView?originPair(p):'')+'</span></button>'+ext(p.url,money(p.price),'buy')+(basketView?'<button class="remove" data-remove="'+p.id+'" aria-label="移出'+esc(p.name)+'">'+icon('close')+'</button>':choose(p))+'</div>').join('');
 }
 function finder(){
  originModal='search';
@@ -270,7 +357,7 @@ function finder(){
   query=inp.value;
   const norm=v=>v.normalize('NFKC').toLowerCase().replaceAll(' ','');
   const v=norm(query.trim());
-  const a=v?products.filter(p=>norm(p.name+p.spec+one(p)+tier(p)+equipment[p.cat][9]).includes(v)):scenarios[scene][3].flat().map(c=>recommended(c));
+  const a=v?products.filter(p=>norm(p.name+p.spec+one(p)+tier(p)+equipment[p.cat][9]+searchOrigin(p)).includes(v)):scenarios[scene][3].flat().map(c=>recommended(c));
   const prep=v?prepGroups.map(([,r],i)=>[r.filter(x=>norm(x.join(' ')).includes(v)),i]).filter(([r])=>r.length):[];
   $('#matches').innerHTML='<p>'+(v?'找到 '+a.length+' 款商品':'按购买顺序看各类推荐')+'</p>'+prep.map(([r,i])=>'<button class="mode" data-supplygo="'+i+'">小件与补给 · '+r.map(x=>x[0]).join('、')+' →</button>').join('')+resultList(a);
  };
@@ -287,7 +374,7 @@ function basket(){
  (cart.length?'<div class="line"><button class="mode" id="clear">清空待购</button><button id="download" class="green">导出清单 CSV</button></div>':'<p>先选品类或补齐第一批。清单只保存在本机。</p>'));
 }
 function csv(){
- const lines=[['顺序','购买阶段','品类','商品','规格','参考价（元）','定价说明','购买入口','地址'],...cart.map(i=>products[i]).sort((a,b)=>rank(a.cat)-rank(b.cat)).map(p=>[rank(p.cat),stages[stageOf(p.cat)],one(p),p.name,p.spec,p.price,p.basis,includesSearch(p)?'按型号搜索':'商品直达',p.url]),['合计','','','','',sum(cart)]];
+ const lines=[['顺序','购买阶段','品类','商品','规格','参考价（元）','定价说明','购买入口','地址','品牌','品牌起源地','制造地','制造地资料类型','说明','品牌来源','制造来源一','制造来源二'],...cart.map(i=>products[i]).sort((a,b)=>rank(a.cat)-rank(b.cat)).map(p=>[rank(p.cat),stages[stageOf(p.cat)],one(p),p.name,p.spec,p.price,p.basis,includesSearch(p)?'按型号搜索':'商品直达',p.url,brandEntry(p)[0],originText(p),madeText(p),sourceLabel(p),makeEntry(p)?.[2]||labelAdvice(p.cat),brandEntry(p)[2],makeEntry(p)?.[3][0]||'',makeEntry(p)?.[3][1]||'']),['合计','','','','',sum(cart)]];
  const blob=new Blob(['\uFEFF'+lines.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.download='我的徒步装备.csv';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
@@ -297,9 +384,9 @@ function openCategory(n){
  if(!['guide','lessons','compare'].includes(mode))mode='guide';
  move();
 }
-function move(push=true){
+function move(push=true,originFilter='all'){
  if(modal.open)modal.close();
- if(push)history.pushState(null,'','#'+mode+'-'+(mode==='field'?chapters[chapter]?.[0]||'all':ids[cat]));
+ if(push)history.pushState(null,'','#'+mode+'-'+(mode==='origins'?originFilter:mode==='field'?chapters[chapter]?.[0]||'all':ids[cat]));
  draw();
  $(mode==='order'?'#directory':'#workspace').scrollIntoView({block:'start'});
  if(innerWidth>850){
@@ -309,7 +396,7 @@ function move(push=true){
 }
 function fromHash(){
  const route=location.hash.slice(1).split('-');
- mode=['where','field','guide','compare','sources','prepare','lessons','notes','films','order','supplies'].includes(route[0])?route[0]:'order';
+ mode=['origins','where','field','guide','compare','sources','prepare','lessons','notes','films','order','supplies'].includes(route[0])?route[0]:'order';
  cat=route[1]==='extras'&&Number(route[2])>=8&&Number(route[2])<=19?Number(route[2]):Math.max(0,ids.indexOf(route[1]));
  if(mode==='field')chapter=chapters.findIndex(c=>c[0]===route[1]);
  if(route[1]==='extras'&&route.length===2&&mode==='guide')mode='order';
@@ -325,6 +412,7 @@ document.addEventListener('click',e=>{
  else if(d.club!=null){mode='field';chapter=+d.club;move()}
  else if(d.sourcing!=null){marketChoice=null;cat=+d.sourcing;compareIds=[];mode='where';move()}
  else if(d.lesson!=null){mode='lessons';openCategory(+d.lesson)}
+ else if(d.originCat!=null){mode='origins';cat=+d.originCat;move(true,ids[cat])}
  else if(d.go){marketChoice=null;mode=d.go;if(mode==='field')chapter=-1;if(mode==='order')phase=-1;move()}
  else if(d.cat!=null)openCategory(+d.cat);
  else if(d.openCat!=null){mode='guide';openCategory(+d.openCat)}

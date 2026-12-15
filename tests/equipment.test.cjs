@@ -10,7 +10,7 @@ function loadGuide() {
   const elements = new Map();
   const get = key => {
     if (!elements.has(key)) elements.set(key, {
-      innerHTML: '', dataset: {}, open: false,
+      innerHTML: '', value: '', dataset: {}, open: false,
       classList: {add(){}, remove(){}, toggle(){}},
       addEventListener(){}, querySelectorAll:()=>[], scrollIntoView(){}
     });
@@ -44,6 +44,37 @@ run(`
     assert.ok(p.pics.every(url=>url.startsWith('https://')),p.name);
     assert.doesNotMatch(tutorial(p.cat,i),/undefined|NaN/,p.name);
   }
+  assert.equal(brandByID.length,products.length);
+  assert.equal(new Set(brandByID).size,brandList.length);
+  for(const p of products){
+    const [brand,place,source]=brandEntry(p);
+    assert.ok(brand&&place&& (place==='待核实'||source.startsWith('https://')),p.name);
+    const m=makeEntry(p);
+    if(m)assert.ok(m[0]&&m[2]&&m[3].length&&m[3].every(u=>u.startsWith('https://')),p.name);
+    assert.doesNotMatch(originEvidence(p)+originPair(p),/undefined|NaN/,p.name);
+    assert.equal(labeledPlaces(p).length>0,hasManufacturingLabel(p));
+  }
+  assert.equal(products.filter(p=>originText(p)!=='待核实').length,256);
+  assert.equal(products.filter(hasManufacturingLabel).length,71);
+  assert.ok(originMatch(products[69],'thermos 502','保温杯','德国','有对应标注','马来西亚'));
+  assert.equal(originText(products[65]),originText(products[69]));
+  assert.equal(madeText(products[65]),'未核实');
+  assert.equal(originText(products[92]),'待核实');
+  assert.match(originPair(products[3]),/本款未核实/);
+  assert.match(madeText(products[16]),/标注不一/);
+  assert.equal(labeledPlaces(products[46]).length,4);
+  assert.ok(!originMatch(products[3],'','','','','中国'));
+  assert.ok(!originMatch(products[16],'','','','','中国'));
+  location.hash='#origins-packs';
+  fromHash();
+  assert.equal(($('#originRows').innerHTML.match(/class="orig-row"/g)||[]).length,9);
+  $('#originReset').onclick();
+  assert.equal($('#originRows').innerHTML.match(/class="orig-row"/g).length,270);
+  $('#originFind').value='FFX-502';
+  $('#originFind').oninput();
+  assert.match($('#originRows').innerHTML,/马来西亚/);
+  $('#originReset').onclick();
+  location.hash='';
   for (const [c,items] of byCat.entries()) {
     assert.equal(items.length,9);
     assert.deepEqual(levels.map((_,j)=>items.filter(p=>p.level===j).length),[3,3,3]);
@@ -51,10 +82,11 @@ run(`
       cat=c;
       draw();
       assert.ok(root.innerHTML.includes(names[c]),mode+' '+names[c]);
+      if(mode!=='lessons')assert.ok(root.innerHTML.includes('data-origin-cat="'+c+'"'));
       assert.doesNotMatch(root.innerHTML,/undefined|NaN/,mode+' '+names[c]);
     }
   }
-  for (mode of ['order','supplies','notes','prepare','sources']) {
+  for (mode of ['order','supplies','notes','prepare','sources','origins','where']) {
     draw();
     assert.doesNotMatch(root.innerHTML,/undefined|NaN/,mode);
   }

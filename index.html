@@ -8,9 +8,9 @@
 <meta name="description" content="上海出发 1–3 天周末徒步、268 条国内外长假徒步路线和轻装一日徒步选购指南。按重要性挑选 30 类、270 款装备，比较价格、优缺点，保存个人装备清单。">
 <title>一日山行 ｜ 上海徒步路线与装备指南</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <link rel="stylesheet" href="reading.css">
-<link rel="stylesheet" href="equipment.css?v=10">
+<link rel="stylesheet" href="equipment.css?v=11">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -29,23 +29,24 @@
 </section>
 <div class="gear-links">
 <section class="route-jump" aria-label="按假期快速选路线"><strong>上海出发</strong><a href="holidays.html#days=1">1 天往返</a><a href="holidays.html#days=2">2 天 1 晚</a><a href="holidays.html#days=3">3 天 2 晚</a><a href="holidays.html#days=long">国内外长假</a><a href="holidays.html">全部行程 →</a></section>
-<div id="directory"><label><select id="goCat" aria-label="按装备品类跳转"></select></label><button data-go="supplies">小件与补给</button><button data-go="prepare">出发检查</button></div>
+<div id="directory"><label><select id="goCat" aria-label="按装备品类跳转"></select></label><button data-go="origins">品牌产地</button><button data-go="supplies">小件补给</button><button data-go="prepare">行前检查</button></div>
 </div>
-<div class="after-links"><button class="quick-phone" data-go="where">国内与旅途比价</button><button class="quick-phone" data-go="field">徒步课堂</button><button class="quick-phone" data-go="notes">视频笔记</button><button data-go="notes">视频与笔记 ↗</button><button data-go="prepare">行前检查 →</button><button data-go="supplies">小件与补给 →</button></div>
+<div class="after-links"><button data-go="origins" class="originNav">品牌与产地</button><button class="quick-phone" data-go="where">国内与旅途比价</button><button class="quick-phone" data-go="field">徒步课堂</button><button class="quick-phone" data-go="notes">视频笔记</button><button data-go="notes">视频与笔记 ↗</button><button data-go="prepare">行前检查 →</button><button data-go="supplies">小件与补给 →</button></div>
 <div id="workspace">
 <div id="phoneMenu" hidden><button class="mode" data-go="order">‹ 购买顺序</button><select id="phoneCat" aria-label="切换装备品类"></select></div>
 <aside id="side" aria-label="按重要性分类"></aside>
 <div id="result"></div>
 </div>
-<section id="tail"><div><h2>把清单带到店里</h2><p>Excel 内含 30 类型号对比、可调整的采购预算和行前检查表。网站的个人选择可在「我的清单」单独导出。</p></div><a href="dayhike.xlsx?v=10" download="一日徒步采购与行前清单.xlsx" class="green">下载 Excel</a></section>
+<section id="tail"><div><h2>把清单带到店里</h2><p>Excel 内含型号对比、品牌与产地、采购预算、旅途比价和行前检查表。网站的个人选择可在「我的清单」单独导出。</p></div><a href="dayhike.xlsx?v=11" download="一日徒步采购与行前清单.xlsx" class="green">下载 Excel</a></section>
 <footer><p>价格整理于 2026 年 12 月 14–15 日。人民币参考价含预算估算，双杖按两根、徒步袜按两双。图片中的活动、规格和标价可能变化，请以下单页所选款式及数量为准。</p><p>商品图由商家页面提供，版权归各自权利人。部分图片为同系列配色示例。本站不销售商品，选购与勾选记录仅保存在本机浏览器。</p><button data-go="sources">查看资料与选购说明 ↗</button></footer>
 </main>
 <section id="compareTray" aria-label="待对比型号" hidden></section>
 <dialog id="modal"></dialog><div id="toast" role="status" aria-live="polite"></div>
-<script src="catalog.js?v=10"></script>
-<script src="gear-info.js?v=10"></script>
+<script src="catalog.js?v=11"></script>
+<script src="gear-info.js?v=11"></script>
 <script src="reading.js"></script>
-<script src="learn.js?v=10"></script>
-<script src="travel-kit.js?v=10"></script>
-<script src="guide.js?v=10"></script>
+<script src="learn.js?v=11"></script>
+<script src="travel-kit.js?v=11"></script>
+<script src="origins.js?v=11"></script>
+<script src="guide.js?v=11"></script>
 </body></html>
