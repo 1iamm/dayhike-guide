@@ -437,3 +437,14 @@ body[data-view=origins] .after-links,body[data-view=supplies] .originNav{display
  .gear-links #directory select{max-width:117px}
  .orig-row>span:nth-child(2) small{display:block;margin-left:59px}
 }
+
+.pick-facets{padding:13px 15px;border:1px solid #dae3d8;background:white;border-radius:14px;margin:8px 0 14px}
+.gear-row,.pack-bands{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+.pick-facets button,.pick-facets b,.pick-facets p{font-size:13px;color:#35614b}
+.pack-bands button{padding:7px 12px;background:#edf3ed;border-radius:8px}
+.pack-bands button[aria-pressed=true]{color:#fff;background:var(--green)}
+.pick-facets p{margin:10px 0 12px}
+.gear-row select{max-width:54%;font-size:14px}
+.gear-row button{margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+body[data-view=guide] .catalog-controls,body[data-view=compare] .catalog-controls{flex-wrap:wrap}
+@media(max-width:760px){.pack-bands{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pack-bands button{padding:8px 2px}.pick-facets{padding:10px}.gear-row select{max-width:46%}.gear-row{gap:5px}.catalog-controls .tabs button{font-size:12px;padding-inline:7px}}

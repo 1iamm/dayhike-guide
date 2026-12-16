@@ -94,7 +94,8 @@ function ratingParts(p){
  const c=p.cat, pick=best(p),items=byCat[c];
  // The score measures buying priority, not technical performance.
  const fit=pick?2.5:recommended(c,1).id===p.id?2.1:recommended(c,2).id===p.id?2.0:1.8;
- const cost=1.5-.1*items.findIndex(t=>t.price===p.price),access=includesSearch(p)?.6:1;
+ const peers=c===0?items.filter(t=>packBand(t)===packBand(p)):items;
+ const cost=1.5-Math.round(8*peers.findIndex(t=>t.price===p.price)/Math.max(1,peers.length-1))/10,access=includesSearch(p)?.6:1;
  return [fit,cost,access];
 }
 const score=p=>Number(ratingParts(p).reduce((a,b)=>a+b,0).toFixed(1));
@@ -106,9 +107,11 @@ function detailSpecs(p){
  const [when,where,key,trial]=channelAdvice[p.cat],more=measureNotes[p.id];
  const [fit,cost,access]=ratingParts(p).map(v=>v.toFixed(1));
  return '<section class="specs"><h3>关键参数与试用</h3><small>'+key+'</small><b>'+esc(p.spec)+'</b>'+
+ (p.ref?'<p>'+esc(p.ref)+'。店铺可能默认选中其他款式，按名称、货号和数量核对。</p>':'')+
+ (p.usage?'<p>选购提示按产品类型和使用场景整理。预算估算用于比价，实际规格和售价以所选版本为准。</p>':'')+
  (more?'<p>'+more[0]+' '+ext(fieldSources[more[1]],'规格来源')+'</p>':'')+
  '<p>'+trial+'</p><p><strong>'+when+'</strong>　'+where+'</p><button class="mode" data-where-product="'+p.id+'">查两地价格与到手成本 →</button>'+
- '<details><summary>选购星级 '+score(p).toFixed(1)+' / 5 · 如何计算</summary>当前场景匹配 '+fit+' / 2.5，同类价格 '+cost+' / 1.5，购买便利 '+access+' / 1。场景匹配按当季推荐、省钱或升级备选与其他候选分级。价格从本类低价起每后移一位减 0.1 分。直达商品页比仅有搜索入口多 0.4 分。编辑建议，未经逐款实测。</details></section>';
+ '<details><summary>选购星级 '+score(p).toFixed(1)+' / 5 · 如何计算</summary>当前场景匹配 '+fit+' / 2.5，同类价格 '+cost+' / 1.5，购买便利 '+access+' / 1。场景匹配按当季推荐、省钱或升级备选与其他候选分级。按同品类价格排名等比例计 0.7–1.5 分，背包只在相同容量区间内比较。直达商品页比仅有搜索入口多 0.4 分。编辑建议，未经逐款实测。</details></section>';
 }
 function whereNote(c){
  const [when,why,key]=channelAdvice[c];

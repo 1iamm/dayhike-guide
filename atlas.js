@@ -1,6 +1,10 @@
 'use strict';
 const routes=[...localRoutes,...worldwide];
 const indexed=new Map(routes.map(s=>[s.key,s]));
+for(const [key,tours] of tripMap){
+ const route=indexed.get(key);
+ if(route)route.searchText+=' 有报团资料 跟团 '+tours.flatMap(t=>[...allOrgs(t),t.name]).join(' ').normalize('NFKC').toLowerCase();
+}
 const paths={
   mark:'M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z',
   search:'M17 17l4 4M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0',
@@ -175,6 +179,7 @@ function card(s){
  return '<article class="route" data-key="'+s.key+'"><div class="frame">'+photoNav(s)+fav(s)+'</div>'+
  '<div class="body"><div class="eyebrow"><span class="grade d'+s.diff+'">L'+s.diff+' '+difficulty[s.diff]+'</span><span>'+facts(s)+'</span>'+marker(s)+'</div>'+
  '<h3><button data-open="'+s.key+'">'+esc(s.title)+'</button></h3><div class="stats">'+stats+'</div>'+travel+
+ (tripMap.has(s.key)?'<a class="tour-badge" href="groups.html#route='+s.key+'">报团参照 · '+tripMap.get(s.key).length+' 个行程 ↗</a>':'')+
  '<p class="view">'+esc(s.view)+'</p>'+(s.near?'':scores(s))+
  '<div class="stroll"><div><b>顺游</b> '+esc(s.nearby[0])+'</div><div>'+icon('food',14)+esc(s.eat.split(/[·、]/)[0])+'</div></div>'+
  '<div class="card-foot">'+check(s)+'<button class="go" data-open="'+s.key+'">行程与吃逛 '+icon('arrow',17)+'</button></div></div></article>';
@@ -213,6 +218,7 @@ function cover(){
  $('location').dataset.open=s.key;
 }
 const shortcuts=[
+ ['tours','有报团资料','query','有报团资料'],
  ['fresh','本次新增','query','本次新增'],['near','周末 1–3 天','days','near'],['sh','上海市内','place','上海'],['hill','登高古道','kind','mountain'],['within','当天 ≤ 8 小时','hours','480'],
  ['both','两天都走','kind','both'],['one','只走一天主线','kind','single'],['ride','单程 ≤ 2h','ride','120'],
  ['winter','12 月优先','winter',true],['china','国内','region','国内'],['abroad','国外','region','国外'],
@@ -226,6 +232,7 @@ function quickFilters(){
  };
  const keys=(sets[state.days]||sets.long).split(' ');
  if(routes.some(s=>s.fresh&&belongs(s)))keys.unshift('fresh');
+ if(routes.some(s=>tripMap.has(s.key)&&belongs(s)))keys.unshift('tours');
  $('quick').innerHTML=keys.map(k=>{
   const [,label,field,value]=shortcuts.find(a=>a[0]===k);
   const on=state[field]===value;

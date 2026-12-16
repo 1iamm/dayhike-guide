@@ -42,6 +42,19 @@ for (const page of ['holidays.html','trails.html']) {
   assert.equal(run("indexed.get('w78').days"),1);
   assert.equal(run("indexed.get('w78').budget.some(([key])=>key==='住宿')"),false);
   assert.equal(run("indexed.get('w78').diff"),2);
+  assert.equal(run("routes.filter(s=>matchesRoute(s,{...empty(),query:'有报团资料'})).length"),65);
+  assert.equal(run("groupTrips.length"),75);
+  assert.equal(run("groupTrips.filter(t=>matchesGroup(t,{tab:'周末'},'2028-01-01')&&t.date).length"),0);
+  assert.equal(run("groupTrips.filter(t=>matchesGroup(t,{tab:'免费'},'2028-01-01')&&t.date).length"),0);
+  assert.equal(run("new Set(groupTrips.flatMap(t=>[t.url,...t.options.map(x=>x[3])])).size"),145);
+  assert.equal(run("new Set(groupTrips.map(t=>t.url)).size"),75);
+  assert.equal(run("groupTrips.reduce((n,t)=>n+t.options.length,0)"),70);
+  assert.equal(run("new Set(groupTrips.flatMap(allOrgs)).size"),17);
+  assert.equal(run("groupTrips.filter(t=>matchesGroup(t,{tab:'近期待查'},'2026-12-16')).length"),18);
+  assert.equal(run("groupTrips.filter(t=>matchesGroup(t,{tab:'近期待查'},'2028-01-01')).length"),0);
+  assert.equal(run("groupTrips.filter(t=>matchesGroup(t,{route:'h61'},'2026-12-16')).length"),5);
+  assert.equal(run("groupTrips.every(t=>t.refs.every(([key])=>indexed.has(key))&&t.url.startsWith('https://')&&t.options.every(x=>x[3].startsWith('https://')))"),true);
+  assert.ok(run("groupTrips.filter(t=>matchesGroup(t,{text:'世纪',who:'闵北户外'},'2026-12-16')).length")>=5);
   for(const s of run('routes')){
     scope.entry=s;
     const html=run('card(entry)+routeBody(entry,0)+tableView([entry])');

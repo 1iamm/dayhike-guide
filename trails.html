@@ -10,12 +10,13 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="atlas.css?v=9">
 <link rel="stylesheet" href="trails.css?v=9">
+<link rel="stylesheet" href="groups.css?v=1">
 </head>
 <body>
 <header class="mast"><div class="wrap mast-content">
 <a href="./" class="logo"><img src="mark.svg" width="40" height="38" alt="">一日山行</a>
 <nav aria-label="主导航">
-<a aria-current="page" href="holidays.html">徒步路线</a><a href="./#guide-packs">装备选购</a><a href="./#compare-packs">型号对比</a><a href="./#field-packs">徒步课堂</a><a href="./#where-packs">哪里买</a><a href="./#lessons-packs">使用教程</a><a href="./#notes-packs">视频笔记</a><a href="./#prepare-packs">出发检查</a>
+<a aria-current="page" href="holidays.html">徒步路线</a><a href="groups.html">徒步报团</a><a href="./#guide-packs">装备选购</a><a href="./#compare-packs">型号对比</a><a href="./#field-packs">徒步课堂</a><a href="./#where-packs">哪里买</a><a href="./#lessons-packs">使用教程</a><a href="./#notes-packs">视频笔记</a><a href="./#prepare-packs">出发检查</a>
 </nav>
 <div class="actions"><button id="compare" aria-label="查看路线对比">对比</button><button id="saved" aria-pressed="false">收藏</button></div>
 </div></header>
@@ -33,7 +34,7 @@
 </div>
 <section id="panel" aria-label="筛选行程">
  <div class="basic">
-  <label class="lookup"><span id="lens"></span><input type="search" id="query" autocomplete="off" aria-label="搜索路线、地区、吃逛" placeholder="搜路线、地名、景点或美食"></label>
+  <label class="lookup"><span id="lens"></span><input type="search" id="query" autocomplete="off" aria-label="搜索路线、地区、吃逛" placeholder="搜路线、地名、美食或徒步团"></label>
   <select id="region" aria-label="地区"></select>
   <select id="place" aria-label="省份或国家"></select>
   <select id="difficulty" aria-label="难度"></select>
@@ -89,8 +90,10 @@
 <script src="packing.js?v=9"></script>
 <script src="trails.js?v=9"></script>
 <script src="holidays.js?v=9"></script>
-<script src="route-detail.js?v=10"></script>
+<script src="group-data.js?v=1"></script>
+<script src="group-ui.js?v=1"></script>
+<script src="route-detail.js?v=11"></script>
 <script src="albums.js?v=9"></script>
 <script src="gallery.js?v=9"></script>
-<script src="atlas.js?v=9"></script>
+<script src="atlas.js?v=11"></script>
 </body></html>

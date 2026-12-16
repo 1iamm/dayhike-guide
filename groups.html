@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#143d34">
+<title>徒步报团指南 · 从上海出发 ｜ 一日山行</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="atlas.css?v=10">
+<link rel="stylesheet" href="groups.css?v=1">
+</head>
+<body class="tour-page">
+<header class="mast"><div class="wrap mast-content">
+<a href="./" class="logo"><img src="mark.svg" width="40" height="38" alt="">一日山行</a>
+<nav aria-label="主导航"><a href="holidays.html">路线图鉴</a><a aria-current="page" href="groups.html">徒步报团</a><a href="./#guide-packs">装备选购</a><a href="./#field-packs">徒步课堂</a><a href="./#prepare-packs">出发检查</a></nav>
+<div class="actions"><button id="pins">已选对比 0</button></div>
+</div></header>
+<main class="wrap">
+<section class="group-banner">
+ <div class="kicker">上海出发　/　GUIDED HIKES</div><h1>周末跟谁走？</h1>
+ <p>75 个行程 · 17 家组织、平台和当地向导 · 65 条图鉴路线</p>
+ <a href="holidays.html#query=有报团资料">在路线图鉴里看 ↗</a>
+</section>
+<section class="start-here" aria-label="初次跟团推荐">
+ <button data-focus="b1050720"><small>第一次上山　/　无锡</small><strong>荡口古镇＋彩虹古道</strong><span>6 km · 爬升 300 m · 按 ¥99 留预算</span></button>
+ <button data-focus="b1050608"><small>徒步后吃逛　/　湖州</small><strong>陆羽古道＋南浔</strong><span>10 km · 爬升 500 m · ¥99 另备餐费</span></button>
+ <button data-focus="y19993"><small>两天一晚　/　浙皖</small><strong>反走徽杭古道</strong><span>不用背帐篷 · 周末住店吃饭约 ¥650</span></button>
+</section>
+<details class="trip-advice"><summary>报名之前，先分清俱乐部、旅行社和平台</summary>
+ <div class="who-guide">
+  <p><b>上海短线</b>青崖社、闵北户外按上车点找班次。同日同线路已合并，站点可能拼车或调整。免费城市走也需报名，别直接到现场。</p>
+  <p><b>周末跨城</b>游侠客先看是否包往返车、是否走穿越线。浦东户外看非会员价。天涯户外注意同一页常有多地出发的报价。</p>
+  <p><b>国内多日</b>稻草人按逐日里程和住宿比版本。客路是预订平台，下单前确认实际接待方、服务语言和取消政策。</p>
+  <p><b>海外步道</b>先确认入山名额、接驳、山屋、行李和语言。相同目的地可能走不同路段，留够上海往返和天气缓冲。</p>
+ </div>
+ <p>查实际签约方和旅游业务资质，确认最低成团人数、收尾领队、下撤方案、退改时间和保险承保活动。赠险先看除外责任。非冰雪装备遇结冰改期。</p>
+ <div class="links"><a href="https://mr.mct.gov.cn/" target="_blank" rel="noopener">全国旅游监管服务平台 ↗</a><a href="https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/jiaodianxinwen/202607/t20260714_966526.html" target="_blank" rel="noopener">文旅部参团提醒 ↗</a><a href="https://www.12306.cn/" target="_blank" rel="noopener">铁路时刻 ↗</a><a href="https://cs.mfa.gov.cn/aqtx/" target="_blank" rel="noopener">出境安全提醒 ↗</a></div>
+</details>
+<section class="trip-controls" id="browse" aria-label="查找跟团行程">
+ <div class="trip-menu" id="buttons"></div>
+ <div class="trip-form">
+ <input type="search" id="text" placeholder="搜雨崩、古道、上车点或机构" aria-label="搜索行程">
+ <select id="who" aria-label="按组织和平台"></select>
+ <select id="span" aria-label="按上海往返天数"><option value="">上海往返天数</option><option value="1">当天往返</option><option value="2">2–3 天</option><option value="4">4–6 天</option><option value="7">7–10 天</option><option value="11">11 天以上</option></select>
+ <select id="effort" aria-label="按徒步难度"><option value="">全部难度</option><option value="2">L1–2 轻松入门</option><option value="3">L3 中等</option><option value="4">L4–5 较难高难</option></select>
+ <select id="scope" aria-label="路线重合范围"><option value="">所有走法</option><option>主线重合</option><option>部分重合</option><option>反向穿越</option><option>同区异线</option><option>同山异线</option><option>分版本</option><option>独立路线</option></select>
+ </div>
+ <div class="trip-count"><strong id="found" aria-live="polite"></strong><button id="clearAll">清除条件</button></div>
+ <p>2026 年 12 月 16 日核对。显示成人参考团费，机酒和另付项见各行。按行程天数上限筛假期，含上海往返的规划余量。日期是公开排期，余位、成团和天气以主办方为准。</p>
+</section>
+<div id="tourResults"></div>
+<noscript>请打开 JavaScript 查看团期与路线。</noscript>
+<footer><h2>把时间算到回上海那一刻</h2><p>没有列日期的产品用于比行程，可能临时下架、季节停开或需在平台内查询。过期场次只留作参考。难度按整团步行量估计，与主办方分级可能不同。图片来自关联路线图鉴，非当期出团记录。</p>
+<div class="links"><a href="holidays.html">全部 356 条路线 →</a><a href="./#guide-packs">挑装备 →</a><a href="./#prepare-packs">行前检查 →</a></div></footer>
+</main>
+<dialog id="choices" aria-label="所选徒步团对比"></dialog>
+<button class="t-up" id="back-up">↑ 筛选</button>
+<script src="group-data.js?v=1"></script><script src="group-ui.js?v=1"></script>
+</body></html>

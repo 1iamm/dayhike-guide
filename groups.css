@@ -1,0 +1,105 @@
+/* Guided trips and route matches */
+.tour-page{scroll-padding-top:100px}
+#browse{scroll-margin-top:4px}
+.group-banner{border-radius:20px;color:#fefefb;padding:34px 4%;margin:22px 0 15px;background:linear-gradient(90deg,#092c26ee,#113c329e 49%,#113c322e),url('landscapes/108-0.webp') 70% 48%/cover}
+.group-banner .kicker{font-size:12px;font-weight:600;letter-spacing:2px;color:#ffe6ba}
+.group-banner h1{font-size:clamp(30px,4vw,47px);margin:7px 0}
+.group-banner p{font-size:16px}
+.group-banner a{display:inline-block;margin-top:18px;padding:8px 16px;background:#f4f6ed;border-radius:20px;font-size:14px;font-weight:600}
+.start-here,.trip-form,.who-guide,.fee-parts,.tour-line{display:grid;gap:12px}
+.start-here{grid-template-columns:repeat(3,1fr)}
+.start-here button,.trip-controls,.trip-advice,.tour-line,.linked-tour,.empty-tours{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}
+.start-here button{display:grid;text-align:left;gap:4px}
+.start-here button:hover{border-color:#7f9b86;background:#f4fbf3}
+.start-here button small{font-weight:650;color:#985423}
+.start-here button strong{font-size:19px}
+.start-here button span,.tour-page footer,.tour-line p,.trip-advice p,.linked-tour p{font-size:14px;line-height:1.7;color:#395c50}
+.trip-advice{margin:12px 0;background:#fdfaf2;padding:12px 18px}
+.trip-advice summary,.pickup summary,.linked-tour summary{font-weight:650;font-size:14px;color:var(--green)}
+.trip-advice p,.trip-advice .links{margin-top:8px}
+.who-guide{grid-template-columns:1fr 1fr;gap:0 18px}
+.who-guide b{display:block}
+.trip-menu,.trip-links,.trip-count,.tour-facts,.trip-topline,.pickup>div,.compare-head{display:flex;align-items:center;gap:7px 13px;flex-wrap:wrap}
+.trip-menu button,.tour-action button,.trip-count button,.compare-head button{border-radius:9px;font-size:14px;padding:7px 13px;background:var(--fog);font-weight:550}
+.trip-menu button[aria-pressed=true],.tour-action button[aria-pressed=true],.tour-action>a{background:var(--green);color:white}
+.trip-form{margin:13px 0;grid-template-columns:1.55fr 1.1fr 1fr 1fr 1fr}
+.trip-form input,.trip-form select{min-width:0;width:100%;height:42px;border-radius:9px;border:1px solid #cddad0;padding:6px 10px;background:white;font-size:14px}
+.trip-count,.compare-head{justify-content:space-between}
+.trip-controls p,.trip-minor,.pickup p,.linked-tour details p{color:var(--sub);font-size:13px;margin-top:5px}
+.tg h2{display:flex;gap:15px;align-items:baseline;font-size:23px;margin:30px 0 14px}
+.tour-line{margin:11px 0;grid-template-columns:165px minmax(0,1fr) 160px;align-items:start;gap:22px}
+.tour-visual{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(#eef4e275,#13392ee6),url('ridge.svg') 80% center/cover;border-radius:11px;min-height:176px;overflow:hidden;padding:14px;color:white}
+.tour-visual img,.tour-visual:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}
+.tour-visual:after{content:'';background:linear-gradient(transparent 28%,#0b2a21d9);z-index:-1}
+.tour-visual span{font-size:23px;font-weight:700}
+.tour-visual small{color:#edf6ee}
+.tour-line h3,.linked-tour h4{font-size:19px;margin:7px 0 3px;line-height:1.4}
+.trip-topline{font-size:14px;color:var(--green)}
+.trip-topline em{font-size:12px;font-style:normal;background:#f9f0de;color:#844617;font-weight:600;border-radius:5px;padding:2px 7px}
+.group-where,.linked-tour p{margin:7px 0}
+.tour-line .group-where{color:var(--ink);font-weight:600}
+.fee-parts{margin-top:12px;grid-template-columns:1fr 1fr;background:#f4f7f2;border-radius:10px;padding:11px 14px;font-size:13px;color:#39564c;gap:6px 18px}
+.fee-parts b{display:block;font-size:12px;color:#536f5f;margin-bottom:2px}
+.fee-parts>div+div b{color:#925020}
+.tour-action{display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:center}
+.tour-action strong,.tour-facts strong{color:#ab4e20;font-size:19px}
+.tour-action>a,.trip-links a,.tour-link,.pickup a{font-weight:600;font-size:13px;display:inline-block}
+.tour-action>a{padding:9px 5px;border-radius:9px}
+.tour-action>a:hover{background:#113d31}
+.tour-link,.trip-links,.pickup{margin-top:12px}
+.trip-links a,.tour-link,.pickup a{text-decoration:underline;text-underline-offset:3px}
+.pickup b{margin-top:10px;display:block;font-size:13px}
+.pickup a{padding:5px 0}
+#choices{max-width:98vw;width:850px;padding:20px;color:var(--ink);border:none;border-radius:16px;margin:auto;max-height:90dvh}
+#choices::backdrop{background:#0a251fad}
+.gp-scroll{margin-top:14px;overflow:auto;max-height:74dvh}
+.gp-scroll table{width:100%;border-collapse:collapse;font-size:14px}
+.gp-scroll td,.gp-scroll th{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.gp-scroll th{min-width:78px;background:var(--fog);position:sticky;left:0}
+.gp-scroll td{min-width:166px}
+.gp-scroll button,.empty-tours button{color:var(--warm)}
+.empty-tours{margin:20px auto}
+.t-up{position:fixed;bottom:15px;right:16px;z-index:4;padding:8px 13px;border:1px solid var(--line);color:var(--green);background:#fff;border-radius:40px;box-shadow:0 4px 20px #0e37201a;font-size:14px}
+#tour .linked-tour{margin-top:12px;background:#f8fbf7;padding:14px}
+#tour .linked-tour h4{font-size:16px}
+#tour .tour-facts{font-size:13px}
+#tour .tour-facts strong{font-size:16px}
+#tour .trip-links>a{padding:0;background:transparent}
+a.tour-badge{display:inline-block;font-weight:600;font-size:12px;color:#236147;background:#e7f2e8;padding:4px 9px;border-radius:6px;margin:7px 0 2px;align-self:start}
+@media(max-width:900px){
+ .tour-line{grid-template-columns:114px minmax(0,1fr) 128px;gap:13px}
+ .trip-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trip-form input{grid-column:span 2}
+ .start-here button{padding:12px}
+ .start-here button strong{font-size:16px}
+ .fee-parts,.who-guide{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ .group-banner{padding:21px 18px;margin-top:12px}
+ .group-banner p{max-width:250px;font-size:14px}
+ .start-here{grid-template-columns:1fr;gap:6px}
+ .start-here button{padding:10px 14px;gap:1px 7px;grid-template-columns:1fr auto}
+ .start-here button small{grid-column:2;font-size:11px;align-self:center}
+ .start-here button strong{grid-column:1;grid-row:1;font-size:15px}
+ .start-here button span{grid-column:1/-1;font-size:12px}
+ .trip-advice,.trip-controls,.tour-line{padding:13px}
+ .trip-menu{gap:5px}
+ .trip-menu button,.trip-count button{font-size:12px;padding:6px 9px}
+ .trip-form{gap:7px;margin:9px 0}
+ .trip-form input,.trip-form select{font-size:16px;height:39px;padding:5px}
+ .trip-controls p{font-size:12px}
+ .tour-line{grid-template-columns:88px minmax(0,1fr);gap:10px}
+ .tour-visual{min-height:94px;padding:9px}
+ .tour-visual span{font-size:16px}
+ .tour-action{grid-row:1;grid-column:2;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;text-align:left}
+ .tour-action strong{grid-row:1;grid-column:1;line-height:1.2;font-size:17px}
+ .tour-action small{grid-column:1;grid-row:2}
+ .tour-action a{text-align:center;grid-column:1/-1;padding:7px}
+ .tour-action button{grid-column:2;grid-row:1/3;padding:7px;font-size:12px}
+ .tour-copy{grid-column:1/-1}
+ .tour-line h3{font-size:18px}
+ .tg h2{font-size:19px;gap:6px;flex-wrap:wrap}
+ .trip-topline{gap:4px 8px}
+ .trip-links,.pickup>div{gap:4px 10px}
+ .fee-parts{padding:10px}
+}

@@ -5,7 +5,7 @@ function bar(title,s){
  '<h2 id="sheetTitle">'+esc(title)+'</h2>'+
  (s?fav(s)+'<button class="share" data-share aria-label="复制链接" title="复制路线链接">'+icon('share',18)+'<span>复制链接</span></button>':'')+
  '<button class="dismiss" aria-label="'+(back?'回到对比':'关闭')+'" data-dismiss>'+icon('close',22)+'</button></div>'+
- (s?'<div class="jumps">'+[['itinerary','行程'],['local','吃逛'],['gear','装备'],['media','实拍与资料']].map(([k,v])=>'<button data-jump="'+k+'">'+v+'</button>').join('')+check(s)+'</div>':'')+
+ (s?'<div class="jumps">'+[['itinerary','行程'],['local','吃逛'],['tour','报团'],['gear','装备'],['media','实拍与资料']].map(([k,v])=>'<button data-jump="'+k+'">'+v+'</button>').join('')+check(s)+'</div>':'')+
  '<div id="sheetNotice" role="status" aria-live="polite" hidden></div></div>';
 }
 function scoreGuide(){
@@ -136,7 +136,7 @@ function media(s){
 }
 function routeBody(s,day){
  return bar(s.title,s)+'<div id="gallery">'+gallery(s,photoNo)+'</div><div class="inside">'+tripSummary(s)+
- (s.near?nearPlan(s):longPlan(s))+visits(s)+spend(s)+
+ (s.near?nearPlan(s):longPlan(s))+visits(s)+spend(s)+routeGroupSegment(s)+
  '<section class="segment" id="gear">'+(s.near?routePacking.render(s.item,day):holidayKit(s))+tripLessons(s)+'</section>'+media(s)+
  '<div class="dialog-bottom"><button data-copy-plan class="solid">复制行程摘要</button><button data-dismiss>返回'+(history.state?.compare?'对比':'列表')+'</button></div></div>';
 }
@@ -164,7 +164,7 @@ function moveJump(){
  if(mode!=='detail')return;
  const threshold=sheet.querySelector('.dialog-top').getBoundingClientRect().bottom+44;
  let selected='itinerary';
- for(const id of ['itinerary','local','gear','media']){
+ for(const id of ['itinerary','local','tour','gear','media']){
   if($(id).getBoundingClientRect().top<=threshold)selected=id;
  }
  if(sheet.scrollHeight-sheet.clientHeight-sheet.scrollTop<3)selected='media';
